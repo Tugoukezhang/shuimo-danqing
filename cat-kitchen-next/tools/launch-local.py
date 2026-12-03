@@ -24,6 +24,13 @@ EXPECTED = {
         "rulesSHA256": "8e91bde3ddbf76029493b14f2ae2b2e43501c01295b762400313e3a6fe25a941",
         "entrySHA256": "f45888803818722096dc8c1c2448a355921f687db8c328ce05803ea94dc62981",
     },
+    "11gdrpmfrwhetmtavr": {
+        "screenSHA256": "5cf9895cf479d4d291103680ec608e6c7468f01111a631ebf8ffd377ae492916",
+        "rulesSHA256": "48c27f661f37c3eb3f772796b6021c55cf27917ca00e0ad2e8265cde96f724ae",
+        "entrySHA256": "f4a50168270bda54244339f71f61fea08bc8cac8c868c319fae524f01948bba5",
+        "hostSHA256": "80659096dadfcbc0b545b4bb7267481e74ba34fbc2328007425b5bd050e9c4f6",
+        "nativeSHA256": "bad4099f1378f4443d7e0a8e7c21e38209e701c66918b9467d2128b10705e041",
+    },
     "11gdrpmfrwhetmtav": {
         "screenSHA256": "0935799450215d18af70a21cfbf01096dd9f8e3791e998b81ddb97b1e895a8e7",
         "rulesSHA256": "48c27f661f37c3eb3f772796b6021c55cf27917ca00e0ad2e8265cde96f724ae",
@@ -147,7 +154,10 @@ def validate(zip_path, base):
 
 
 def assemble(base, stage):
-    if stage == "11gdrpmfrwhetmtav":
+    if stage == "11gdrpmfrwhetmtavr":
+        step = CHECKOUT / "settlement-audit"
+        builder = runpy.run_path(str(step / "assemble-chapter-reward.py"))
+    elif stage == "11gdrpmfrwhetmtav":
         step = CHECKOUT / "splash-audit"
         builder = runpy.run_path(str(step / "assemble-water-splash.py"))
     elif stage == "11gdrpmfrwhetmta":
@@ -251,7 +261,7 @@ def main():
     p.add_argument("--r50-zip", type=Path, required=True)
     p.add_argument("--base", type=Path, required=True,
                    help="User's existing extracted R50 folder containing play.html")
-    p.add_argument("--stage", choices=("10", "11", "11g", "11gd", "11gdr", "11gdrp", "11gdrpm", "11gdrpmf", "11gdrpmfr", "11gdrpmfrw", "11gdrpmfrwh", "11gdrpmfrwhe", "11gdrpmfrwhet", "11gdrpmfrwhetm", "11gdrpmfrwhetmt", "11gdrpmfrwhetmta", "11gdrpmfrwhetmtav"), default="11")
+    p.add_argument("--stage", choices=("10", "11", "11g", "11gd", "11gdr", "11gdrp", "11gdrpm", "11gdrpmf", "11gdrpmfr", "11gdrpmfrw", "11gdrpmfrwh", "11gdrpmfrwhe", "11gdrpmfrwhet", "11gdrpmfrwhetm", "11gdrpmfrwhetmt", "11gdrpmfrwhetmta", "11gdrpmfrwhetmtav", "11gdrpmfrwhetmtavr"), default="11")
     p.add_argument("--serve", action="store_true", help="After verification, run local H5")
     p.add_argument("--port", type=int, default=8765)
     a = p.parse_args()
