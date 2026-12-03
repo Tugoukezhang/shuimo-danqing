@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "baseScreenSHA256": "75e192607a29e953570ecad333a9190b51198891e5beb634abe1eada147fc897",
+  "anchor": "if(fallback.length){KitchenProtectionState.paintInline(g,fallback);occupied.push(...fallback.map(v=>v.rect));}",
+  "addition": "\n    if(fallback.some(v=>v.kind==='shield')){\n     const shown=new Set(fallback.map(v=>v.kind)),remainder=tokens.filter(v=>!shown.has(v.kind));\n     if(remainder.length&&remainder.every(v=>v.kind==='buffer'||v.kind==='valve')){\n      g.font='600 12px sans-serif';\n      const rest=KitchenProtectionState.place(remainder,[a.x,a.y,b.x-a.x,b.y-a.y],clip,occupied,t=>g.measureText(t).width);\n      if(rest){KitchenProtectionState.paint(g,rest,panel);occupied.push(rest.rect);}\n     }\n    }"
+}
