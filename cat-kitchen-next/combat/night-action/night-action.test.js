@@ -1,0 +1,26 @@
+const assert=require('node:assert/strict');
+const make=require('./night-action.js');
+const p=make();
+const n={kind:'橘猫',time:2,at:3,next:3,goal:7,paw:.7};
+const frozen=JSON.stringify(n);
+assert.deepEqual(p.appearance(n,true),{pose:2,actionAge:0});
+assert.deepEqual(p.appearance(n,false),{pose:0,actionAge:undefined});
+assert.equal(JSON.stringify(n),frozen);
+const long={...n,kind:'长舌猫'};
+assert.deepEqual(p.appearance(long,true),{pose:0,actionAge:undefined});
+assert.deepEqual(p.appearance({...long,skillUntil:2.7},true),{pose:2,actionAge:undefined});
+assert.deepEqual(p.appearance({...n,skillUntil:2.7},true),{pose:2,actionAge:undefined});
+assert.deepEqual(p.appearance({...n,hitUntil:2.1,skillUntil:2.7},true),{pose:3,actionAge:undefined});
+assert.deepEqual(p.appearance({...n,next:7},true),{pose:1,actionAge:undefined});
+assert.deepEqual(p.appearance({...n,goal:0},true),{pose:0,actionAge:undefined});
+p.pulse(n,6,{x:10,y:20});
+p.pulse(n,6,{x:10,y:20});assert.equal(p.visible(n).length,1);
+assert.equal(p.visible(n)[0].age,0);
+n.time=2.112;const v=p.visible(n);assert(Math.abs(v[0].age-.2)<1e-9);
+for(let i=0;i<20;i++)assert.deepEqual(p.visible(n),v); // same frozen rule clock
+n.time=2.559;assert(p.visible(n).length);n.time=2.56;assert.equal(p.visible(n).length,0);
+const next={...n,time:2.112};assert.equal(p.visible(next).length,0);
+p.pulse(next,8,{x:5,y:8},1,40,.5);assert.equal(p.visible(next).length,0);
+next.time=2.152;assert.equal(p.visible(next,1).length,1);assert.equal(p.visible(next,0).length,0);
+assert.equal(p.visible(next,1)[0].gain,.5);
+console.log(JSON.stringify({pass:true,checks:['orange ordinary and actual skill','long ordinary neutral and actual reach','injured/movement priority','no rule mutation','dedup','frozen pause','560ms expiration','new session reset','delay and room filter']}));
