@@ -2,13 +2,13 @@
 
 **本目录是增量源码，不是包含原 R50 美术和完整工程的游戏安装包。**
 
-**最新已验证可选试玩候选：11gdrpmfrwhetmta。** 下方 Windows、macOS、Linux 完整命令已显式选择 `--stage 11gdrpmfrwhetmta --port 8780`，本机打开 [http://127.0.0.1:8780/](http://127.0.0.1:8780/)；包含资源反馈、等级牌可读性、建造确认按钮、全览及聚焦房间状态牌、小屏地图rail触控、走路姿态及单水弹受击衔接、过期动作重播、实战房名/难度文字交叠及首次选房状态牌与缩放栏交叠、新手误点空格后返回路径及首次来猫的实际操作引导修正。程序不指定 `--stage` 仍默认原Stage11，旧版回滚均保留。
+**最新已验证可选试玩候选：11gdrpmfrwhetmtav。** 下方 Windows、macOS、Linux 完整命令已显式选择 `--stage 11gdrpmfrwhetmtav --port 8781`，本机打开 [http://127.0.0.1:8781/](http://127.0.0.1:8781/)；包含资源反馈、等级牌可读性、建造确认按钮、全览及聚焦房间状态牌、小屏地图rail触控、走路姿态及单水弹受击衔接、过期动作重播、实战房名/难度文字交叠及首次选房状态牌与缩放栏交叠、新手误点空格后返回路径及首次来猫的实际操作引导及真实单次水花接触点漂移修正。程序不指定 `--stage` 仍默认原Stage11，旧版回滚均保留。
 
 Stage11 固定产品源码：`bcc6e920382258e42548d82c6fed62108f026c9e`；可回滚 Stage10：`d6ddd4d12953d683f4c15a5268f8908b4ba0aec9`。本启动入口只复用已经审计的各级组装器，没有添加游戏功能。保留原 Stage10 稳定回滚，Stage11 仍是限定验收候选。
 
 ## 一、只准备三样东西
 
-1. 本仓库固定提交的源码 ZIP（GitHub 的 Source code ZIP，**不是 R50 完整包**），解压后进入 `cat-kitchen-next` 目录。其 `tools/launch-local.py`、`src/`、`aid/`、`tutorial/`、`scout/` 和 `combat/`、`ui/`、`game/`、`release/`、`ground-effects/`、`causal-vfx/`、`readability/`、`stage10/`、`stage11/` 必须一起保留，不能仅复制 stage11 目录。如要启用可选的11g，一并保留 `gutter-refund/`；11gd 另保留 `dynamo-refund/`；11gdr 再保留 `rank-ink/`；11gdrp 还需 `purchase-ink/`；11gdrpm/11gdrpmf/11gdrpmfr 保留 `map-audit/`；11gdrpmfrw/11gdrpmfrwh/11gdrpmfrwhe 保留 `motion-audit/`；11gdrpmfrwhet 再保留 `hud-audit/`；11gdrpmfrwhetm 另保留 `menu-audit/`；11gdrpmfrwhetmt 与最新11gdrpmfrwhetmta 再保留 `tutorial-audit/`。建议保留完整 `cat-kitchen-next` 源码目录。
+1. 本仓库固定提交的源码 ZIP（GitHub 的 Source code ZIP，**不是 R50 完整包**），解压后进入 `cat-kitchen-next` 目录。其 `tools/launch-local.py`、`src/`、`aid/`、`tutorial/`、`scout/` 和 `combat/`、`ui/`、`game/`、`release/`、`ground-effects/`、`causal-vfx/`、`readability/`、`stage10/`、`stage11/` 必须一起保留，不能仅复制 stage11 目录。如要启用可选的11g，一并保留 `gutter-refund/`；11gd 另保留 `dynamo-refund/`；11gdr 再保留 `rank-ink/`；11gdrp 还需 `purchase-ink/`；11gdrpm/11gdrpmf/11gdrpmfr 保留 `map-audit/`；11gdrpmfrw/11gdrpmfrwh/11gdrpmfrwhe 保留 `motion-audit/`；11gdrpmfrwhet 再保留 `hud-audit/`；11gdrpmfrwhetm 另保留 `menu-audit/`；11gdrpmfrwhetmt/11gdrpmfrwhetmta 保留 `tutorial-audit/`；最新11gdrpmfrwhetmtav 再保留 `splash-audit/`。建议保留完整 `cat-kitchen-next` 源码目录。
 2. 自己合法持有的 **原始 `kitchen-R50.zip`**（不经本仓库获取）。SHA256 必须为：
 
    ```text
@@ -27,7 +27,7 @@ Stage11 固定产品源码：`bcc6e920382258e42548d82c6fed62108f026c9e`；可回
 ```powershell
 py -3 --version
 node --version
-py -3 -X utf8 .\tools\launch-local.py --r50-zip "D:\Games\kitchen-R50.zip" --base "D:\Games\R50" --stage 11gdrpmfrwhetmta --port 8780 --serve
+py -3 -X utf8 .\tools\launch-local.py --r50-zip "D:\Games\kitchen-R50.zip" --base "D:\Games\R50" --stage 11gdrpmfrwhetmtav --port 8781 --serve
 ```
 
 没有 `py` 命令但已安装 Python 的计算机可将 `py -3` 替换为 `python`。若想只独立核对原包 SHA256：`Get-FileHash -Algorithm SHA256 "D:\Games\kitchen-R50.zip"`。
@@ -37,14 +37,14 @@ py -3 -X utf8 .\tools\launch-local.py --r50-zip "D:\Games\kitchen-R50.zip" --bas
 ```bash
 python3 --version
 node --version
-python3 -X utf8 tools/launch-local.py --r50-zip "$HOME/Games/kitchen-R50.zip" --base "$HOME/Games/R50" --stage 11gdrpmfrwhetmta --port 8780 --serve
+python3 -X utf8 tools/launch-local.py --r50-zip "$HOME/Games/kitchen-R50.zip" --base "$HOME/Games/R50" --stage 11gdrpmfrwhetmtav --port 8781 --serve
 ```
 
 若只想独立核对原包：macOS `shasum -a 256 ~/Games/kitchen-R50.zip`，Linux `sha256sum ~/Games/kitchen-R50.zip`。启动器本身已强制执行该校验。
 
-见到 `stage: 11gdrpmfrwhetmta`（JSON中为字符串）、`originalMediaIdentical: 45`、完整哈希以及 `Local H5: http://127.0.0.1:8780/` 即启动最新候选成功。在**同一台电脑**浏览器打开 [http://127.0.0.1:8780/](http://127.0.0.1:8780/)；保持命令行进程运行，Ctrl+C 停止。
+见到 `stage: 11gdrpmfrwhetmtav`（JSON中为字符串）、`originalMediaIdentical: 45`、完整哈希以及 `Local H5: http://127.0.0.1:8781/` 即启动最新候选成功。在**同一台电脑**浏览器打开 [http://127.0.0.1:8781/](http://127.0.0.1:8781/)；保持命令行进程运行，Ctrl+C 停止。
 
-上面的命令直接体验11gdrpmfrwhetmta；无 `--stage` 时程序仍默认原Stage11。体验旧版时，把示例中 `--stage 11gdrpmfrwhetmta --port 8780` 整段替换为所选旧版及不同端口，如 `--stage 11gdrpmfrwhetmt --port 8779`。删掉 `--serve` 即仅组装、校验、打印摘要，不启动服务器。若8780已被本机其它程序占用，改为未占用端口（例如8781）并打开对应本机地址。
+上面的命令直接体验11gdrpmfrwhetmtav；无 `--stage` 时程序仍默认原Stage11。体验旧版时，把示例中 `--stage 11gdrpmfrwhetmtav --port 8781` 整段替换为所选旧版及不同端口，如 `--stage 11gdrpmfrwhetmta --port 8780`。删掉 `--serve` 即仅组装、校验、打印摘要，不启动服务器。若8781已被本机其它程序占用，改为未占用端口（例如8782）并打开对应本机地址。
 
 启动器不会解压、改写、生成独立 HTML 文件、复制、导出或上传原 R50 和任何原媒体；组合页面仅在内存生成，并仅对当前电脑的 `127.0.0.1` 浏览器开发预览开放。不向其他机器联网提供页面，不开放本地文件目录，不创建完整资源包。需要换电脑时仍必须有你自己合法持有的原始 R50 输入及源码。
 
@@ -62,7 +62,7 @@ python3 -X utf8 tools/launch-local.py --r50-zip "$HOME/Games/kitchen-R50.zip" --
 
 host SHA256 两者均为 `4fce83a029913d0f824338d9fc5f769b606e49121b5670a50560d56d1aea41b2`；native SHA256 均为 `ed54f25576af07ec35a46275db41c72c14101bba7efe4b987411aaa5c14e7fa9`。
 
-Stage10 回滚演示：将上面命令的 `--stage 11gdrpmfrwhetmta --port 8780` 替换为 `--stage 10 --port 8766`（保持 `--serve`），打开 [http://127.0.0.1:8766/](http://127.0.0.1:8766/) 即可用同一原 R50 组装 Stage10。端口不同，浏览器站点存档通常隔离；不要清空现有浏览器站点数据或删除原包，不强行跨版本迁移存档。回滚没有覆盖 Stage11、R50 或 main。若组装器报 ZIP/输入/manifest/SHA 错误，先检查原包版本、路径、固定源码是否完整；**不要改哈希来绕过检查**。
+Stage10 回滚演示：将上面命令的 `--stage 11gdrpmfrwhetmtav --port 8781` 替换为 `--stage 10 --port 8766`（保持 `--serve`），打开 [http://127.0.0.1:8766/](http://127.0.0.1:8766/) 即可用同一原 R50 组装 Stage10。端口不同，浏览器站点存档通常隔离；不要清空现有浏览器站点数据或删除原包，不强行跨版本迁移存档。回滚没有覆盖 Stage11、R50 或 main。若组装器报 ZIP/输入/manifest/SHA 错误，先检查原包版本、路径、固定源码是否完整；**不要改哈希来绕过检查**。
 
 ## 四、H5 与微信小游戏正式编译不是一回事
 
@@ -222,3 +222,8 @@ Stage10 回滚演示：将上面命令的 `--stage 11gdrpmfrwhetmta --port 8780`
 ### 冰霜喷头升级决策核验（不新增版本）
 
 `11gdrpmfrwhetmta` 的实际双宽首建、供1/供3升2级、缺粮禁用、升级预告/扣费/实际有效冰喷均一致，本轮无需修正产品代码，开头试玩命令和回滚不变。详见[供电升级核验](upgrade-audit/ICE-REPORT.md)。
+
+
+## 二十、最新可选11gdrpmfrwhetmtav（真实普通水花余波接触锚）
+
+使用开头对应系统命令 `--stage 11gdrpmfrwhetmtav --port 8781 --serve`。窗边小灶实际单喷水器非终局普通水击的水花在接触后随猫回弹漂移3.78逻辑px；只固定合法单次命中的首次实绘接触点，原水弹、受击时序、形/色/大小/透明度、规则和图集不变。双宽实战短流程、暂停刷新、390总图回己灶实测。详见[水花专项报告](splash-audit/REPORT.md)。
