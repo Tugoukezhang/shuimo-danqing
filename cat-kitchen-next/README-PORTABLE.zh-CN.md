@@ -1,0 +1,76 @@
+# 《别让猫进厨房》跨电脑离线开发 / H5 启动
+
+**本目录是增量源码，不是包含原 R50 美术和完整工程的游戏安装包。**  
+Stage11 固定产品源码：`bcc6e920382258e42548d82c6fed62108f026c9e`；可回滚 Stage10：`d6ddd4d12953d683f4c15a5268f8908b4ba0aec9`。本启动入口只复用已经审计的各级组装器，没有添加游戏功能。保留原 Stage10 稳定回滚，Stage11 仍是限定验收候选。
+
+## 一、只准备三样东西
+
+1. 本仓库固定提交的源码 ZIP（GitHub 的 Source code ZIP，**不是 R50 完整包**），解压后进入 `cat-kitchen-next` 目录。其 `tools/launch-local.py`、`src/`、`aid/`、`tutorial/`、`scout/` 和 `combat/`、`ui/`、`game/`、`release/`、`ground-effects/`、`causal-vfx/`、`readability/`、`stage10/`、`stage11/` 必须一起保留，不能仅复制 stage11 目录。
+2. 自己合法持有的 **原始 `kitchen-R50.zip`**（不经本仓库获取）。SHA256 必须为：
+
+   ```text
+   7b7f33ebc7a07751d73c0da9e4df0ccc5f40aa4b6914ffa9880a93727081c12f
+   ```
+
+   自己正常解压已有原包到单独文件夹，例如 `R50`。实际原包顶层是 `play.html` 和 `wechat/`，请把含 `play.html` 的目录作为 `--base`。启动器仅以只读方式确认原 zip 与已解压的 `play.html`、`wechat/screen.js`、`rules.js`、`game.js`、`game.json` 五项完全相同。
+3. Python **3.10+**（必须以 `-X utf8` 启动，保证中文及跨平台编码一致）、Node.js **20+**（命令 `node` 在 PATH 上）以及现代桌面浏览器。**不需要 pip install、npm install、Docker、云账户或在线服务**。本轮实际测试 Python 3.12.16 与 Node v24.22.3；不是对所有 Python/Node 版本组合的全面认证。
+
+## 二、一条启动命令
+
+以下命令均从解压后的 `cat-kitchen-next` 目录执行；将 R50 路径改为自己的真实路径，路径带空格也保留引号。
+
+### Windows（PowerShell）
+
+```powershell
+py -3 --version
+node --version
+py -3 -X utf8 .\tools\launch-local.py --r50-zip "D:\Games\kitchen-R50.zip" --base "D:\Games\R50" --serve
+```
+
+没有 `py` 命令但已安装 Python 的计算机可将 `py -3` 替换为 `python`。若想只独立核对原包 SHA256：`Get-FileHash -Algorithm SHA256 "D:\Games\kitchen-R50.zip"`。
+
+### macOS / Linux（Terminal）
+
+```bash
+python3 --version
+node --version
+python3 -X utf8 tools/launch-local.py --r50-zip "$HOME/Games/kitchen-R50.zip" --base "$HOME/Games/R50" --serve
+```
+
+若只想独立核对原包：macOS `shasum -a 256 ~/Games/kitchen-R50.zip`，Linux `sha256sum ~/Games/kitchen-R50.zip`。启动器本身已强制执行该校验。
+
+见到 `originalMediaIdentical: 45`、完整哈希以及 `Local H5: http://127.0.0.1:8765/` 即启动成功。在**同一台电脑**浏览器打开 [http://127.0.0.1:8765/](http://127.0.0.1:8765/)；保持命令行进程运行，Ctrl+C 停止。
+
+默认 Stage11。删掉 `--serve` 即仅组装、校验、打印摘要，不启动服务器。若端口占用，追加 `--port 8767`，在浏览器打开相应端口。
+
+启动器不会解压、改写、生成独立 HTML 文件、复制、导出或上传原 R50 和任何原媒体；组合页面仅在内存生成，并仅对当前电脑的 `127.0.0.1` 浏览器开发预览开放。不向其他机器联网提供页面，不开放本地文件目录，不创建完整资源包。需要换电脑时仍必须有你自己合法持有的原始 R50 输入及源码。
+
+## 三、核对成功指标及安全回滚
+
+所有模块沿用原 manifest 的对照 SHA、精确锚点、冲突检查及 Node 语法校验。最后额外验证原 HTML 与组装后的45个内嵌 media token 数量和**逐项内容/顺序**完全相同，不把旧媒体打印出来。
+
+|固定指标|Stage11|Stage10|
+|---|---|---|
+|原媒体保持|45/45|45/45|
+|entry UTF-8 bytes|17,549,241|17,530,642|
+|entry SHA256|c1a15e78fb9e081478c8b34f79f60a550dc1bfc78d5302aef8165d0c3a988d76|f45888803818722096dc8c1c2448a355921f687db8c328ce05803ea94dc62981|
+|screen SHA256|c56e68fbf4edc4afbd7aa18d6272116426d7aa68fdfe4fa8ba10b41759e4e205|75e192607a29e953570ecad333a9190b51198891e5beb634abe1eada147fc897|
+|rules SHA256|a80d659fcb334201634d6e3d0002ce22520469ca1ee176c0efdb56320209dea4|8e91bde3ddbf76029493b14f2ae2b2e43501c01295b762400313e3a6fe25a941|
+
+host SHA256 两者均为 `4fce83a029913d0f824338d9fc5f769b606e49121b5670a50560d56d1aea41b2`；native SHA256 均为 `ed54f25576af07ec35a46275db41c72c14101bba7efe4b987411aaa5c14e7fa9`。
+
+Stage10 回滚演示：在上面相同命令结尾追加 `--stage 10 --port 8766`（保持 `--serve`），打开 [http://127.0.0.1:8766/](http://127.0.0.1:8766/) 即可用同一原 R50 组装 Stage10。端口不同，浏览器站点存档通常隔离；不要清空现有浏览器站点数据或删除原包，不强行跨版本迁移存档。回滚没有覆盖 Stage11、R50 或 main。若组装器报 ZIP/输入/manifest/SHA 错误，先检查原包版本、路径、固定源码是否完整；**不要改哈希来绕过检查**。
+
+## 四、H5 与微信小游戏正式编译不是一回事
+
+这个启动器是浏览器 H5 的本地开发及回归入口。它会校验 native 源的锁定 SHA 和已有 release manifest，但**不生成可提交的微信项目/分包、没有上传微信，也没有真机认证**。不能把原 R50 直接导入后称为 Stage11。正式微信小游戏发行需在合法具备游戏原项目、媒体、AppID 和官方微信开发者工具的环境内，对增量按 release 等 manifest 完整集成，进行微信真实编译、分包和资源加载校验，以及 Android/iPhone 真机、真人试玩。当前没有这些验证的结果，不能视为已上线。
+
+## 五、此次跨电脑入口的真实验证（2026-12-03）
+
+- 新隔离目录从固定 Stage11 GitHub 源逐项回读了 **143 个最小组装依赖文本**，不依赖以前云电脑的临时修改、证据日志或别名目录。原 zip SHA 和五个展开输入匹配；Windows/macOS 未在实机重复运行。
+- 实际命令 `python -X utf8 tools/launch-local.py --r50-zip ... --base ... --stage 11 --serve --port 8765` 启动成功，精确匹配上述5个组件SHA、17,549,241 bytes以及45/45 media。
+- 用用户入口的真实本机 HTTP：GET 200，HEAD 长度正确，非页面路径404；390×844、DPR2 的 Chromium 实际加载和绘制首页，canvas 780×1688、36个图像对象均已解码（不等于45个内嵌媒体token数量），真实出现“别让猫进厨房”“开始守灶”“猫咪夜访”“清晰画质”等渲染文字，零 pageerror。无截图或原画导出。
+- 实际执行 `--stage 10` 的仅校验模式，5组件SHA均匹配，17,530,642 bytes、45/45 media。没有运行额外完整局或大量性能测试。
+- 启动器固定 SHA256：`fce8356822be1ceebe356c56fab0c4d5da8b2fa6cd1f7496fa3a12d975bec066`。前一阶段详细证据见 [Stage11恢复报告](qa/checkpoint-causal-stage11-recovery.md) 及 [RB12恢复台账](qa/r50-rb12-restoration-ledger.md)。
+
+这个目录的发布是**源码增量的持久恢复点**，不是将原工程和45媒体一并打包的完整试玩工程，也不是正式发行版本。
