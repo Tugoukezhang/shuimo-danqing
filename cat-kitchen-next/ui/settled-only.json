@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "base": {
+    "screenSHA256": "864898d9a67344ad5076b1e00cccc057f96ee8ab43857efb9d82c8ac572d68d7",
+    "rulesSHA256": "a93153ecd1dfaeeec048f2a91d7c8b82a37f535b30387216c59dfeacb74f3ff5",
+    "entrySHA256": "e96770c19638a7d6ee7db4ce0133747be3a6ef41747c672c18b5e53a3c3441a0",
+    "hostSHA256": "81f3540381375d1e7ccd6a4df3be26239ccc44f5587436391093fffca5719b54",
+    "nativeSHA256": "c72d2eb23f0e2b1b867b047a487ebab35a612a7e4ac3edc274a59fd11275321a"
+  },
+  "modules": [
+    {
+      "name": "settled-hud",
+      "kind": "screen",
+      "source": "settled-hud/settled-hud.js",
+      "adapter": "settled-hud/r50-settled-hud.py",
+      "function": "adapt_screen",
+      "sourceSHA256": "19c26fff14b3d40f418dbeec30ac8e5853546aaec2c99b2bdb1e830e52f2a433",
+      "adapterSHA256": "3ffdc85931760979d57aab0218c80b440a5dd39e7c10af31e318dfb9b320ec49"
+    }
+  ]
+}
