@@ -24,6 +24,11 @@ EXPECTED = {
         "rulesSHA256": "8e91bde3ddbf76029493b14f2ae2b2e43501c01295b762400313e3a6fe25a941",
         "entrySHA256": "f45888803818722096dc8c1c2448a355921f687db8c328ce05803ea94dc62981",
     },
+    "11gd": {
+        "screenSHA256": "b775cc1ce576b3567c6bba7a2ecade2329ed928fd59eca3d28f5e82be0272035",
+        "rulesSHA256": "48c27f661f37c3eb3f772796b6021c55cf27917ca00e0ad2e8265cde96f724ae",
+        "entrySHA256": "ca3776a61be5dace79548f27cc895b44a2e30d9edf018b37170eabe925a62835",
+    },
     "11g": {
         "screenSHA256": "684b3c0b84c198b360b16cb6572f65ed9cca680894e990b5705e0e633caad124",
         "rulesSHA256": "d7f890ec54368b5842496e54df6995101983599eb7b604c6edfd53269b076e6e",
@@ -65,7 +70,10 @@ def validate(zip_path, base):
 
 
 def assemble(base, stage):
-    if stage == "11g":
+    if stage == "11gd":
+        step = CHECKOUT / "dynamo-refund"
+        builder = runpy.run_path(str(step / "assemble-dynamo.py"))
+    elif stage == "11g":
         step = CHECKOUT / "gutter-refund"
         builder = runpy.run_path(str(step / "assemble-gutter.py"))
     else:
@@ -127,7 +135,7 @@ def main():
     p.add_argument("--r50-zip", type=Path, required=True)
     p.add_argument("--base", type=Path, required=True,
                    help="User's existing extracted R50 folder containing play.html")
-    p.add_argument("--stage", choices=("10", "11", "11g"), default="11")
+    p.add_argument("--stage", choices=("10", "11", "11g", "11gd"), default="11")
     p.add_argument("--serve", action="store_true", help="After verification, run local H5")
     p.add_argument("--port", type=int, default=8765)
     a = p.parse_args()
