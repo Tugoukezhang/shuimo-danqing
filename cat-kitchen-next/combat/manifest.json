@@ -50,6 +50,15 @@
       "function": "adapt_screen",
       "sourceSHA256": "c37943d3c2ef2261a06557eaef24fb342892badb67e6fb04cd4a7eea57abecf7",
       "adapterSHA256": "420ffedb64b2766651b1c10ae84a72a4c77ca3251a63bf20777b256845ba9619"
+    },
+    {
+      "name": "night-action",
+      "kind": "screen",
+      "source": "night-action/night-action.js",
+      "adapter": "night-action/r50-night-action-bridge.py",
+      "function": "adapt_screen",
+      "sourceSHA256": "3070755206c88103d99d123c4a285ad7f516c768f5d32ea1337820ab8714adfa",
+      "adapterSHA256": "e4e5cf3de9f76b76f8a2aaa1d7f3363288de7288e56a5ffb56a03d92d18a1843"
     }
   ],
   "links": [
@@ -60,7 +69,7 @@
       "function": "adapt_link",
       "sourceSHA256": "93245264c10bdcdd1bada1e49d00a196eb224f138882548f5d1a8cd01e2fecaf",
       "adapterSHA256": "39b02b4c5887c747026e64a311e5929089a2f920c3d3046e34642b9211b10681",
-      "baseSHA256": "e7f0f369ad1fa5101cf06d0d9e7bbfe960498d58af8f7577b63fedc5f80bc598"
+      "baseSHA256": "5117df7352013ebb01aacaa731d86c94716206e9a2529eeb91eddca45fce25bc"
     }
   ]
 }
