@@ -1,5 +1,5 @@
 'use strict';
-const assert=require('node:assert/strict'),{foreground}=require('./door-depth');
+const assert=require('node:assert/strict'),{foreground,traceForeground,nearOutsideScout}=require('./door-depth-v2');
 const closed={door:74,gate:{x:163,y:232},interiorX:87.5,gateNode:3,pantryNode:7};
 const at=(x,y,a=3,b=7)=>({root:{x,y},at:a,next:b});
 assert(foreground(closed,at(160,232)));
@@ -18,4 +18,31 @@ assert(foreground(other,at(205,232,4,8)));
 assert(foreground(other,at(205,232,8,4)));
 assert(!foreground(other,at(190,232,4,8)));
 assert(!foreground(other,at(205,232,3,7)));
-console.log('15 foreground policy assertions PASS');
+// A trace ending much later in the public corridor must still use its actual
+// early private-edge interval; unrelated tick-end at/next cannot decide depth.
+const source={...closed,pantry:{x:51,y:232}};
+const route=[{t:0,x:145,y:232},{t:.2,x:163,y:232},{t:.4,x:180,y:232},{t:1,x:180,y:275}];
+const travel=(root,fraction,trace=route)=>({root,fraction,trace,at:1,next:0});
+assert(traceForeground(source,travel({x:154,y:232},.1)));
+assert(!traceForeground(source,travel({x:163,y:232},.2)));
+assert(!traceForeground(source,travel({x:171.5,y:232},.3)));
+assert(!traceForeground(source,travel({x:180,y:232},.4)));
+assert(!traceForeground({...source,door:0},travel({x:154,y:232},.1)));
+assert(!traceForeground(source,travel({x:155,y:232},.1)));
+assert(!traceForeground(source,travel({x:154,y:232},.1,[])));
+assert(!traceForeground(source,travel({x:154,y:232},.1,[{t:0,x:154,y:232},{t:1,x:154,y:232}])));
+// Real arrival into the other room, both travel directions.
+const eastern={...other,pantry:{x:309,y:232}};
+const inward=[{t:0,x:197,y:232},{t:.1,x:205,y:232},{t:1,x:277,y:232}];
+assert(traceForeground(eastern,travel({x:201,y:232},.05,inward)));
+assert(!traceForeground(eastern,travel({x:213,y:232},.2,inward)));
+const outward=[{t:0,x:213,y:232},{t:.1,x:205,y:232},{t:.2,x:197,y:232},{t:1,x:180,y:232}];
+assert(traceForeground(eastern,travel({x:201,y:232},.15,outward)));
+assert(!traceForeground(eastern,travel({x:201,y:233},.15,outward)));
+assert(!traceForeground(eastern,travel({x:201,y:232},.15,[{t:.1,x:205,y:232},{t:.05,x:197,y:232}])));
+assert(nearOutsideScout(source,{x:180,y:232}));
+assert(!nearOutsideScout(source,{x:156,y:232}));
+assert(!nearOutsideScout(source,{x:180,y:270}));
+assert(nearOutsideScout(eastern,{x:180,y:232}));
+assert(!nearOutsideScout(eastern,{x:210,y:232}));
+console.log('33 foreground/trace/public scout assertions PASS');
