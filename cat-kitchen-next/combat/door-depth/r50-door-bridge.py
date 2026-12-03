@@ -37,4 +37,23 @@ def adapt_screen(screen,module_source):
          '  const paintLeaf=()=>{if(!gateArt(closed?(r.door<=36?1:0):2,b.x-leaf+shake,b.y+9*zoom-doorH,2*leaf,doorH)){')
     edit("  }\n  if(zoom>1&&(flash||rebuild||r.brokenAt===s.t)){",
          "  }};\n  if(closed&&deferLeaf)deferLeaf.push(paintLeaf);else paintLeaf();\n  if(zoom>1&&(flash||rebuild||r.brokenAt===s.t)){")
+    edit(' function trailTravelActors45(project,z){',' function trailTravelActors45(project,z,deferredLeaves=[],deferredGate=null){')
+    edit("   actors.push({y:v.y,draw:()=>{const size=Math.min(75,40*z),hurt=tr.hitAt===s.t&&clock<480,moving=",
+         """   // Same real feet; just a local layer key when a public scout is
+   // actually by the outside of this deferred gate.
+   const depthY=deferredLeaves.length&&KitchenDoorDepth.nearOutsideScout(deferredGate,scout)?Math.min(v.y,project(scout).y):v.y;
+   actors.push({y:depthY,draw:()=>{const size=Math.min(75,40*z),hurt=tr.hitAt===s.t&&clock<480,moving=""")
+    edit("chefMotion(hurt?2:1,v.x,v.y,size,s.record.outfit||0,'walk',s.t*1000+clock,1,moving);if(hurt)",
+         "chefMotion(hurt?2:1,v.x,v.y,size,s.record.outfit||0,'walk',s.t*1000+clock,1,moving);for(const paintLeaf of deferredLeaves)paintLeaf();if(hurt)")
+    edit("  const trail=R.trailActive(s),travelling=R.trailTravelling(s),project=overviewCamera(),z=project.z;",
+         """  const trail=R.trailActive(s),travelling=R.trailTravelling(s),project=overviewCamera(),z=project.z;
+  const fraction=Math.min(1,clock/1000),travel=travelling?s.trail.travel:null,travelRoot=travel?R.retreatPosition(s,fraction):null,deferredLeaves=[];
+  let deferredGate=null;""")
+    edit("    const {x,y,w,h}=roomOnCamera(i,project);wall(i,project,z,r.door>0);",
+         """    const {x,y,w,h}=roomOnCamera(i,project);
+    const world=worlds[i],leaf={door:r.door,gate:world.gate,interiorX:world.x+world.w/2,pantry:activeLayout.nodes[7+i]};
+    const front=travel&&KitchenDoorDepth.traceForeground(leaf,{root:travelRoot,trace:travel.trace,fraction});
+    if(front)deferredGate=leaf;
+    wall(i,project,z,r.door>0,r,front?deferredLeaves:null);""")
+    edit("   if(trail)trailTravelActors45(project,z);","   if(trail)trailTravelActors45(project,z,deferredLeaves,deferredGate);")
     return module_source+'\n'+screen
