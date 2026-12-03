@@ -21,7 +21,7 @@ BASE={
 def digest(value):
     return hashlib.sha256(value if isinstance(value,bytes) else value.encode()).hexdigest()
 
-def build(root,checkout,ui,manifest=None):
+def build_sources(root,checkout,ui,manifest=None):
     root,checkout,ui=map(lambda p:Path(p).resolve(),(root,checkout,ui))
     fixed=runpy.run_path(str(checkout/"combat/assemble-combat.py"))
     entry,old_meta=fixed["build"](root,checkout,checkout/"combat")
@@ -91,8 +91,14 @@ def build(root,checkout,ui,manifest=None):
         func=link["function"]
         if adap.suffix!=".py" or not re.fullmatch(r"[A-Za-z_$][A-Za-z0-9_$]*",func):
             raise ValueError("Invalid integration-link adapter")
-        linked=runpy.run_path(str(adap))[func](out[kind],src,link["baseSHA256"])
-        if not linked.startswith(src+"\n"):raise ValueError("Integration link prefix mismatch")
+        adapter=runpy.run_path(str(adap))[func]
+        call=link.get("call","source-sha")
+        if call=="source-sha":linked=adapter(out[kind],src,link["baseSHA256"])
+        elif call=="sha":linked=adapter(out[kind],link["baseSHA256"])
+        else:raise ValueError("Invalid integration-link signature")
+        mode=link.get("prefix","source")
+        if mode=="source" and not linked.startswith(src+"\n"):raise ValueError("Integration link prefix mismatch")
+        if mode not in ("source","adapter") or linked==out[kind]:raise ValueError("Invalid integration-link result")
         out[kind]=linked
     for value in out.values():
         subprocess.run(["node","--check"],input=value,text=True,capture_output=True,check=True)
@@ -106,7 +112,11 @@ def build(root,checkout,ui,manifest=None):
       "entrySHA256":digest(result),"entryBytes":len(result.encode()),
       "hostSHA256":digest(out["host"]),"nativeSHA256":digest(out["native"]),"embeddedMediaChecked":45,
       "modules":[m["name"] for m in plan["modules"]]+[m["name"] for m in plan.get("links",[])],
-      "savedMedia":False}
+      "savedMedia":False},out
+
+def build(root,checkout,ui,manifest=None):
+    entry,meta,_=build_sources(root,checkout,ui,manifest)
+    return entry,meta
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
