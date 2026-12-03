@@ -22,8 +22,8 @@ def edit(a,b):
  assert probe.count(a)==1,a[:130];probe=probe.replace(a,b,1)
 def scope(name,metadata,field):
  global probe
- i=probe.index('function '+name+'(');j=probe.find('\n function ',i+2);j=len(probe) if j<0 else j;part=probe[i:j];start=part.index('{',part.index(')')+1);close=re.search(r'\n \}(?=\n|$)',part[start:]);end=start+close.start()+2 if close else part.rfind('}');assert end>start
- pre=f'const qaSaved=qa8.{field};qa8.{field}='+metadata+';try{';post=f'}}finally{{qa8.{field}=qaSaved;}}';probe=probe[:i]+part[:start+1]+pre+part[start+1:end]+post+part[end:]+probe[j:]
+ i=probe.index('function '+name+'(');indent=probe[probe.rfind('\n',0,i)+1:i];assert not indent.strip();part=probe[i:];start=part.index('{',part.index(')')+1);close=re.search(r'\n'+re.escape(indent)+r'\}(?=\n|$)',part[start:]);assert close,(name,indent);end=start+close.start()+1+len(indent);assert end>start
+ pre=f'const qaSaved=qa8.{field};qa8.{field}='+metadata+';try{';post=f'}}finally{{qa8.{field}=qaSaved;}}';probe=probe[:i]+part[:start+1]+pre+part[start+1:end]+post+part[end:]
 # Capture actual cat body call after any ground cue layered before it.
 i=probe.index('function defenseBody(');j=probe.find('\n function ',i+2);part=probe[i:j];m=re.search(r'body\(c\.kind,.*?\);',part,re.S);assert m;call=m.group(0)
 edit(call,"qa8.actor={role:'cat',id:s.cats.indexOf(c),ref:qa8.identity(c),room:c.room,root:pos,size};"+call+"qa8.actor=null;")
@@ -40,7 +40,8 @@ for token,kind in [('KitchenKillFeedback.paint','kill'),('KitchenFrostState8.pai
  n=probe.count(token+'(')
  if n:probe=probe.replace(token+'(',f"qa8.callCue('{kind}',{token},")
  elif any(x.startswith(token+'=') for x in A.cue_call):raise ValueError('Required actual cue call absent: '+token)
-if 'function productionFlowMark(' in probe:scope('productionFlowMark',"qa8.newCue('productionFlow',{kind,x,y,size,age,shortage})",'cue')
+if 'function productionFlowMark(' in probe:
+ probe,n=re.subn(r'(?<!function )\bproductionFlowMark\(',"qa8.callCue('productionFlow',productionFlowMark,",probe);assert n>0,n
 if 'function drawRepairFeedback(' in probe:scope('drawRepairFeedback',"qa8.newCue('repairHealSource',{})",'cue')
 # Input to the exact layout captured separately from output. Keep only actual identities and geometry.
 bounds='[4,sceneTop+3,352,Math.max(18,sceneBottom-sceneTop-6)]'
@@ -64,7 +65,7 @@ HOOK=r"""(()=>{
  const bounds=ps=>{if(!ps.length)return null;const xs=ps.map(p=>p[0]),ys=ps.map(p=>p[1]),x=Math.min(...xs),y=Math.min(...ys);return [x,y,Math.max(...xs)-x,Math.max(...ys)-y]};
  const rect=(g,x,y,w,h)=>bounds([P(g,x,y),P(g,x+w,y),P(g,x,y+h),P(g,x+w,y+h)]);
  q.newCue=(kind,meta)=>({kind,meta,id:++q.serial});
- q.callCue=(kind,fn,...args)=>{const prev=q.cue,a=args[1],nums=args.slice(2).filter(Number.isFinite);let meta={nums};if(kind==='kill'&&a)meta={...meta,at:a.at,duration:a.duration,ice:a.ice,actor:refs.has(a.actor)?refs.get(a.actor):null,hasReceipt:!!a.receipt,target:a.target};else if(kind==='frost'&&a&&typeof a==='object'){meta={...meta,x:a.x,y:a.y,rect:a.rect,segments:a.segments,alpha:a.alpha}}else if(kind==='protection'&&a){meta={...meta,rect:a.rect,rows:a.rows}}q.cue=q.newCue(kind,meta);try{return fn(...args)}finally{q.cue=prev}};
+ q.callCue=(kind,fn,...args)=>{const prev=q.cue,a=args[1],nums=args.slice(2).filter(Number.isFinite);let meta={nums};if(kind==='kill'&&a)meta={...meta,at:a.at,duration:a.duration,ice:a.ice,actor:refs.has(a.actor)?refs.get(a.actor):null,hasReceipt:!!a.receipt,target:a.target};else if(kind==='frost'&&a&&typeof a==='object'){meta={...meta,x:a.x,y:a.y,rect:a.rect,segments:a.segments,alpha:a.alpha}}else if(kind==='protection'&&a){meta={...meta,rect:a.rect,rows:a.rows}}else if(kind==='productionFlow'){meta={kind:args[0],x:args[1],y:args[2],size:args[3],age:args[4],shortage:args[5]}}q.cue=q.newCue(kind,meta);try{return fn(...args)}finally{q.cue=prev}};
  q.panel=(g,x,y,w,h,color)=>q.panels.push({...q.label,painted:rect(g,x,y,w,h),color,order:++q.order});
  q.finalize=()=>q.frames.push({id:q.sequence,ui:q.ui,labels:q.labels,panels:q.panels,arts:q.arts,vfx:q.vfx,layout:q.layout});
  const cue=g=>q.active&&main(g)&&q.cue;
