@@ -1,0 +1,31 @@
+'use strict';
+const A=require('node:assert/strict'),M=require('./night-motion'),path=require('node:path');
+const root=path.resolve(__dirname,'../../..'),R=require(path.join(root,'R50-restored-clean/wechat/rules.js'));
+const old=require(path.join(root,'kitchen-next-20261203/restore-git-ui-8f2ad82/combat/night-action/night-action.js'))();
+let count=0;
+for(const [i,kind] of R.cats.entries()){
+ const key=R.nightSkills[i][1],base={kind,time:2,at:3,next:7,goal:7,skillUntil:2.7,paw:0,hitUntil:0,result:'live',rooms:[]};
+ const snapshot=JSON.stringify(base),pose=old.appearance(base,true),moving=M.appearance(base,key,pose);
+ A.equal(moving.pose,key==='dash'?2:1);A.equal(JSON.stringify(base),snapshot);
+ const hit={...base,hitUntil:2.2};A.equal(M.appearance(hit,key,old.appearance(hit,true)).pose,3);
+ const stopped={...base,at:7,next:7};A.equal(M.appearance(stopped,key,old.appearance(stopped,true)).pose,['bash','dig','reach'].includes(key)?0:2);
+ const gate={...base,next:3};A.equal(M.appearance(gate,key,old.appearance(gate,true)).pose,2);
+ const ordinary={...gate,skillUntil:0,paw:.6};A.deepEqual(M.appearance(ordinary,key,old.appearance(ordinary,true)),old.appearance(ordinary,true));
+ count++;
+}
+A.equal(count,19);
+const l=R.mapLayout(0,2);
+A.equal(M.initialFace({at:0,next:0,goal:0},l),1);
+A.equal(M.initialFace({at:1,next:3,goal:3},l),-1);
+A.equal(M.initialFace({at:1,next:4,goal:4},l),1);
+A.equal(M.initialFace({at:0,next:1,goal:1},l),1);
+const n={result:'live',at:8,next:8,goal:8,time:4,food:0,rooms:[{}, {looted:false,pickProgress:.3,nightPickup:.6},{},{}]};
+const frozen=JSON.stringify(n);A.deepEqual(M.pickup(n),{room:1,ratio:.5});A.deepEqual(M.pickup(n),{room:1,ratio:.5});A.equal(JSON.stringify(n),frozen);
+A.equal(M.pickup({...n,goal:0}),null);A.equal(M.pickup({...n,next:4}),null);A.equal(M.pickup({...n,result:'lost'}),null);
+const prior=M.lootedMask(n);A.equal(prior,0);
+n.food=1;n.rooms[1].looted=true;n.rooms[1].mealTakenAt=4;
+A.deepEqual(M.pantryReceipts(0,prior,n),[1]);A.equal(M.pickup(n),null);
+A.deepEqual(M.pantryReceipts(1,prior,n),[]);A.deepEqual(M.pantryReceipts(0,M.lootedMask(n),n),[]);
+A.deepEqual(M.pantryReceipts(0,prior,{...n,at:4,next:4}),[],'skill reach is not ordinary pantry completion');
+A.deepEqual(M.pantryReceipts(0,prior,{...n,time:4.1}),[],'old saved meal not replayed');
+console.log('PASS all 19 actual skill-key mappings, actual movement/targeted skill exit, hurt and ordinary priority, direction reset, true pantry progress/one receipt, no rule mutation');
