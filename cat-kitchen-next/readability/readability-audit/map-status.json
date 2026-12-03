@@ -1,0 +1,5 @@
+{
+  "scope": "mapLabel44 status typography only; same 15-high plate, label content and target",
+  "before": "fitText(x2+4,b-4,status,w2-8,10,'#f1e3c3',650);",
+  "after": "fitText(x2+4,b-3,status,w2-8,12,'#f1e3c3',650);"
+}
