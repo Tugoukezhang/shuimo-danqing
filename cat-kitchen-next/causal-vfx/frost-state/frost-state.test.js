@@ -24,6 +24,12 @@ const fresh={...s,cats:s.cats.map(x=>({...x}))};
 assert.equal(M.active(fresh,fresh.cats[1],0),null); // loaded legacy stun, no provenance
 const n=F.create(),p=make(),bell=make('长舌猫'),old={t:42,status:'live',cats:[p,bell]};const candidates=n.beforeGuardian(old,0);p.stun=3;n.guardian(old,0,candidates,0);
 p.stun=2;old.t++;bell.bellAt=old.t;old.cats=[p];n.reconcile(old);assert.equal(n.active(old,p,0),null); // bell actor pruned this beat
+const weak=F.create(),original=make(),replacement=make(),same={t:52,status:'live',cats:[original]};
+const eligible=weak.beforeGuardian(same,0);original.stun=3;weak.guardian(same,0,eligible,0);
+assert.ok(weak.active(same,original,0));
+same.t++;replacement.stun=2;same.cats=[replacement];weak.reconcile(same);
+assert.equal(weak.active(same,original,0),null);
+assert.equal(weak.active(same,replacement,0),null); // exact same room/stun, different identity
 const q=F.geometry(100,240,43,62,612);assert.ok(q&&q.rect[2]<20&&q.rect[3]<5&&q.alpha===.86);
 assert.equal(F.geometry(1,240,43,62,612),null);assert.equal(F.geometry(100,613,43,62,612),null);
 const roster=F.layout([{actor:a,x:100,y:240,size:43},{actor:b,x:100,y:240,size:43},{actor:c,x:134,y:240,size:43}],62,612);
