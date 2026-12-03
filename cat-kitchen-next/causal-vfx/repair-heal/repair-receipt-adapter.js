@@ -1,0 +1,16 @@
+'use strict';
+// Exact Stage7 rules, short unique mutation anchors. A caller composing with
+// another module must provide its independently locked exact pre-SHA.
+const {createHash}=require('node:crypto'),BASE='7537a8f6e987cffa7710d91b419e00c2a67ee67d83ffef019a06b5672eff7de9',hash=x=>createHash('sha256').update(x).digest('hex');
+const edits=[
+ ["if(broth&&s.t%6===0&&r.hp<65&&r.food>=3){r.food-=3;r.hp=Math.min(65,r.hp+4*broth);}", "if(broth&&s.t%6===0&&r.hp<65&&r.food>=3){const repairHpBefore=r.hp;r.food-=3;r.hp=Math.min(65,r.hp+4*broth);KitchenRepairReceipt.emit(visual,s.t,i,i,'chef','broth',r,repairHpBefore,r.hp,{types:['broth'],paidFood:3});}"],
+ ["if(target)target.door=Math.min(90,target.door+5*pulley);", "if(target){const pulleyBefore=target.door;target.door=Math.min(90,target.door+5*pulley);KitchenRepairReceipt.emit(visual,s.t,i,s.rooms.indexOf(target),'door','pulley',r,pulleyBefore,target.door,{types:['pulley']});}"],
+ ["if(r.door&&!(s.t<=r.stickyUntil))r.door=Math.min(90,r.door+repairRate(r));", "if(r.door&&!(s.t<=r.stickyUntil)){const repairBefore=r.door;r.door=Math.min(90,r.door+repairRate(r));KitchenRepairReceipt.emit(visual,s.t,i,i,'door','repair',r,repairBefore,r.door,()=>{const powered=!!levels(r,'power'),supply=energy(r),pumpActive=powered&&supply.made>supply.need&&!!levels(r,'pump');return {types:pumpActive?['repair','pump']:['repair'],powered,pumpActive};});}"],
+ ["if(s.rooms[dst].door>0)s.rooms[dst].door=Math.min(90,s.rooms[dst].door+4*levels(r,'cart'));", "if(s.rooms[dst].door>0){const cartBefore=s.rooms[dst].door;s.rooms[dst].door=Math.min(90,s.rooms[dst].door+4*levels(r,'cart'));KitchenRepairReceipt.emit(visual,s.t,i,dst,'door','cart',r,cartBefore,s.rooms[dst].door,{types:['cart']});}"],
+ ["r.hp=Math.min(65,r.hp+2*levels(r,'bento'));", "const bentoBefore=r.hp;r.hp=Math.min(65,r.hp+2*levels(r,'bento'));KitchenRepairReceipt.emit(visual,s.t,c.room,c.room,'chef','bento',r,bentoBefore,r.hp,{types:['bento'],stage:'kill',shotIndex:waterLevels||ice?s.shots.length-1:null});"],
+ ["if(trailRoomLive(s,i)&&r.shield===1)r.hp=Math.min(65,r.hp+4*levels(r,'pears'));", "if(trailRoomLive(s,i)&&r.shield===1){const pearsBefore=r.hp;r.hp=Math.min(65,r.hp+4*levels(r,'pears'));KitchenRepairReceipt.emit(visual,s.t,i,i,'chef','pears',r,pearsBefore,r.hp,{types:['pears'],stage:'shield-expiry'});}"]
+];
+function mutate(src,pairs){const from=src.indexOf('function second(s,visual){'),to=src.indexOf('function fitPatrol(',from);if(from<0||to<0)throw Error('missing Rules.second scope');let x=src.slice(from,to);for(const [a,b] of pairs){if(x.split(a).length!==2)throw Error('repair anchor mismatch: '+a.slice(0,90));x=x.replace(a,b);}return src.slice(0,from)+x+src.slice(to);}
+function applyRepairReceipt(old,source,expectedSHA=BASE){if(hash(old)!==expectedSHA)throw Error('unexpected locked repair rules');return source+'\n'+mutate(old,edits);}
+function revertRepairReceipt(old,source,expectedSHA=BASE){const prefix=source+'\n';if(!old.startsWith(prefix))throw Error('prefix mismatch');const exact=mutate(old.slice(prefix.length),edits.slice().reverse().map(([a,b])=>[b,a]));if(hash(exact)!==expectedSHA)throw Error('repair reverse hash');return exact;}
+module.exports={BASE,applyRepairReceipt,revertRepairReceipt};
