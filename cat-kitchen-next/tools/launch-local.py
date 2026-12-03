@@ -24,6 +24,11 @@ EXPECTED = {
         "rulesSHA256": "8e91bde3ddbf76029493b14f2ae2b2e43501c01295b762400313e3a6fe25a941",
         "entrySHA256": "f45888803818722096dc8c1c2448a355921f687db8c328ce05803ea94dc62981",
     },
+    "11g": {
+        "screenSHA256": "684b3c0b84c198b360b16cb6572f65ed9cca680894e990b5705e0e633caad124",
+        "rulesSHA256": "d7f890ec54368b5842496e54df6995101983599eb7b604c6edfd53269b076e6e",
+        "entrySHA256": "7f5eb5c3b8b921211f3514a3816ec7d46c2462cac2897c5fdca68d7a70361ebf",
+    },
     "11": {
         "screenSHA256": "c56e68fbf4edc4afbd7aa18d6272116426d7aa68fdfe4fa8ba10b41759e4e205",
         "rulesSHA256": "a80d659fcb334201634d6e3d0002ce22520469ca1ee176c0efdb56320209dea4",
@@ -60,8 +65,12 @@ def validate(zip_path, base):
 
 
 def assemble(base, stage):
-    step = CHECKOUT / ("stage" + stage)
-    builder = runpy.run_path(str(step / ("assemble-stage" + stage + ".py")))
+    if stage == "11g":
+        step = CHECKOUT / "gutter-refund"
+        builder = runpy.run_path(str(step / "assemble-gutter.py"))
+    else:
+        step = CHECKOUT / ("stage" + stage)
+        builder = runpy.run_path(str(step / ("assemble-stage" + stage + ".py")))
     entry, meta, parts = builder["build_sources"](base, CHECKOUT, step)
     expected = {**EXPECTED[stage], **COMMON}
     if any(meta.get(k) != v for k, v in expected.items()):
@@ -118,7 +127,7 @@ def main():
     p.add_argument("--r50-zip", type=Path, required=True)
     p.add_argument("--base", type=Path, required=True,
                    help="User's existing extracted R50 folder containing play.html")
-    p.add_argument("--stage", choices=("10", "11"), default="11")
+    p.add_argument("--stage", choices=("10", "11", "11g"), default="11")
     p.add_argument("--serve", action="store_true", help="After verification, run local H5")
     p.add_argument("--port", type=int, default=8765)
     a = p.parse_args()
