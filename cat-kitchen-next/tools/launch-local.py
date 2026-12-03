@@ -124,6 +124,7 @@ EXPECTED = {
         "entrySHA256": "c1a15e78fb9e081478c8b34f79f60a550dc1bfc78d5302aef8165d0c3a988d76",
     },
 }
+STAGE_ALIASES = {"playtest-20261204": "11gdrpmfrwhetmtavr"}
 COMMON = {
     "hostSHA256": "4fce83a029913d0f824338d9fc5f769b606e49121b5670a50560d56d1aea41b2",
     "nativeSHA256": "ed54f25576af07ec35a46275db41c72c14101bba7efe4b987411aaa5c14e7fa9",
@@ -154,6 +155,8 @@ def validate(zip_path, base):
 
 
 def assemble(base, stage):
+    requested = stage
+    stage = STAGE_ALIASES.get(stage, stage)
     if stage == "11gdrpmfrwhetmtavr":
         step = CHECKOUT / "settlement-audit"
         builder = runpy.run_path(str(step / "assemble-chapter-reward.py"))
@@ -218,8 +221,11 @@ def assemble(base, stage):
     original = MEDIA.findall((base / "play.html").read_text(encoding="utf-8"))
     if len(original) != 45 or MEDIA.findall(entry) != original:
         raise ValueError("Existing 45 media entries changed")
-    return entry_bytes, {**expected, "stage": stage, "entryBytes": len(entry_bytes),
-                         "originalMediaIdentical": len(original)}
+    report = {**expected, "stage": stage, "entryBytes": len(entry_bytes),
+              "originalMediaIdentical": len(original)}
+    if requested != stage:
+        report["requestedStage"] = requested
+    return entry_bytes, report
 
 
 def serve_local(content, port):
@@ -261,7 +267,7 @@ def main():
     p.add_argument("--r50-zip", type=Path, required=True)
     p.add_argument("--base", type=Path, required=True,
                    help="User's existing extracted R50 folder containing play.html")
-    p.add_argument("--stage", choices=("10", "11", "11g", "11gd", "11gdr", "11gdrp", "11gdrpm", "11gdrpmf", "11gdrpmfr", "11gdrpmfrw", "11gdrpmfrwh", "11gdrpmfrwhe", "11gdrpmfrwhet", "11gdrpmfrwhetm", "11gdrpmfrwhetmt", "11gdrpmfrwhetmta", "11gdrpmfrwhetmtav", "11gdrpmfrwhetmtavr"), default="11")
+    p.add_argument("--stage", choices=(*EXPECTED, *STAGE_ALIASES), default="11")
     p.add_argument("--serve", action="store_true", help="After verification, run local H5")
     p.add_argument("--port", type=int, default=8765)
     a = p.parse_args()

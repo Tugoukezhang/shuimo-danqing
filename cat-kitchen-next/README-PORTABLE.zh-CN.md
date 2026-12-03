@@ -2,9 +2,27 @@
 
 **本目录是增量源码，不是包含原 R50 美术和完整工程的游戏安装包。**
 
-**最新已验证可选试玩候选：11gdrpmfrwhetmtavr。** 下方 Windows、macOS、Linux 完整命令已显式选择 `--stage 11gdrpmfrwhetmtavr --port 8782`，本机打开 [http://127.0.0.1:8782/](http://127.0.0.1:8782/)；包含资源反馈、等级牌可读性、建造确认按钮、全览及聚焦房间状态牌、小屏地图rail触控、走路姿态及单水弹受击衔接、过期动作重播、实战房名/难度文字交叠及首次选房状态牌与缩放栏交叠、新手误点空格后返回路径及首次来猫的实际操作引导及真实单次水花接触点漂移修正、章节胜利自动奖励确认。程序不指定 `--stage` 仍默认原Stage11，旧版回滚均保留。
+## 推荐试玩：playtest-20261204（阶段候选）
 
-Stage11 固定产品源码：`bcc6e920382258e42548d82c6fed62108f026c9e`；可回滚 Stage10：`d6ddd4d12953d683f4c15a5268f8908b4ba0aec9`。本启动入口只复用已经审计的各级组装器，没有添加游戏功能。保留原 Stage10 稳定回滚，Stage11 仍是限定验收候选。
+**`playtest-20261204` 是 `11gdrpmfrwhetmtavr` 的易记别名，产品字节完全相同。** 推荐端口8782；不指定 `--stage` 仍是原 Stage11，所有旧 `--stage` 参数保持。原产品锁固定在 `f3651dea8190ea5850c30257132b6dd3c0dcac79`，新增仅别名、验收和说明，不是新独立游戏安装包。
+
+**你仍需要从自己的 ChatGPT 文件库/已有本地备份获取原始 `kitchen-R50.zip`，并正常解压它。** GitHub 仅提供独立增量源码，**源码ZIP本身不能直接试玩，不含原 R50 整包或45项原媒体**。完整目录解压后进入 `cat-kitchen-next`。参见下方原包哈希和依赖。安装 Python 3.10+、Node.js 20+ 即可，不需要 pip/npm/Docker。
+
+照抄（替换成实际 R50 ZIP 与解压目录）：
+
+Windows PowerShell：
+```powershell
+py -3 -X utf8 .\tools\launch-local.py --r50-zip "D:\Games\kitchen-R50.zip" --base "D:\Games\R50" --stage playtest-20261204 --port 8782 --serve
+```
+
+macOS / Linux Terminal：
+```bash
+python3 -X utf8 tools/launch-local.py --r50-zip "$HOME/Games/kitchen-R50.zip" --base "$HOME/Games/R50" --stage playtest-20261204 --port 8782 --serve
+```
+
+看到 `requestedStage: playtest-20261204`、`stage: 11gdrpmfrwhetmtavr`、`originalMediaIdentical: 45` 和 `Local H5` 后，同一台电脑打开 [http://127.0.0.1:8782/](http://127.0.0.1:8782/)。这是浏览器 H5 阶段试玩候选；**未达到上线、真实手机性能、新原画/连续手绘帧和微信正式编译硬门。**
+
+[一页试玩更新与组合验收记录](qa/PLAYTEST-20261204.zh-CN.md)。Stage11 固定产品源码 `bcc6e920382258e42548d82c6fed62108f026c9e`；Stage10 固定回滚 `d6ddd4d12953d683f4c15a5268f8908b4ba0aec9`。
 
 ## 一、只准备三样东西
 
@@ -27,7 +45,7 @@ Stage11 固定产品源码：`bcc6e920382258e42548d82c6fed62108f026c9e`；可回
 ```powershell
 py -3 --version
 node --version
-py -3 -X utf8 .\tools\launch-local.py --r50-zip "D:\Games\kitchen-R50.zip" --base "D:\Games\R50" --stage 11gdrpmfrwhetmtavr --port 8782 --serve
+py -3 -X utf8 .\tools\launch-local.py --r50-zip "D:\Games\kitchen-R50.zip" --base "D:\Games\R50" --stage playtest-20261204 --port 8782 --serve
 ```
 
 没有 `py` 命令但已安装 Python 的计算机可将 `py -3` 替换为 `python`。若想只独立核对原包 SHA256：`Get-FileHash -Algorithm SHA256 "D:\Games\kitchen-R50.zip"`。
@@ -37,14 +55,14 @@ py -3 -X utf8 .\tools\launch-local.py --r50-zip "D:\Games\kitchen-R50.zip" --bas
 ```bash
 python3 --version
 node --version
-python3 -X utf8 tools/launch-local.py --r50-zip "$HOME/Games/kitchen-R50.zip" --base "$HOME/Games/R50" --stage 11gdrpmfrwhetmtavr --port 8782 --serve
+python3 -X utf8 tools/launch-local.py --r50-zip "$HOME/Games/kitchen-R50.zip" --base "$HOME/Games/R50" --stage playtest-20261204 --port 8782 --serve
 ```
 
 若只想独立核对原包：macOS `shasum -a 256 ~/Games/kitchen-R50.zip`，Linux `sha256sum ~/Games/kitchen-R50.zip`。启动器本身已强制执行该校验。
 
-见到 `stage: 11gdrpmfrwhetmtavr`（JSON中为字符串）、`originalMediaIdentical: 45`、完整哈希以及 `Local H5: http://127.0.0.1:8782/` 即启动最新候选成功。在**同一台电脑**浏览器打开 [http://127.0.0.1:8782/](http://127.0.0.1:8782/)；保持命令行进程运行，Ctrl+C 停止。
+见到 `requestedStage: playtest-20261204` 和 `stage: 11gdrpmfrwhetmtavr`（JSON中为字符串）、`originalMediaIdentical: 45`、完整哈希以及 `Local H5: http://127.0.0.1:8782/` 即启动最新候选成功。在**同一台电脑**浏览器打开 [http://127.0.0.1:8782/](http://127.0.0.1:8782/)；保持命令行进程运行，Ctrl+C 停止。
 
-上面的命令直接体验11gdrpmfrwhetmtavr；无 `--stage` 时程序仍默认原Stage11。体验旧版时，把示例中 `--stage 11gdrpmfrwhetmtavr --port 8782` 整段替换为所选旧版及不同端口，如 `--stage 11gdrpmfrwhetmtav --port 8781`。删掉 `--serve` 即仅组装、校验、打印摘要，不启动服务器。若8782已被本机其它程序占用，改为未占用端口（例如8783）并打开对应本机地址。
+上面的命令直接体验 playtest-20261204（等价于旧参数 `--stage 11gdrpmfrwhetmtavr`）；无 `--stage` 时程序仍默认原Stage11。体验旧版时，把示例中 `--stage playtest-20261204 --port 8782` 整段替换为所选旧版及不同端口，如 `--stage 11gdrpmfrwhetmtav --port 8781`。删掉 `--serve` 即仅组装、校验、打印摘要，不启动服务器。若8782已被本机其它程序占用，改为未占用端口（例如8783）并打开对应本机地址。
 
 启动器不会解压、改写、生成独立 HTML 文件、复制、导出或上传原 R50 和任何原媒体；组合页面仅在内存生成，并仅对当前电脑的 `127.0.0.1` 浏览器开发预览开放。不向其他机器联网提供页面，不开放本地文件目录，不创建完整资源包。需要换电脑时仍必须有你自己合法持有的原始 R50 输入及源码。
 
@@ -62,7 +80,7 @@ python3 -X utf8 tools/launch-local.py --r50-zip "$HOME/Games/kitchen-R50.zip" --
 
 host SHA256 两者均为 `4fce83a029913d0f824338d9fc5f769b606e49121b5670a50560d56d1aea41b2`；native SHA256 均为 `ed54f25576af07ec35a46275db41c72c14101bba7efe4b987411aaa5c14e7fa9`。
 
-Stage10 回滚演示：将上面命令的 `--stage 11gdrpmfrwhetmtavr --port 8782` 替换为 `--stage 10 --port 8766`（保持 `--serve`），打开 [http://127.0.0.1:8766/](http://127.0.0.1:8766/) 即可用同一原 R50 组装 Stage10。端口不同，浏览器站点存档通常隔离；不要清空现有浏览器站点数据或删除原包，不强行跨版本迁移存档。回滚没有覆盖 Stage11、R50 或 main。若组装器报 ZIP/输入/manifest/SHA 错误，先检查原包版本、路径、固定源码是否完整；**不要改哈希来绕过检查**。
+Stage10 回滚演示：将上面命令的 `--stage playtest-20261204 --port 8782` 替换为 `--stage 10 --port 8766`（保持 `--serve`），打开 [http://127.0.0.1:8766/](http://127.0.0.1:8766/) 即可用同一原 R50 组装 Stage10。端口不同，浏览器站点存档通常隔离；不要清空现有浏览器站点数据或删除原包，不强行跨版本迁移存档。回滚没有覆盖 Stage11、R50 或 main。若组装器报 ZIP/输入/manifest/SHA 错误，先检查原包版本、路径、固定源码是否完整；**不要改哈希来绕过检查**。
 
 ## 四、H5 与微信小游戏正式编译不是一回事
 
