@@ -4,6 +4,8 @@
 
 ## 推荐试玩：playtest-20261204（阶段候选）
 
+**固定源码 ZIP：[点击下载 playtest-20261204](https://github.com/Tugoukezhang/shuimo-danqing/archive/83cc84deb9ff9d30294291305471821b2480f356.zip)**（提交 `83cc84deb9ff9d30294291305471821b2480f356`；包括新启动器与测试/说明，不含原 R50 完整工程）。解压后进入其中的 `cat-kitchen-next` 目录；不要仅下载单个启动脚本。
+
 **`playtest-20261204` 是 `11gdrpmfrwhetmtavr` 的易记别名，产品字节完全相同。** 推荐端口8782；不指定 `--stage` 仍是原 Stage11，所有旧 `--stage` 参数保持。原产品锁固定在 `f3651dea8190ea5850c30257132b6dd3c0dcac79`，新增仅别名、验收和说明，不是新独立游戏安装包。
 
 **你仍需要从自己的 ChatGPT 文件库/已有本地备份获取原始 `kitchen-R50.zip`，并正常解压它。** GitHub 仅提供独立增量源码，**源码ZIP本身不能直接试玩，不含原 R50 整包或45项原媒体**。完整目录解压后进入 `cat-kitchen-next`。参见下方原包哈希和依赖。安装 Python 3.10+、Node.js 20+ 即可，不需要 pip/npm/Docker。
