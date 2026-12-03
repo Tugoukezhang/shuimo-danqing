@@ -2,13 +2,13 @@
 
 **本目录是增量源码，不是包含原 R50 美术和完整工程的游戏安装包。**
 
-**最新已验证可选试玩候选：11gdrpmfrwh。** 下方 Windows、macOS、Linux 完整命令已显式选择 `--stage 11gdrpmfrwh --port 8775`，本机打开 [http://127.0.0.1:8775/](http://127.0.0.1:8775/)；包含资源反馈、等级牌可读性、建造确认按钮、全览及聚焦房间状态牌、小屏地图rail触控、走路姿态及单水弹受击衔接改进。程序不指定 `--stage` 仍默认原Stage11，旧版回滚均保留。
+**最新已验证可选试玩候选：11gdrpmfrwhe。** 下方 Windows、macOS、Linux 完整命令已显式选择 `--stage 11gdrpmfrwhe --port 8776`，本机打开 [http://127.0.0.1:8776/](http://127.0.0.1:8776/)；包含资源反馈、等级牌可读性、建造确认按钮、全览及聚焦房间状态牌、小屏地图rail触控、走路姿态及单水弹受击衔接与过期动作重播修正。程序不指定 `--stage` 仍默认原Stage11，旧版回滚均保留。
 
 Stage11 固定产品源码：`bcc6e920382258e42548d82c6fed62108f026c9e`；可回滚 Stage10：`d6ddd4d12953d683f4c15a5268f8908b4ba0aec9`。本启动入口只复用已经审计的各级组装器，没有添加游戏功能。保留原 Stage10 稳定回滚，Stage11 仍是限定验收候选。
 
 ## 一、只准备三样东西
 
-1. 本仓库固定提交的源码 ZIP（GitHub 的 Source code ZIP，**不是 R50 完整包**），解压后进入 `cat-kitchen-next` 目录。其 `tools/launch-local.py`、`src/`、`aid/`、`tutorial/`、`scout/` 和 `combat/`、`ui/`、`game/`、`release/`、`ground-effects/`、`causal-vfx/`、`readability/`、`stage10/`、`stage11/` 必须一起保留，不能仅复制 stage11 目录。如要启用可选的11g，一并保留 `gutter-refund/`；11gd 另保留 `dynamo-refund/`；11gdr 再保留 `rank-ink/`；11gdrp 还需 `purchase-ink/`；11gdrpm/11gdrpmf/11gdrpmfr 保留 `map-audit/`；11gdrpmfrw/11gdrpmfrwh 再保留 `motion-audit/`。建议保留完整 `cat-kitchen-next` 源码目录。
+1. 本仓库固定提交的源码 ZIP（GitHub 的 Source code ZIP，**不是 R50 完整包**），解压后进入 `cat-kitchen-next` 目录。其 `tools/launch-local.py`、`src/`、`aid/`、`tutorial/`、`scout/` 和 `combat/`、`ui/`、`game/`、`release/`、`ground-effects/`、`causal-vfx/`、`readability/`、`stage10/`、`stage11/` 必须一起保留，不能仅复制 stage11 目录。如要启用可选的11g，一并保留 `gutter-refund/`；11gd 另保留 `dynamo-refund/`；11gdr 再保留 `rank-ink/`；11gdrp 还需 `purchase-ink/`；11gdrpm/11gdrpmf/11gdrpmfr 保留 `map-audit/`；11gdrpmfrw/11gdrpmfrwh/11gdrpmfrwhe 再保留 `motion-audit/`。建议保留完整 `cat-kitchen-next` 源码目录。
 2. 自己合法持有的 **原始 `kitchen-R50.zip`**（不经本仓库获取）。SHA256 必须为：
 
    ```text
@@ -27,7 +27,7 @@ Stage11 固定产品源码：`bcc6e920382258e42548d82c6fed62108f026c9e`；可回
 ```powershell
 py -3 --version
 node --version
-py -3 -X utf8 .\tools\launch-local.py --r50-zip "D:\Games\kitchen-R50.zip" --base "D:\Games\R50" --stage 11gdrpmfrwh --port 8775 --serve
+py -3 -X utf8 .\tools\launch-local.py --r50-zip "D:\Games\kitchen-R50.zip" --base "D:\Games\R50" --stage 11gdrpmfrwhe --port 8776 --serve
 ```
 
 没有 `py` 命令但已安装 Python 的计算机可将 `py -3` 替换为 `python`。若想只独立核对原包 SHA256：`Get-FileHash -Algorithm SHA256 "D:\Games\kitchen-R50.zip"`。
@@ -37,14 +37,14 @@ py -3 -X utf8 .\tools\launch-local.py --r50-zip "D:\Games\kitchen-R50.zip" --bas
 ```bash
 python3 --version
 node --version
-python3 -X utf8 tools/launch-local.py --r50-zip "$HOME/Games/kitchen-R50.zip" --base "$HOME/Games/R50" --stage 11gdrpmfrwh --port 8775 --serve
+python3 -X utf8 tools/launch-local.py --r50-zip "$HOME/Games/kitchen-R50.zip" --base "$HOME/Games/R50" --stage 11gdrpmfrwhe --port 8776 --serve
 ```
 
 若只想独立核对原包：macOS `shasum -a 256 ~/Games/kitchen-R50.zip`，Linux `sha256sum ~/Games/kitchen-R50.zip`。启动器本身已强制执行该校验。
 
-见到 `stage: 11gdrpmfrwh`（JSON中为字符串）、`originalMediaIdentical: 45`、完整哈希以及 `Local H5: http://127.0.0.1:8775/` 即启动最新候选成功。在**同一台电脑**浏览器打开 [http://127.0.0.1:8775/](http://127.0.0.1:8775/)；保持命令行进程运行，Ctrl+C 停止。
+见到 `stage: 11gdrpmfrwhe`（JSON中为字符串）、`originalMediaIdentical: 45`、完整哈希以及 `Local H5: http://127.0.0.1:8776/` 即启动最新候选成功。在**同一台电脑**浏览器打开 [http://127.0.0.1:8776/](http://127.0.0.1:8776/)；保持命令行进程运行，Ctrl+C 停止。
 
-上面的命令直接体验11gdrpmfrwh；无 `--stage` 时程序仍默认原Stage11。体验旧版时，把示例中 `--stage 11gdrpmfrwh --port 8775` 整段替换为所选旧版及不同端口，如 `--stage 11gdrpmfrw --port 8774`。删掉 `--serve` 即仅组装、校验、打印摘要，不启动服务器。若8775已被本机其它程序占用，改为未占用端口（例如8776）并打开对应本机地址。
+上面的命令直接体验11gdrpmfrwhe；无 `--stage` 时程序仍默认原Stage11。体验旧版时，把示例中 `--stage 11gdrpmfrwhe --port 8776` 整段替换为所选旧版及不同端口，如 `--stage 11gdrpmfrwh --port 8775`。删掉 `--serve` 即仅组装、校验、打印摘要，不启动服务器。若8776已被本机其它程序占用，改为未占用端口（例如8777）并打开对应本机地址。
 
 启动器不会解压、改写、生成独立 HTML 文件、复制、导出或上传原 R50 和任何原媒体；组合页面仅在内存生成，并仅对当前电脑的 `127.0.0.1` 浏览器开发预览开放。不向其他机器联网提供页面，不开放本地文件目录，不创建完整资源包。需要换电脑时仍必须有你自己合法持有的原始 R50 输入及源码。
 
@@ -62,7 +62,7 @@ python3 -X utf8 tools/launch-local.py --r50-zip "$HOME/Games/kitchen-R50.zip" --
 
 host SHA256 两者均为 `4fce83a029913d0f824338d9fc5f769b606e49121b5670a50560d56d1aea41b2`；native SHA256 均为 `ed54f25576af07ec35a46275db41c72c14101bba7efe4b987411aaa5c14e7fa9`。
 
-Stage10 回滚演示：将上面命令的 `--stage 11gdrpmfrwh --port 8775` 替换为 `--stage 10 --port 8766`（保持 `--serve`），打开 [http://127.0.0.1:8766/](http://127.0.0.1:8766/) 即可用同一原 R50 组装 Stage10。端口不同，浏览器站点存档通常隔离；不要清空现有浏览器站点数据或删除原包，不强行跨版本迁移存档。回滚没有覆盖 Stage11、R50 或 main。若组装器报 ZIP/输入/manifest/SHA 错误，先检查原包版本、路径、固定源码是否完整；**不要改哈希来绕过检查**。
+Stage10 回滚演示：将上面命令的 `--stage 11gdrpmfrwhe --port 8776` 替换为 `--stage 10 --port 8766`（保持 `--serve`），打开 [http://127.0.0.1:8766/](http://127.0.0.1:8766/) 即可用同一原 R50 组装 Stage10。端口不同，浏览器站点存档通常隔离；不要清空现有浏览器站点数据或删除原包，不强行跨版本迁移存档。回滚没有覆盖 Stage11、R50 或 main。若组装器报 ZIP/输入/manifest/SHA 错误，先检查原包版本、路径、固定源码是否完整；**不要改哈希来绕过检查**。
 
 ## 四、H5 与微信小游戏正式编译不是一回事
 
@@ -176,11 +176,20 @@ Stage10 回滚演示：将上面命令的 `--stage 11gdrpmfrwh --port 8775` 替�
 - rules/host/native及45原媒体不变；启动器 SHA256 `20d6073e816eb5bd286b28b105ca6731ed9e9c41fc475c4c6dac0f0c12f01d38`
 - 无stage仍默认原11，11gdrpmfr/11/10实际回滚。缺连续手绘帧、原画、真机/正式微信的门槛依旧，不冒称性能或视觉上线通过。
 
-## 十四、最新可选11gdrpmfrwh（单实际水弹受击时序）
+## 十四、旧可选11gdrpmfrwh（单实际水弹受击时序，保留回滚）
 
-使用开头对应系统命令 `--stage 11gdrpmfrwh --port 8775 --serve`。仅在唯一正式分配的真实活体单水弹确有直接伤害且无混合被动伤害时，让已有受击动作从原水弹抵达而非固定280ms开始。双宽真实普通门攻击/单喷水命中时序，提前样本各12→0；真实源、接触时间、原脚点、规则、原画不变。未知来源/混合和旧存档的原fallback保留；并未新绘制爪尖或手绘帧。详见[受击专项验收](motion-audit/DIRECT-HURT-REPORT.md)。
+把开头对应系统命令stage/port换为 `--stage 11gdrpmfrwh --port 8775 --serve`。仅在唯一正式分配的真实活体单水弹确有直接伤害且无混合被动伤害时，让已有受击动作从原水弹抵达而非固定280ms开始。双宽真实普通门攻击/单喷水命中时序，提前样本各12→0；真实源、接触时间、原脚点、规则、原画不变。未知来源/混合和旧存档的原fallback保留；并未新绘制爪尖或手绘帧。详见[受击专项验收](motion-audit/DIRECT-HURT-REPORT.md)。
 
 - screen SHA256 `782341805dc7b8ff42041a619a7e0f93990492db4ec03a4a87d39ae6fdd06a92`
 - entry SHA256 `b4b6df0a39b70a006fac24a696ed76fd205a28da77da79b93bad8d4f33b0c93d`
 - rules/host/native及45原媒体不变；启动器 SHA256 `2daea296f0513dd8f35b7746e97727933c1e3a0e34b5e743b473bbe6a020ff90`
 - 无stage仍默认原11；11gdrpmfrw/11/10真实回滚。仍缺连续手绘原帧、目视、真机、官方微信，虚拟时序不冒称流畅性能认证。
+
+## 十五、最新可选11gdrpmfrwhe（已证实过期的受击不重播）
+
+使用开头对应系统命令 `--stage 11gdrpmfrwhe --port 8776 --serve`。仅在有明确唯一直接水弹回执、受击已结束且结束HP未被后续事件改变时保存独立本机视觉过期证明，绑定原主存档精确内容；不改原主存档键、规则或图集。两尺寸实际保存退出同会话继续与真实刷新各14次旧受击→0；未到达的反例不删除，仍保留旧回退。视觉辅助记录为可失效的本地sidecar，下一拍或存档不匹配清理，未上传玩家存档内容。详见[过期受击报告](motion-audit/EXPIRED-HURT-REPORT.md)。
+
+- screen SHA256 `be8c24c6a337ab57dd7e2c4f351d327c5acf174a9decead6ce7d20e993682ef3`
+- entry SHA256 `1788b892ae656b0c70455ce4aade557a71bff29b052236ab5529e3f93318b167`
+- host/native 因同一机制可选侧存适配而更改，rules、原45媒体、原主存档不变；启动器 SHA256 `43f4af164e9bab87f2977b6d21702db506fc1ca9b3a012c91988f1802807d27f`
+- 无stage仍默认原11；11gdrpmfrwh/11/10真实回滚。没有新手绘帧、真正设备或正式微信编译认证。

@@ -24,6 +24,13 @@ EXPECTED = {
         "rulesSHA256": "8e91bde3ddbf76029493b14f2ae2b2e43501c01295b762400313e3a6fe25a941",
         "entrySHA256": "f45888803818722096dc8c1c2448a355921f687db8c328ce05803ea94dc62981",
     },
+    "11gdrpmfrwhe": {
+        "screenSHA256": "be8c24c6a337ab57dd7e2c4f351d327c5acf174a9decead6ce7d20e993682ef3",
+        "rulesSHA256": "48c27f661f37c3eb3f772796b6021c55cf27917ca00e0ad2e8265cde96f724ae",
+        "entrySHA256": "1788b892ae656b0c70455ce4aade557a71bff29b052236ab5529e3f93318b167",
+        "hostSHA256": "80659096dadfcbc0b545b4bb7267481e74ba34fbc2328007425b5bd050e9c4f6",
+        "nativeSHA256": "bad4099f1378f4443d7e0a8e7c21e38209e701c66918b9467d2128b10705e041",
+    },
     "11gdrpmfrwh": {
         "screenSHA256": "782341805dc7b8ff42041a619a7e0f93990492db4ec03a4a87d39ae6fdd06a92",
         "rulesSHA256": "48c27f661f37c3eb3f772796b6021c55cf27917ca00e0ad2e8265cde96f724ae",
@@ -105,7 +112,10 @@ def validate(zip_path, base):
 
 
 def assemble(base, stage):
-    if stage == "11gdrpmfrwh":
+    if stage == "11gdrpmfrwhe":
+        step = CHECKOUT / "motion-audit"
+        builder = runpy.run_path(str(step / "assemble-expired-hurt.py"))
+    elif stage == "11gdrpmfrwh":
         step = CHECKOUT / "motion-audit"
         builder = runpy.run_path(str(step / "assemble-direct-hurt.py"))
     elif stage == "11gdrpmfrw":
@@ -136,7 +146,7 @@ def assemble(base, stage):
         step = CHECKOUT / ("stage" + stage)
         builder = runpy.run_path(str(step / ("assemble-stage" + stage + ".py")))
     entry, meta, parts = builder["build_sources"](base, CHECKOUT, step)
-    expected = {**EXPECTED[stage], **COMMON}
+    expected = {**COMMON, **EXPECTED[stage]}
     if any(meta.get(k) != v for k, v in expected.items()):
         raise ValueError("Unexpected assembled component checkpoint")
     for k, v in parts.items():
@@ -191,7 +201,7 @@ def main():
     p.add_argument("--r50-zip", type=Path, required=True)
     p.add_argument("--base", type=Path, required=True,
                    help="User's existing extracted R50 folder containing play.html")
-    p.add_argument("--stage", choices=("10", "11", "11g", "11gd", "11gdr", "11gdrp", "11gdrpm", "11gdrpmf", "11gdrpmfr", "11gdrpmfrw", "11gdrpmfrwh"), default="11")
+    p.add_argument("--stage", choices=("10", "11", "11g", "11gd", "11gdr", "11gdrp", "11gdrpm", "11gdrpmf", "11gdrpmfr", "11gdrpmfrw", "11gdrpmfrwh", "11gdrpmfrwhe"), default="11")
     p.add_argument("--serve", action="store_true", help="After verification, run local H5")
     p.add_argument("--port", type=int, default=8765)
     a = p.parse_args()
