@@ -37,7 +37,7 @@ def combine(base, variants):
         result[start:end] = contents
     return "".join(result)
 
-def build(root, checkout, include_tutorial=False):
+def build(root, checkout, include_tutorial=False, include_scout=False):
     root, checkout = Path(root), Path(checkout)
     old_screen = (root/"wechat/screen.js").read_text()
     old_rules = (root/"wechat/rules.js").read_text()
@@ -61,6 +61,15 @@ def build(root, checkout, include_tutorial=False):
         hook = runpy.run_path(str(checkout/"tutorial/r50-tutorial-bridge.py"))
         variants.append(("tutorial",hook["adapt_screen"](old_screen)))
         prefix += tutorial + "\n"
+    if include_scout:
+        scout = (checkout/"scout/scout-trace.js").read_text()
+        hook = runpy.run_path(str(checkout/"scout/r50-scout-bridge.py"))
+        scout_version = hook["compose_screen"](old_screen,scout)
+        scout_prefix = scout + "\n"
+        if not scout_version.startswith(scout_prefix):
+            raise ValueError("Scout source prefix mismatch")
+        variants.append(("scout",scout_version[len(scout_prefix):]))
+        prefix += scout_prefix
     new_screen = prefix + combine(old_screen,variants)
     aid = checkout/"aid"
     new_rules = subprocess.run(
@@ -77,13 +86,14 @@ def build(root, checkout, include_tutorial=False):
     html = entry.replace(old_screen,new_screen,1).replace(old_rules,new_rules,1)
     return html, {"screenSHA256":digest(new_screen),"rulesSHA256":digest(new_rules),
                   "entrySHA256":digest(html),"entryBytes":len(html.encode()),
-                  "tutorial":include_tutorial,"savedMedia":False}
+                  "tutorial":include_tutorial,"scout":include_scout,"savedMedia":False}
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--base",required=True,type=Path)
     parser.add_argument("--checkout",required=True,type=Path)
     parser.add_argument("--tutorial",action="store_true")
+    parser.add_argument("--scout",action="store_true")
     options = parser.parse_args()
-    _, metadata = build(options.base,options.checkout,options.tutorial)
+    _, metadata = build(options.base,options.checkout,options.tutorial,options.scout)
     print(json.dumps(metadata,indent=2))
