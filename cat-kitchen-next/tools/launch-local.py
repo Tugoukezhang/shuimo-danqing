@@ -24,6 +24,11 @@ EXPECTED = {
         "rulesSHA256": "8e91bde3ddbf76029493b14f2ae2b2e43501c01295b762400313e3a6fe25a941",
         "entrySHA256": "f45888803818722096dc8c1c2448a355921f687db8c328ce05803ea94dc62981",
     },
+    "11gdrp": {
+        "screenSHA256": "07a6297da748ba5f3562d8a92b9f8c33879ba42d2ba1d733984e0ac2d8d4e29a",
+        "rulesSHA256": "48c27f661f37c3eb3f772796b6021c55cf27917ca00e0ad2e8265cde96f724ae",
+        "entrySHA256": "474301130722c1e1172320007babbde0d390e754b82dac30189d03394c8c985e",
+    },
     "11gdr": {
         "screenSHA256": "ed2023ca505374ddd2d9c393b0e7b97c557f9a5680538213c1c29f890b6855f5",
         "rulesSHA256": "48c27f661f37c3eb3f772796b6021c55cf27917ca00e0ad2e8265cde96f724ae",
@@ -75,7 +80,10 @@ def validate(zip_path, base):
 
 
 def assemble(base, stage):
-    if stage == "11gdr":
+    if stage == "11gdrp":
+        step = CHECKOUT / "purchase-ink"
+        builder = runpy.run_path(str(step / "assemble-purchase-ink.py"))
+    elif stage == "11gdr":
         step = CHECKOUT / "rank-ink"
         builder = runpy.run_path(str(step / "assemble-rank-ink.py"))
     elif stage == "11gd":
@@ -143,7 +151,7 @@ def main():
     p.add_argument("--r50-zip", type=Path, required=True)
     p.add_argument("--base", type=Path, required=True,
                    help="User's existing extracted R50 folder containing play.html")
-    p.add_argument("--stage", choices=("10", "11", "11g", "11gd", "11gdr"), default="11")
+    p.add_argument("--stage", choices=("10", "11", "11g", "11gd", "11gdr", "11gdrp"), default="11")
     p.add_argument("--serve", action="store_true", help="After verification, run local H5")
     p.add_argument("--port", type=int, default=8765)
     a = p.parse_args()
