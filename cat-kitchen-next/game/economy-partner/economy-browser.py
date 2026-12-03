@@ -4,7 +4,7 @@ No media outputs, no state injection."""
 from pathlib import Path
 import argparse,hashlib,runpy,json,traceback,datetime,re
 from playwright.sync_api import sync_playwright
-P=argparse.ArgumentParser();P.add_argument('--log',type=Path,required=True);P.add_argument('--candidate',action='store_true');P.add_argument('--width',type=int,choices=[320,390]);P.add_argument('--case',choices=['finance','daily','partner']);A=P.parse_args()
+P=argparse.ArgumentParser();P.add_argument('--log',type=Path,required=True);P.add_argument('--candidate',action='store_true');P.add_argument('--width',type=int,choices=[320,390]);P.add_argument('--case',choices=['finance','daily','partner','taste']);A=P.parse_args()
 here=Path(__file__).resolve().parent;root=here.parents[2];base=root/'R50-restored-clean';checkout=here.parents[1]/'restore-git-ui-8f2ad82'
 html,meta,parts=runpy.run_path(str(checkout/'ui/assemble-ui.py'))['build_sources'](base,checkout,checkout/'ui')
 sha=lambda x:hashlib.sha256(x.encode() if isinstance(x,str) else x).hexdigest()
@@ -123,6 +123,23 @@ def run(br,w,h,case):
    farm_until(lambda s:s['rooms'][3]['hp']<65,20)
    s=state();click(str(s['rooms'][3]['hp'])+'/65',top=70);label=next(x for x in names() if x.startswith('暖汤 ·'))
    assert label=='暖汤 · 1灵';click(label);v=state();assert v['guardian']['charges']==s['guardian']['charges']-1 and v['rooms'][3]['hp']>s['rooms'][3]['hp'];snap('actual second warm soup costs one')
+  elif case=='taste':
+   click('猫咪夜访');click('十二回合');click('下页');click('尝汤猫')
+   snap('actual taste skill priced picker note')
+   if A.candidate:assert '耗1份' in ''.join(names()) and '最多回3' in ''.join(names()),names()
+   click('开始夜访');a=state()['raid'];assert a['kind']=='尝汤猫' and a['hp']==5
+   click('舀汤或疗伤');a=state()['raid'];assert a['food']==1 and a['t']==1 and a['cooldown']==2
+   if A.candidate:assert '技能冷却 2步' in names()
+   snap('actual first skill takes one snack')
+   for _ in range(8):
+    a=state()['raid']
+    if a['hp']<5 and not a['cooldown']:break
+    if a['hp']==5 and p.evaluate('a=>Rules.raidSprayIn(a)',a)==1:click('拍击门闩' if a['door'] else '偷取点心')
+    else:click('贴墙躲藏')
+   a=state()['raid'];assert a['food']>0 and a['hp']<5 and not a['cooldown']
+   imminent=p.evaluate('a=>Rules.raidSprayIn(a)',a)==1
+   click('舀汤或疗伤');b=state()['raid'];assert b['t']==a['t']+1 and b['food']==a['food']-1 and b['hp']==min(5,a['hp']+3)-(2 if imminent else 0)
+   snap('actual taste skill consumes one snack; same-step spray applied',{'beforeRaid':a,'imminent':imminent})
   else:
    click('猫咪夜访');click('十二回合');partner='拆闩' if w==320 else '照料';click(partner+'搭档');snap('partner selection actual visible copy')
    click('开始夜访');a=state()['raid'];assert a['partner']==partner and a['kind']=='橘猫'
@@ -160,7 +177,7 @@ with A.log.open('x',encoding='utf8') as f:
   try:
    for w,h in [(320,568),(390,844)]:
     if A.width and w!=A.width:continue
-    for case in ['finance','daily','partner']:
+    for case in ([A.case] if A.case else ['finance','daily','partner']):
      if A.case and case!=A.case:continue
      emit(run(br,w,h,case))
   finally:br.close()
