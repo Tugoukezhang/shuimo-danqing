@@ -6,20 +6,31 @@ from pathlib import Path
 import argparse,hashlib,json,re,runpy,subprocess,traceback,sys
 sys.dont_write_bytecode=True
 from playwright.sync_api import sync_playwright
-p=argparse.ArgumentParser();p.add_argument('--log',required=True,type=Path);p.add_argument('--candidate',action='store_true');p.add_argument('--width',type=int,choices=[320,390]);p.add_argument('--case',choices=['truncated','record','cats','quota','night','fresh']);o=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--log',required=True,type=Path);p.add_argument('--candidate',action='store_true');p.add_argument('--width',type=int,choices=[320,390]);p.add_argument('--case',choices=['truncated','record','cats','quota','night','fresh']);p.add_argument('--ui',type=Path);p.add_argument('--checkout',type=Path);p.add_argument('--expected-screen');p.add_argument('--expected-rules');p.add_argument('--expected-host');p.add_argument('--expected-native');p.add_argument('--expected-entry');p.add_argument('--final-representative',action='store_true');o=p.parse_args()
+o.expect_fixed=o.candidate or bool(o.ui)
 D=Path(__file__).resolve().parent;ROOT=D.parents[2];BASE=ROOT/'R50-restored-clean';CHECK=ROOT/'kitchen-next-20261203/restore-git-combat-6a07'
 sha=lambda t:hashlib.sha256((t if isinstance(t,bytes) else t.encode())).hexdigest()
-html,meta=runpy.run_path(str(CHECK/'combat/assemble-combat.py'))['build'](BASE,CHECK,CHECK/'combat')
-assert meta['screenSHA256']=='864898d9a67344ad5076b1e00cccc057f96ee8ab43857efb9d82c8ac572d68d7',meta['screenSHA256']
-assert meta['rulesSHA256']=='a93153ecd1dfaeeec048f2a91d7c8b82a37f535b30387216c59dfeacb74f3ff5'
-parts=re.findall(r'<script(?:\s[^>]*)?>(.*?)</script>',html,re.S)
-assert len(parts)==4 and sha(parts[2])==meta['screenSHA256'] and sha(parts[3])=='81f3540381375d1e7ccd6a4df3be26239ccc44f5587436391093fffca5719b54'
-screen=parts[2];host=parts[3]
-if o.candidate:
- bridge=runpy.run_path(str(D/'r50-save-night-bridge.py'));mod=(D/'save-night.js').read_text()
- screen=bridge['adapt_screen'](screen,mod);host=bridge['adapt_host'](host,mod)
- html=html.replace(parts[2],screen,1).replace(parts[3],host,1)
-meta={**meta,'actualScreenSHA':sha(screen),'actualHostSHA':sha(host),'actualEntrySHA':sha(html),'candidate':o.candidate}
+if o.checkout:CHECK=o.checkout.resolve()
+if o.ui:
+ assert not o.candidate and all([o.expected_screen,o.expected_rules,o.expected_host,o.expected_native,o.expected_entry])
+ U=o.ui.resolve();html,meta,sources=runpy.run_path(str(U/'assemble-ui.py'))['build_sources'](BASE,CHECK,U)
+ for key,expected in [('screenSHA256',o.expected_screen),('rulesSHA256',o.expected_rules),('hostSHA256',o.expected_host),('nativeSHA256',o.expected_native),('entrySHA256',o.expected_entry)]:
+  assert meta[key]==expected,(key,meta[key],expected)
+ parts=re.findall(r'<script(?:\s[^>]*)?>(.*?)</script>',html,re.S)
+ assert len(parts)==4 and sha(parts[2])==meta['screenSHA256'] and sha(parts[3])==meta['hostSHA256'] and sha(parts[1])==meta['rulesSHA256']
+ screen=parts[2];host=parts[3]
+else:
+ html,meta=runpy.run_path(str(CHECK/'combat/assemble-combat.py'))['build'](BASE,CHECK,CHECK/'combat')
+ assert meta['screenSHA256']=='864898d9a67344ad5076b1e00cccc057f96ee8ab43857efb9d82c8ac572d68d7',meta['screenSHA256']
+ assert meta['rulesSHA256']=='a93153ecd1dfaeeec048f2a91d7c8b82a37f535b30387216c59dfeacb74f3ff5'
+ parts=re.findall(r'<script(?:\s[^>]*)?>(.*?)</script>',html,re.S)
+ assert len(parts)==4 and sha(parts[2])==meta['screenSHA256'] and sha(parts[3])=='81f3540381375d1e7ccd6a4df3be26239ccc44f5587436391093fffca5719b54'
+ screen=parts[2];host=parts[3]
+ if o.candidate:
+  bridge=runpy.run_path(str(D/'r50-save-night-bridge.py'));mod=(D/'save-night.js').read_text()
+  screen=bridge['adapt_screen'](screen,mod);host=bridge['adapt_host'](host,mod)
+  html=html.replace(parts[2],screen,1).replace(parts[3],host,1)
+meta={**meta,'actualScreenSHA':sha(screen),'actualHostSHA':sha(host),'actualEntrySHA':sha(html),'candidate':o.expect_fixed,'finalComposition':bool(o.ui)}
 def replace(a,b):
  global screen
  assert screen.count(a)==1,('probe anchor',a[:100]);screen=screen.replace(a,b,1)
@@ -69,30 +80,30 @@ def run(br,w,h,kind):
   boot();note('boot',pageErrors=err.copy())
   if kind in ['truncated','record','cats']:
    before=raw();assert before==rawInit
-   if not o.candidate and kind=='record':
+   if not o.expect_fixed and kind=='record':
     # Baseline null record may fail before rendering a title.
     if err:note('actual startup error',error=err[-1])
     else:click('猫咪夜访');note('actual route')
-   elif not o.candidate and kind=='cats':
+   elif not o.expect_fixed and kind=='cats':
     click('继续守厨房');note('actual continue with corrupted live cats',pageErrors=err.copy())
    else:
     click('猫咪夜访');note('real title→nightHub')
    out['rawPreserved']=raw()==before;out['observableWarning']=any('存档异常' in x or '不保存' in x for st in out['steps'] for x in st['labels'])
-   if o.candidate:assert out['rawPreserved'] and out['observableWarning'] and not err
+   if o.expect_fixed:assert out['rawPreserved'] and out['observableWarning'] and not err
    else:out['negative']='raw overwritten' if not out['rawPreserved'] else 'render error' if err else 'no visible guard'
    out['pass']=True
   elif kind=='quota':
    before=raw();pg.evaluate('window.qaFailWrite=true');click('开');note('actual setting with controlled write exception',uiMuted=s()['record'].get('muted'));assert raw()==before
    out['observableWarning']=any('保存失败' in v for v in names());out['writeFailurePreserved']=True
    pg.evaluate('window.qaFailWrite=false');click('关');note('actual later successful retry',uiMuted=s()['record'].get('muted'));assert stored()['record']['muted']==False
-   if o.candidate:assert out['observableWarning'] and not any('保存失败' in v for v in names())
+   if o.expect_fixed:assert out['observableWarning'] and not any('保存失败' in v for v in names())
    out['pass']=not err
   elif kind=='fresh':
    assert raw() is None;click('开');note('fresh actual setting saved');st=stored();assert st['record']['muted']==True and not st.get('foyer')
-   if o.candidate:assert pg.evaluate('KitchenSaveGuardV1.valid(JSON.parse(localStorage.getItem("kitchen-room-v1")),Rules)')
+   if o.expect_fixed:assert pg.evaluate('KitchenSaveGuardV1.valid(JSON.parse(localStorage.getItem("kitchen-room-v1")),Rules)')
    click('开始守灶');click('选房入座');tick(1200);note('actual confirmed lobby legal save')
    st=stored();assert st['status']=='seat' and st.get('foyer') and st['record']['muted']==True
-   if o.candidate:assert pg.evaluate('KitchenSaveGuardV1.valid(JSON.parse(localStorage.getItem("kitchen-room-v1")),Rules)')
+   if o.expect_fixed:assert pg.evaluate('KitchenSaveGuardV1.valid(JSON.parse(localStorage.getItem("kitchen-room-v1")),Rules)')
    out['validSettingsAndFoyer']=True;out['pass']=not err
   else:
    assert raw() is None;click('猫咪夜访');click('实时潜入');click('橘猫',first=True);click('新手 · 1份');click('开始潜入')
@@ -113,7 +124,7 @@ def run(br,w,h,kind):
    clickBefore=pg.evaluate('qaTouches.filter(x=>x.trusted&&x.type==="touch").length')
    boot(True);note('real hard refresh',restoredFood=s()['night']['food'],restoredLooted=s()['night']['rooms'][i]['looted'])
    out['hardReloadPreserved']=s()['night']['food']==q['food'] and s()['night']['rooms'][i]['looted']==q['rooms'][i]['looted']
-   if o.candidate:assert out['midBeatPersisted'] and out['hardReloadPreserved']
+   if o.expect_fixed:assert out['midBeatPersisted'] and out['hardReloadPreserved']
    click('猫咪夜访');click('实时潜入')
    # Baseline stale save can re-take legally; no direct state changes.
    for _ in range(500):
@@ -143,7 +154,11 @@ with log.open('x',encoding='utf8') as f:
  with sync_playwright() as pw:
   b=pw.chromium.launch(executable_path=str(CHROME),args=['--no-sandbox','--disable-cache','--disable-gpu-shader-disk-cache'])
   try:
-   for w,h in [(320,568),(390,844)]:
-    if not o.width or o.width==w:
-     for kind in ['truncated','record','cats','quota','night'] if not o.case else [o.case]:emit(run(b,w,h,kind))
+   if o.final_representative:
+    assert o.ui and not o.width and not o.case
+    for w,h,kind in [(320,568,'truncated'),(320,568,'quota'),(390,844,'night')]:emit(run(b,w,h,kind))
+   else:
+    for w,h in [(320,568),(390,844)]:
+     if not o.width or o.width==w:
+      for kind in ['truncated','record','cats','quota','night'] if not o.case else [o.case]:emit(run(b,w,h,kind))
   finally:b.close()
