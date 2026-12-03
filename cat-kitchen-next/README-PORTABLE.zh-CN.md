@@ -1,11 +1,14 @@
 # 《别让猫进厨房》跨电脑离线开发 / H5 启动
 
-**本目录是增量源码，不是包含原 R50 美术和完整工程的游戏安装包。**  
+**本目录是增量源码，不是包含原 R50 美术和完整工程的游戏安装包。**
+
+**最新已验证可选试玩候选：11gdrp。** 下方 Windows、macOS、Linux 完整命令已显式选择 `--stage 11gdrp --port 8770`，本机打开 [http://127.0.0.1:8770/](http://127.0.0.1:8770/)；包含资源反馈、等级牌可读性与最新建造确认按钮改进。程序不指定 `--stage` 仍默认原Stage11，旧版回滚均保留。
+
 Stage11 固定产品源码：`bcc6e920382258e42548d82c6fed62108f026c9e`；可回滚 Stage10：`d6ddd4d12953d683f4c15a5268f8908b4ba0aec9`。本启动入口只复用已经审计的各级组装器，没有添加游戏功能。保留原 Stage10 稳定回滚，Stage11 仍是限定验收候选。
 
 ## 一、只准备三样东西
 
-1. 本仓库固定提交的源码 ZIP（GitHub 的 Source code ZIP，**不是 R50 完整包**），解压后进入 `cat-kitchen-next` 目录。其 `tools/launch-local.py`、`src/`、`aid/`、`tutorial/`、`scout/` 和 `combat/`、`ui/`、`game/`、`release/`、`ground-effects/`、`causal-vfx/`、`readability/`、`stage10/`、`stage11/` 必须一起保留，不能仅复制 stage11 目录。如要启用可选的11g，一并保留 `gutter-refund/`；11gd 另保留 `dynamo-refund/`；11gdr 再保留 `rank-ink/`。
+1. 本仓库固定提交的源码 ZIP（GitHub 的 Source code ZIP，**不是 R50 完整包**），解压后进入 `cat-kitchen-next` 目录。其 `tools/launch-local.py`、`src/`、`aid/`、`tutorial/`、`scout/` 和 `combat/`、`ui/`、`game/`、`release/`、`ground-effects/`、`causal-vfx/`、`readability/`、`stage10/`、`stage11/` 必须一起保留，不能仅复制 stage11 目录。如要启用可选的11g，一并保留 `gutter-refund/`；11gd 另保留 `dynamo-refund/`；11gdr 再保留 `rank-ink/`；当前11gdrp还需 `purchase-ink/`。建议保留完整 `cat-kitchen-next` 源码目录。
 2. 自己合法持有的 **原始 `kitchen-R50.zip`**（不经本仓库获取）。SHA256 必须为：
 
    ```text
@@ -24,7 +27,7 @@ Stage11 固定产品源码：`bcc6e920382258e42548d82c6fed62108f026c9e`；可回
 ```powershell
 py -3 --version
 node --version
-py -3 -X utf8 .\tools\launch-local.py --r50-zip "D:\Games\kitchen-R50.zip" --base "D:\Games\R50" --serve
+py -3 -X utf8 .\tools\launch-local.py --r50-zip "D:\Games\kitchen-R50.zip" --base "D:\Games\R50" --stage 11gdrp --port 8770 --serve
 ```
 
 没有 `py` 命令但已安装 Python 的计算机可将 `py -3` 替换为 `python`。若想只独立核对原包 SHA256：`Get-FileHash -Algorithm SHA256 "D:\Games\kitchen-R50.zip"`。
@@ -34,14 +37,14 @@ py -3 -X utf8 .\tools\launch-local.py --r50-zip "D:\Games\kitchen-R50.zip" --bas
 ```bash
 python3 --version
 node --version
-python3 -X utf8 tools/launch-local.py --r50-zip "$HOME/Games/kitchen-R50.zip" --base "$HOME/Games/R50" --serve
+python3 -X utf8 tools/launch-local.py --r50-zip "$HOME/Games/kitchen-R50.zip" --base "$HOME/Games/R50" --stage 11gdrp --port 8770 --serve
 ```
 
 若只想独立核对原包：macOS `shasum -a 256 ~/Games/kitchen-R50.zip`，Linux `sha256sum ~/Games/kitchen-R50.zip`。启动器本身已强制执行该校验。
 
-见到 `originalMediaIdentical: 45`、完整哈希以及 `Local H5: http://127.0.0.1:8765/` 即启动成功。在**同一台电脑**浏览器打开 [http://127.0.0.1:8765/](http://127.0.0.1:8765/)；保持命令行进程运行，Ctrl+C 停止。
+见到 `stage: 11gdrp`（JSON中为字符串）、`originalMediaIdentical: 45`、完整哈希以及 `Local H5: http://127.0.0.1:8770/` 即启动最新候选成功。在**同一台电脑**浏览器打开 [http://127.0.0.1:8770/](http://127.0.0.1:8770/)；保持命令行进程运行，Ctrl+C 停止。
 
-默认 Stage11。经独立验证的单项回水槽反馈可选候选 **11g**：在同一条命令结尾追加 `--stage 11g`（建议使用不同端口 `--port 8767`），不替换原默认。删掉 `--serve` 即仅组装、校验、打印摘要，不启动服务器。若端口占用，追加 `--port 8767`，在浏览器打开相应端口。
+上面的命令直接体验11gdrp；无 `--stage` 时程序仍默认原Stage11。体验旧版时，把示例中 `--stage 11gdrp --port 8770` 整段替换为所选旧版及不同端口，如 `--stage 11gdr --port 8769`。删掉 `--serve` 即仅组装、校验、打印摘要，不启动服务器。若8770已被本机其它程序占用，改为未占用端口（例如8771）并打开对应本机地址。
 
 启动器不会解压、改写、生成独立 HTML 文件、复制、导出或上传原 R50 和任何原媒体；组合页面仅在内存生成，并仅对当前电脑的 `127.0.0.1` 浏览器开发预览开放。不向其他机器联网提供页面，不开放本地文件目录，不创建完整资源包。需要换电脑时仍必须有你自己合法持有的原始 R50 输入及源码。
 
@@ -59,7 +62,7 @@ python3 -X utf8 tools/launch-local.py --r50-zip "$HOME/Games/kitchen-R50.zip" --
 
 host SHA256 两者均为 `4fce83a029913d0f824338d9fc5f769b606e49121b5670a50560d56d1aea41b2`；native SHA256 均为 `ed54f25576af07ec35a46275db41c72c14101bba7efe4b987411aaa5c14e7fa9`。
 
-Stage10 回滚演示：在上面相同命令结尾追加 `--stage 10 --port 8766`（保持 `--serve`），打开 [http://127.0.0.1:8766/](http://127.0.0.1:8766/) 即可用同一原 R50 组装 Stage10。端口不同，浏览器站点存档通常隔离；不要清空现有浏览器站点数据或删除原包，不强行跨版本迁移存档。回滚没有覆盖 Stage11、R50 或 main。若组装器报 ZIP/输入/manifest/SHA 错误，先检查原包版本、路径、固定源码是否完整；**不要改哈希来绕过检查**。
+Stage10 回滚演示：将上面命令的 `--stage 11gdrp --port 8770` 替换为 `--stage 10 --port 8766`（保持 `--serve`），打开 [http://127.0.0.1:8766/](http://127.0.0.1:8766/) 即可用同一原 R50 组装 Stage10。端口不同，浏览器站点存档通常隔离；不要清空现有浏览器站点数据或删除原包，不强行跨版本迁移存档。回滚没有覆盖 Stage11、R50 或 main。若组装器报 ZIP/输入/manifest/SHA 错误，先检查原包版本、路径、固定源码是否完整；**不要改哈希来绕过检查**。
 
 ## 四、H5 与微信小游戏正式编译不是一回事
 
@@ -77,7 +80,7 @@ Stage10 回滚演示：在上面相同命令结尾追加 `--stage 10 --port 8766
 
 ## 六、可选候选11g（仅新增实际回水槽返粮反馈）
 
-在相同原R50、同一启动命令后追加 `--stage 11g --port 8767`，有 `--serve` 时在本机打开 [http://127.0.0.1:8767/](http://127.0.0.1:8767/)。不加参数依然默认原Stage11；可显式 `--stage 11` 回到它，`--stage 10` 回到稳定回滚。不同端口存档隔离，不删除旧档。
+在相同原R50和同一启动命令中，将最新示例的stage/port参数替换为 `--stage 11g --port 8767`，有 `--serve` 时在本机打开 [http://127.0.0.1:8767/](http://127.0.0.1:8767/)。不加参数依然默认原Stage11；可显式 `--stage 11` 回到它，`--stage 10` 回到稳定回滚。不同端口存档隔离，不删除旧档。
 
 仅在真实落空水弹产生回水槽返粮、有对应真实flight、实源设施仍存在且有安全位置时显示一次短暂“回收+N”，不改规则公式、不替换其它特效。冻水轮未改。
 
@@ -93,7 +96,7 @@ Stage10 回滚演示：在上面相同命令结尾追加 `--stage 10 --port 8766
 
 ## 七、可选候选11gd（回水槽 + 冻水轮真冻结返粮）
 
-相同原R50和命令结尾追加 `--stage 11gd --port 8768`；有 `--serve` 时本机打开 [http://127.0.0.1:8768/](http://127.0.0.1:8768/)。默认仍Stage11；`--stage 11g`、`--stage 11`、`--stage 10` 保留旧锁，使用独立端口可隔离存档，勿自行迁移或清空原档。
+相同原R50，将最新示例的stage/port替换为 `--stage 11gd --port 8768`；有 `--serve` 时本机打开 [http://127.0.0.1:8768/](http://127.0.0.1:8768/)。默认仍Stage11；`--stage 11g`、`--stage 11`、`--stage 10` 保留旧锁，使用独立端口可隔离存档，勿自行迁移或清空原档。
 
 只新增原规则确实发生的满供冰喷冻结存活猫时冻水轮对应的食材返还，源槽旁短暂“冻返+N”；不加电气供给、不改战斗/奖励数值、同拍回水槽已显则优先它，不重叠、不新增常显面板。
 
@@ -109,7 +112,7 @@ Stage10 回滚演示：在上面相同命令结尾追加 `--stage 10 --port 8766
 
 ## 八、可选11gdr（保留11gd并改善等级牌内部文字）
 
-原R50及同一命令追加 `--stage 11gdr --port 8769`，有 `--serve` 时在本机打开 [http://127.0.0.1:8769/](http://127.0.0.1:8769/)。默认Stage11仍不变；`--stage 11gd`、`11g`、`11`、`10` 全保留并实际核验旧锁。不同端口隔离浏览器存档，勿覆盖原档。
+原R50及同一命令，将最新示例的stage/port替换为 `--stage 11gdr --port 8769`，有 `--serve` 时在本机打开 [http://127.0.0.1:8769/](http://127.0.0.1:8769/)。默认Stage11仍不变；`--stage 11gd`、`11g`、`11`、`10` 全保留并实际核验旧锁。不同端口隔离浏览器存档，勿覆盖原档。
 
 只改善敌猫原等级/数量牌内字体（有真实空间的10→12逻辑px，无压字）及首领深暖底对比，原牌/HP条/地图/动画/触点/战斗数值不动。实际12猫同态、×10等级数量与受控五位钱包显示前后26/26帧原状态/图集绘制/触点/牌矩形相同；78/78新文字墨迹在原板内，14可信触摸通过。没有目视或真机认证。
 
@@ -120,4 +123,19 @@ Stage10 回滚演示：在上面相同命令结尾追加 `--stage 10 --port 8766
 |entry bytes|17,560,004|
 |rules/host/native|逐字等于11gd，45媒体逐项不变|
 
-目前启动器SHA256 `bcafe854ac273e66e1843a471fe61e0e62860e1d8fb0e78127312182c5c3617f`。实际11gdr本机HTTP/320首页/36图像解码/零页面错误，四旧回滚锁实际通过。详见 [等级牌报告](rank-ink/REPORT.md)（`28db472f3ad9513f3c10c733e1251e7ed29febd4`）。这仍然是依赖合法自有R50的源码增量，不是含原资源的完整发行包、真实手绘或微信真机认证。
+此前11gdr验收所用启动器SHA256 `bcafe854ac273e66e1843a471fe61e0e62860e1d8fb0e78127312182c5c3617f`。实际11gdr本机HTTP/320首页/36图像解码/零页面错误，四旧回滚锁实际通过。详见 [等级牌报告](rank-ink/REPORT.md)（`28db472f3ad9513f3c10c733e1251e7ed29febd4`）。这仍然是依赖合法自有R50的源码增量，不是含原资源的完整发行包、真实手绘或微信真机认证。
+
+## 九、最新可选11gdrp（建造确认按钮对比与真实禁用状态）
+
+直接照抄上文对应系统完整命令（`--stage 11gdrp --port 8770 --serve`），已经实际通过本机入口。保留原程序默认Stage11；旧版 `11gdr/11gd/11g/11/10` 使用上述替换方式及不同端口。
+
+仅建造支付主按钮暖色状态，真实“缺15食材”与合法支付文字/触点/价格/状态/其他卡片、地图、动作不改。实际可购对比3.924→7.235，禁用3.834→6.603且去掉与可买相同的金色激活线。两宽64真实触摸、20/20同相位原始状态/几何及其他实际画布数值等值。受控五位数字只验证显示，不是自然收入。
+
+|11gdrp固定指标|实际摘要|
+|---|---|
+|screen SHA256|07a6297da748ba5f3562d8a92b9f8c33879ba42d2ba1d733984e0ac2d8d4e29a|
+|entry SHA256|474301130722c1e1172320007babbde0d390e754b82dac30189d03394c8c985e|
+|entry bytes|17,560,666|
+|rules/host/native|逐字等于11gdr，45媒体内容/顺序不变|
+
+当前启动器SHA256 `b7de2e4c47d87ffa7e6cf9ccb8745753d751c799b7553db702b63054a26aaa8b`，实测8770本机HTTP、390首页、36图像解码、零页面错误，五旧回滚锁实测通过。见 [建造确认专项报告](purchase-ink/REPORT.md)（`b0b41e46709006eff459c1e6ddd964440d63eba5`）。仍是需要自己合法原R50的独立增量源码，未发布原素材/完整工程、未完成人工美术、微信正式编译或真实设备认证。
