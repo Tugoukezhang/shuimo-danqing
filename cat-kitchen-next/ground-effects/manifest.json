@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "base": {
+    "screenSHA256": "1518d9c41f9eac01e6410f8005646763339bb8b3855efa4bd4eb5b903c5b9fea",
+    "rulesSHA256": "7537a8f6e987cffa7710d91b419e00c2a67ee67d83ffef019a06b5672eff7de9",
+    "entrySHA256": "be7598500358c230dc8313f8b62c15c7e8abe70ce87926c661ce871c7442b9b8",
+    "hostSHA256": "4fce83a029913d0f824338d9fc5f769b606e49121b5670a50560d56d1aea41b2",
+    "nativeSHA256": "ed54f25576af07ec35a46275db41c72c14101bba7efe4b987411aaa5c14e7fa9"
+  },
+  "modules": [
+    {
+      "name": "chef-feet",
+      "kind": "screen",
+      "source": "chef-feet/chef-feet.js",
+      "sourceSHA256": "9825e4e14169af5e121785befb9fb1232ef7fec5f04ebb5f040eddd95f4cab4a",
+      "adapter": "chef-feet/chef-feet-adapter.py",
+      "adapterSHA256": "e1c298e4a0132c2b12ab6b3fd1c92144974a09aa1801da4ad6c79a0ef330e9fa",
+      "function": "adapt_screen"
+    },
+    {
+      "name": "chef-travel",
+      "kind": "screen",
+      "source": "chef-travel/chef-travel-facing.js",
+      "sourceSHA256": "ae2f1c7ee7db00539eff7ad515cd16789bd68f4d170447edc2b072aa870f57ca",
+      "adapter": "chef-travel/r50-chef-travel-bridge.py",
+      "adapterSHA256": "97b160c88aa524aa1894cfc7e0b007c385b68db99bdfa9ef263285bb73a59e8f",
+      "function": "adapt_screen"
+    },
+    {
+      "name": "chef-hurt",
+      "kind": "screen",
+      "source": "chef-hurt/chef-hurt.js",
+      "sourceSHA256": "706a2daeb4a360e3d917dee4a230fa4cf5c5c4f77029a88b33d22a22effb3c6a",
+      "adapter": "chef-hurt/r50-chef-hurt.py",
+      "adapterSHA256": "ba48401a49a90dc3e6bb1b0439f03cba6d09fd889b53abd720e55a165d11430e",
+      "function": "adapt_screen"
+    },
+    {
+      "name": "shot-contact",
+      "kind": "screen",
+      "source": "shot-contact/shot-contact.js",
+      "sourceSHA256": "39f92dbc6a6dba1fbad62fba8e553e3241c5cd68d48d3957fc68fa6888b9bca9",
+      "adapter": "shot-contact/shot-contact-bridge.py",
+      "adapterSHA256": "72ada90598cdf66a92bf2572bccc5f2b63a1d4ad0f05de45031865693e4cab38",
+      "function": "adapt_screen"
+    }
+  ],
+  "links": [
+    {
+      "name": "defense-clock",
+      "kind": "screen",
+      "source": "defense-clock/defense-clock.js",
+      "sourceSHA256": "7a28f5c0f4dc7d41f92304cf22ef281be8c287f0fdf79b6e2b6bdcea54d94c7b",
+      "adapter": "defense-clock/r50-defense-clock.py",
+      "adapterSHA256": "95a6e3c940f10e504fb5bccee441ebaceb15fd96b5138c7207f2bcbb1e01e837",
+      "function": "adapt_screen",
+      "baseSHA256": "a284f31c7365b54e0063ee998971272d257cd36a5791a16f657e19ea26cf62bd"
+    }
+  ]
+}
