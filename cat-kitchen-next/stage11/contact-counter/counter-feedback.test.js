@@ -1,0 +1,11 @@
+'use strict';
+const A=require('node:assert/strict'),K=require('./counter-feedback'),R=require('./counter-receipt');
+const item={type:'thimble',level:1},a={room:0,kind:'擀面猫',hp:24},s={t:34,cats:[a],rooms:[{hp:65,slots:[item]}]};
+const received=[];R.emit({counterContactResultMeta:d=>received.push(d)},s,a,s.rooms[0],28,24);
+A.equal(received.length,1);const d=received[0];A(Object.isFrozen(d)&&Object.isFrozen(d.sourceSlots)&&Object.isFrozen(d.sourceSlots[0]));A.equal(d.damage,4);
+R.emit({counterContactResultMeta:()=>{throw Error('test')}},s,a,s.rooms[0],28,24);
+R.emit({counterContactResultMeta:()=>A.fail('no zero-delta receipt')},s,a,s.rooms[0],24,24);
+const p=K.create();A.equal(p.receive(s,d,100,240),true);A.equal(p.receive(s,d,100,240),false);A.equal(p.visible(s,339).length,0);A.equal(p.visible(s,340)[0].slot,0);A.equal(p.visible(s,579)[0].detail.damage,4);A.equal(p.visible(s,580).length,0);
+s.rooms[0].slots[0]={type:'thimble',level:1};A.equal(p.visible(s,340)[0].slot,null);s.cats=[];A.equal(p.visible(s,340).length,0);
+s.cats=[a];a.hp=0;A.equal(p.visible(s,340).length,0);a.hp=24;p.clear();A.equal(p.visible(s,340).length,0);
+console.log('PASS real positive immutable receipt; caught observer; bounded time; dedup; stale source/actor/clear guards');
