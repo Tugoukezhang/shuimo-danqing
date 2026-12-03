@@ -106,7 +106,10 @@ def build_sources(root,checkout,ui,manifest=None,game=None):
     # Package additions are independently new text, never write original roots.
     # Validate each explicit missing subpackage entry and return only metadata.
     added=[]
-    package=json.loads((root/"wechat/game.json").read_text())
+    original_package=(root/"wechat/game.json").read_bytes()
+    if plan.get("packageAdditions") and digest(original_package)!=plan.get("packageBaseSHA256"):
+        raise ValueError("Exact original game.json package baseline required")
+    package=json.loads(original_package)
     groups=package.get("subpackages",package.get("subPackages",[]))
     roots={str(g["root"]).rstrip("/") for g in groups}
     for item in plan.get("packageAdditions",[]):
