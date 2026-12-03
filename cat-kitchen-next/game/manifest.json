@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "base": {
+    "screenSHA256": "2c0f778033857a213b95771c6015432c5458473b77d65f5dae780d8fe0bf6f8a",
+    "rulesSHA256": "a93153ecd1dfaeeec048f2a91d7c8b82a37f535b30387216c59dfeacb74f3ff5",
+    "entrySHA256": "aea443131420daed4d1aa162011468bc0ca17749cb7a9e0800b9f4e1d16fd69c",
+    "hostSHA256": "b585f11cef74da3e4767d6585b75e080b21ab044b1d759c24c4efa1500cf92b6",
+    "nativeSHA256": "5c7c3a1a6a89bcd8fdcad10f367f4e7b7acbfe255d7c9a1c916e738bdacc699c"
+  },
+  "modules": [
+    {
+      "name": "room-lifecycle",
+      "kind": "screen",
+      "source": "room-lifecycle/room-lifecycle.js",
+      "adapter": "room-lifecycle/room-lifecycle-adapter.py",
+      "function": "adapt_screen",
+      "sourceSHA256": "5bf03d23f82255fe024d850fd7b6e6101600715891afcbef5e8db34373a4f2ec",
+      "adapterSHA256": "8710964a0915c46e3063019471a440c8f3b6569da02d2f0f0df1e6fce7edb5eb"
+    },
+    {
+      "name": "freeze-seal",
+      "kind": "rules",
+      "source": "freeze-seal/freeze-seal.js",
+      "adapter": "freeze-seal/r50-freeze-seal-adapter.js",
+      "function": "applyFreezeSeal",
+      "sourceSHA256": "f72c6d6b1bbbe6818a3c04208e3e1c1a7fa2804f878b8b745617c81ed0204d07",
+      "adapterSHA256": "cc3b9a1253c2a75c7618387ad7e2e4c611082a686c5a58fd2c041220ad2b4f5b"
+    },
+    {
+      "name": "quality-press",
+      "kind": "screen",
+      "source": "quality-press/quality-press.js",
+      "adapter": "quality-press/r50-quality-press.py",
+      "function": "adapt_screen",
+      "sourceSHA256": "6929503249777c1dafeef3c1b624d87545d5b2ab35261dcbac325defbde6113f",
+      "adapterSHA256": "a4a2e6810e969f82a18c1cf2076509ff3b2ae513c901ac42bd33182d185018a4"
+    },
+    {
+      "name": "quality-host",
+      "kind": "host",
+      "source": "quality-press/quality-press.js",
+      "adapter": "quality-press/r50-quality-press.py",
+      "function": "adapt_host",
+      "sourceSHA256": "6929503249777c1dafeef3c1b624d87545d5b2ab35261dcbac325defbde6113f",
+      "adapterSHA256": "a4a2e6810e969f82a18c1cf2076509ff3b2ae513c901ac42bd33182d185018a4",
+      "prefix": "adapter"
+    },
+    {
+      "name": "quality-native",
+      "kind": "native",
+      "source": "quality-press/quality-press.js",
+      "adapter": "quality-press/r50-quality-press.py",
+      "function": "adapt_native",
+      "sourceSHA256": "6929503249777c1dafeef3c1b624d87545d5b2ab35261dcbac325defbde6113f",
+      "adapterSHA256": "a4a2e6810e969f82a18c1cf2076509ff3b2ae513c901ac42bd33182d185018a4"
+    },
+    {
+      "name": "chapters",
+      "kind": "screen",
+      "source": "chapters/chapter-presenter.js",
+      "adapter": "chapters/r50-chapter-bridge.py",
+      "function": "adapt_screen",
+      "sourceSHA256": "d2c5a3f3ffd1490e7f258a617113fff273ba3d79c3e0040446efe4f21978e81a",
+      "adapterSHA256": "2e2194035a115f92c98a174fd85f020a8af8d26838036f89934958f0a0729410"
+    },
+    {
+      "name": "power-catalog",
+      "kind": "screen",
+      "source": "power-catalog/power-catalog.js",
+      "adapter": "power-catalog/r50-power-catalog-bridge.py",
+      "function": "adapt_screen",
+      "sourceSHA256": "49f05456bccd559cdb7b319cbc12c90c2462da1890698a49116c08b6df529897",
+      "adapterSHA256": "2e0986b88e0e7849b5727551c415397206ac781d82d8b250302584310957739f"
+    },
+    {
+      "name": "economy-partner",
+      "kind": "screen",
+      "source": "economy-partner/economy-partner.js",
+      "adapter": "finance-link/r50-finance-link.py",
+      "function": "adapt_economy",
+      "sourceSHA256": "c7ebb1f4f1ed480d1a220275398520683d3d72f6fefaa26efb3028a4c5b52804",
+      "adapterSHA256": "17839bb22f0e0e37133c41990d375b910f3e50a2cd4a0d08a1218c7ffb6777e2"
+    }
+  ],
+  "links": [
+    {
+      "name": "finance-link",
+      "kind": "screen",
+      "source": "finance-link/finance-link.js",
+      "adapter": "finance-link/r50-finance-link.py",
+      "function": "adapt_link",
+      "sourceSHA256": "0e2ed31af2508d21d348b3506274b2bf6d0bd69e9f64eedc5a8e5134f29d245d",
+      "adapterSHA256": "17839bb22f0e0e37133c41990d375b910f3e50a2cd4a0d08a1218c7ffb6777e2",
+      "baseSHA256": "2d41bcc52f1c3e4c7ad14acef0d8953284180cd261e6b5666dad50840d537705"
+    }
+  ]
+}
