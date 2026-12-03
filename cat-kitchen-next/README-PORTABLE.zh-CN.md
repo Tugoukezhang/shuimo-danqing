@@ -5,7 +5,7 @@ Stage11 固定产品源码：`bcc6e920382258e42548d82c6fed62108f026c9e`；可回
 
 ## 一、只准备三样东西
 
-1. 本仓库固定提交的源码 ZIP（GitHub 的 Source code ZIP，**不是 R50 完整包**），解压后进入 `cat-kitchen-next` 目录。其 `tools/launch-local.py`、`src/`、`aid/`、`tutorial/`、`scout/` 和 `combat/`、`ui/`、`game/`、`release/`、`ground-effects/`、`causal-vfx/`、`readability/`、`stage10/`、`stage11/` 必须一起保留，不能仅复制 stage11 目录。如要启用下面可选的11g，一并保留 `gutter-refund/`。
+1. 本仓库固定提交的源码 ZIP（GitHub 的 Source code ZIP，**不是 R50 完整包**），解压后进入 `cat-kitchen-next` 目录。其 `tools/launch-local.py`、`src/`、`aid/`、`tutorial/`、`scout/` 和 `combat/`、`ui/`、`game/`、`release/`、`ground-effects/`、`causal-vfx/`、`readability/`、`stage10/`、`stage11/` 必须一起保留，不能仅复制 stage11 目录。如要启用可选的11g，一并保留 `gutter-refund/`；11gd 另保留 `dynamo-refund/`。
 2. 自己合法持有的 **原始 `kitchen-R50.zip`**（不经本仓库获取）。SHA256 必须为：
 
    ```text
@@ -89,4 +89,20 @@ Stage10 回滚演示：在上面相同命令结尾追加 `--stage 10 --port 8766
 |entry bytes|17,554,046|
 |原媒体/host/native|45/45逐项相同、host/native完全不变|
 
-当前启动器 SHA256 `cc0dabcb4358bfcdb033d857765f3a1df6a37b44093c6c6dede5f4324e7eedbb`，实际运行11g本机HTTP、320首页/36解码图像/零页面错误；真实双宽前后44触摸、18/18原状态等值；新启动器Stage11和Stage10两分支实际校验均得到原SHA。证据见 [回水槽专项报告](gutter-refund/REPORT.md)（`c9c491c95289ade70aeb953327e183587a36d2ce`）。这仍是需要自己合法原R50的独立增量候选；未新增原画媒体、未编译正式微信或完成真机/真人验收。
+此前11g启动验收所用启动器 SHA256 `cc0dabcb4358bfcdb033d857765f3a1df6a37b44093c6c6dede5f4324e7eedbb`，实际运行11g本机HTTP、320首页/36解码图像/零页面错误；真实双宽前后44触摸、18/18原状态等值；新启动器Stage11和Stage10两分支实际校验均得到原SHA。证据见 [回水槽专项报告](gutter-refund/REPORT.md)（`c9c491c95289ade70aeb953327e183587a36d2ce`）。这仍是需要自己合法原R50的独立增量候选；未新增原画媒体、未编译正式微信或完成真机/真人验收。
+
+## 七、可选候选11gd（回水槽 + 冻水轮真冻结返粮）
+
+相同原R50和命令结尾追加 `--stage 11gd --port 8768`；有 `--serve` 时本机打开 [http://127.0.0.1:8768/](http://127.0.0.1:8768/)。默认仍Stage11；`--stage 11g`、`--stage 11`、`--stage 10` 保留旧锁，使用独立端口可隔离存档，勿自行迁移或清空原档。
+
+只新增原规则确实发生的满供冰喷冻结存活猫时冻水轮对应的食材返还，源槽旁短暂“冻返+N”；不加电气供给、不改战斗/奖励数值、同拍回水槽已显则优先它，不重叠、不新增常显面板。
+
+|11gd固定指标|实测值|
+|---|---|
+|screen SHA256|b775cc1ce576b3567c6bba7a2ecade2329ed928fd59eca3d28f5e82be0272035|
+|rules SHA256|48c27f661f37c3eb3f772796b6021c55cf27917ca00e0ad2e8265cde96f724ae|
+|entry SHA256|ca3776a61be5dace79548f27cc895b44a2e30d9edf018b37170eabe925a62835|
+|entry bytes|17,558,623|
+|原媒体/host/native|45/45逐项相同、host/native完全不变|
+
+当前启动器 SHA256 `3682eee58c6bad8dc9ebf64f8bfe2fc47dead1432d491ff9405964aed947c2d4`，11gd实际本机HTTP/390首页/36图像解码/零页面错误；实际11g/11/10三回滚锁均通过。同尺寸专项真实前后62可信触摸、34/34原状态等值；21同相位原画布数值严格相同，另13相差16ms，保留原生产到期证据。详见 [冻水轮报告](dynamo-refund/REPORT.md)（`b428535a18f5451c9a489f5bfad426f1670407dc`）。这是依赖自己合法R50的增量，不是发布原资源完整安装包或正式微信真机认证。
