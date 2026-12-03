@@ -1,0 +1,34 @@
+# Stage4 economy / daily / quick partner — independent verification
+## Exact source locks
+Stage3 actual recovered checkout restore-git-ui-8f2ad82: screen 2c0f778033857a213b95771c6015432c5458473b77d65f5dae780d8fe0bf6f8a, rules a93153ecd1dfaeeec048f2a91d7c8b82a37f535b30387216c59dfeacb74f3ff5, entry aea443131420daed4d1aa162011468bc0ca17749cb7a9e0800b9f4e1d16fd69c. Verified 45 unchanged embedded media. Independent presentation-only module:
+- economy-partner.js c7ebb1f4f1ed480d1a220275398520683d3d72f6fefaa26efb3028a4c5b52804
+- r50-economy-bridge.py 0b0a76921040a68c6370a39ace35e8fe898cfb5b1c040542cfd5113c332179e3
+- standalone screen 3ac44dd3646518aa9dac2c60997f032c792bf892d31275fc4cf6448953d821be, entry afb6d7d8f51e7ed0e6d245e339bc6b71634fac592a2d540b0d98b88794381bba (17,434,420 bytes). Rules/host/native unchanged. Node syntax/presentation unit PASS.
+
+## Actual baseline and candidate
+Fresh actual H5 Chromium native touch at 320×568 and390×844, DPR2. Baseline six routes exercised, existing negative labels retained. Candidate six routes 6/6 PASS, 85/85 trusted taps, no page errors. All 31 shared baseline/candidate raw-state checkpoints have exactly identical SHA. No direct rule/game-state injection. Date fixture (UTC 2026-12-04) for legitimate daily choice; virtual RAF only for rules, not performance.
+- Loan rule is correct and unchanged: both widths wallet50→80/debt30→50/debt0. Reborrow, two 27 spray and lawful20 stove → wallet6/debt30. Actual blocked repay tap no target/no debit; existing display only says debt30 and button repay30. Candidate displays explicit "应还 30 食材 · 还差 24 食材"; actual t6 income earns30, repayment exactly0/debt0. No new interest, fee, penalties or ally wallet changes. Final combined root compact text is separately linked to fit a shared HUD; must reverify final.
+- Actual daily 回甘 both widths: choose once on legal calendar day, another card disabled/no write; actual chapter1, natural t43 damaged HP56, charges3. Baseline button "暖汤 · 1灵" was objectively false price: actual press heals65, charges remain3, teaUsed true. Next t44 press costs1 (3→2). Candidate first button "暖汤 · 0灵" and daily card says "首暖汤需1灵，成功不扣灵力"; second normal1. No rule change. Additional actual calendar permutations (date only, before selecting) verified both widths full labels for borrowed slides, broth and combine. Correct price gate at zero charges is explained, not removed.
+- Actual quick320 拆闩: orange cat, t1→2 imminent spray, door3→1, HP5→3, snacks0; used then disabled. Old forecast falsely suggested side-step on orange; old partner text failed to say consumes one step. Actual quick390 照料: full HP disabled/no step but no reason in old label; later real hit, t3 HP3 → t4 heal+2 then same-step spray−2 so net HP3, snacks unchanged, used then disabled. Candidate selected-partner picker states effect/each use/step; actual button effect exact min amount, "占1步 · 不耗点心"; full/used/door-open reasons; forecast for orange "下步喷水！可躲藏；搭档不挡水", side-leap only actual available agility skill, cooldown units steps. Actual rule still resolves same-step spray normally; no immunity, additional heals, or partner discount.
+- Additional 320 actual 尝汤猫 narrow 9/9 native taps: picker note actually shows "伤且有点心时耗1份最多回3体力，否则…" with wrapped remainder; first skill t1 snack1 and displayed "技能冷却 2步"; later actual t4 skill uses1 snack →0, healed before same-step spray, net HP unchanged3. No rule or skill balance change, no invented fee.
+
+## Exact-rule model, fixed/held-out (not human win rate)
+Stage3 exact in-memory rules loaded through Node Module, original trail dependency read only. Fixed maps 0/9/18, held maps4/13/25: 6/6 legal finance histories, own exact wallet, double loan rejected unchanged, insufficient repay rejected unchanged, actual t6 repay. All26 daily IDs date-select once, locked, next chapter seat actual (26/26 eligibility/selection/activation; not claim all 26 effects exhaustively executed). Cost-focused legal histories:
+- 回甘 first3→3, second3→2. Actual reachable zero-charge case found by bounded legal no-heal search (no artificial HP/charges): frost at t32/35/38/48, own HP56 at t50, charges0 and teaUsed false; guardianReady/invoke rejects unchanged. Therefore preserve one-charge prerequisite, display it honestly.
+- slide daily id9 loan starter at last slot, t4 against equivalent control room food differences [-2,+2,0,0], owner balance19 in alternate legal history (buy spray+stove) gives zero transfer, confirming reserve20.
+- soup id11 last-slot starter: t42 equivalent control diff food−3, HP+4 (actual wounded and solvent; not free recurring heal).
+- combine id13 normal legitimate same-level pair returns8, tracked paid remains28. Rule cap min(total refund,floor(recorded paid/2)) read precisely; no naturally discounted low-price-cap trace claimed. UI states额外最多8/有投入记录限额, not a universal fixed8. 
+- Partner fixed seeds [1,7,23,41,123456] and predeclared held seeds [20261203,2654435769,8675309,314159,4294967295], both types each 20/20 real actions. All no snack fee, consumes1 step, same-step spray and used no repeat. Those seeds cover thin/thick. Supplemental deterministic search warm seed5376 adds two coverage cases and explicit historical format legacy (no balanceVersion) two controlled cases: 4/4 outside held-out set. No old rules altered. Same ten fixed/held seeds own skill: agility immediate evade vs orange hit, actual taste snack consumption10/10.
+- Initial model harness negative retained in explanation: JSON clone dropped undefined tool field, corrected structuredClone; initial single-snapshot drain couldn't spend all3, legal bounded schedule search replaced it. No model forced victory or balance.
+
+## Files / evidence
+baseline.jsonl 002048f8c55cacbeb32908587b5f3362d3a2432d0370e29abbca91c0ac32b1ac
+candidate.jsonl 9890ad6dbacf971e60e8bcb43abadf2d0c1ced4c32b8d0f3d06608a3f99078b4
+taste-candidate.jsonl 769f0bf52ca1384f598cacb567dd7eff9412f1828fd94a126c11d61ad392906e
+model-result.json 47a43517b17dfbe00646cedd57712fb100102d134fb892b73a7ff2c561003392
+profile-coverage.json 0555d83d0a2367a42010351340824fc2daa2720f3ddb4be2f7e9b9b4fabde81c
+economy-partner.test.js b40398b2fcc2c21231b1aff685aecc3eea1825806789541b074ac8397fec8272
+economy-browser.py final test source 4f1cea2833443d0527e5cd725f1e396712db198410463f7ac598f21bdc307387
+economy-combined.py prepared separate runner 250d5ba9d8fa7b9520d14e0ee81e1911f64addd53c7a3d1351f9d98fb70a8ea8; exact Stage4 build_sources final hashes, compact finance link, new freezeRuleVersion1 and old Stage3 raw pure restore absence. Not yet run until final lock.
+
+No screenshots, media write or transmission, no official compilation, no device or human playtest/performance claim. The independent module changes only screen presentation around observed rule behavior. No rule values, user save or gameplay mutation.
