@@ -1,0 +1,44 @@
+'use strict';
+const assert=require('node:assert/strict');
+const L=require('./impact-lead');
+const actor=n=>Object.freeze({n});
+const detail=(index,room,nominalTarget,actualTarget,appliedDamage=0,more={})=>({
+ t:17,index,room,nominalTarget,actualTarget,appliedDamage,attackKind:'normal',
+ before:{hp:65,door:90},after:{hp:65-(actualTarget==='chef'?appliedDamage:0),door:90-(actualTarget==='door'?appliedDamage:0)},...more
+});
+const s={},next={},a=actor('far-x'),b=actor('near-2d'),c=actor('tie-later'),d=actor('shield-chef'),e=actor('no-effect'),f=actor('other-room'),g=actor('partial'),h=actor('missing-target');
+const ledger=L.create();ledger.begin(s,17);
+const add=(a,d)=>ledger.receive(a,Object.freeze({room:d.room,target:'shield'}),Object.freeze(d));
+assert(add(a,detail(0,0,'door','door',12)));
+assert(add(b,detail(1,0,'door','door',12)));
+assert(add(c,detail(2,0,'door','shield')));
+assert(add(d,detail(3,0,'chef','shield')));
+assert(add(e,detail(4,0,'chef',null)));
+assert(add(f,detail(5,1,'door','door',12)));
+assert(add(g,detail(6,0,'door','door',5,{barrierAbsorbed:7,before:{hp:65,door:12},after:{hp:65,door:7}})));
+assert(!add(h,detail(7,0,undefined,'shield')));
+assert(!add(h,detail(1,0,'door','door',12)));
+assert(!add(h,detail(8,0,'door','shield',12)));
+ledger.seal();
+assert.equal(ledger.records(s,17).length,7);
+assert.equal(ledger.records(next,17).length,0);
+assert.equal(ledger.records(s,18).length,0);
+let groups=ledger.physicalGroups(s,17);assert.equal(groups.length,3);
+const door=groups.find(q=>q.key==='0:door'),chef=groups.find(q=>q.key==='0:chef');
+assert.equal(door.damage,29);assert(door.hit&&door.shield);assert(chef.shield&&!chef.hit);assert.equal(chef.records.length,1);
+const points=new Map([[a,{x:1,y:30}],[b,{x:6,y:3}],[c,{x:-6,y:3}],[d,{x:100,y:100}],[e,{x:100,y:100}],[f,{x:100,y:0}],[g,{x:15,y:15}]]);
+const tgt=(room,target)=>target==='chef'?{x:100,y:100}:{x:room*100,y:0},pt=x=>points.get(x);
+let selected=L.choose(groups,tgt,pt);assert.equal(selected.get('0:door').record.actor,b);
+assert.equal(selected.get('0:chef').record.actor,d);assert.equal(selected.get('1:door').record.actor,f);
+assert.equal(L.choose(groups,tgt,pt,a=>a!==b).get('0:door').record.actor,c);
+assert.equal(L.choose(groups,tgt,pt,()=>false).size,0);
+assert.equal(L.choose(groups,()=>null,pt).size,0);
+assert.equal(L.doorDisplay(door,7,239),90);assert.equal(L.doorDisplay(door,7,240),7);
+assert.equal(L.doorDisplay(door,8,100),8,'do not hide later action or different state');
+assert.equal(L.doorDisplay(chef,7,100),7);
+assert.equal(L.pulseAge(239),null);assert.equal(L.pulseAge(240),0);
+assert.equal(L.pulseAge(520),.5);assert.equal(L.pulseAge(800),null);
+assert.equal(L.rebound(240),0);assert.equal(L.rebound(540),0);
+for(let age=0;age<=1000;age++)assert(Math.abs(L.rebound(age))<=1);
+ledger.begin(next,18);ledger.seal();assert(!ledger.has(s,17));assert.equal(ledger.physicalGroups(next,18).length,0);
+console.log('PASS physical targets, partial absorption, exact tie, two dimensions, stale session/beat, invalid callback, visual-only clock and leaf recovery');
