@@ -131,11 +131,29 @@ def build(root, checkout, combat, manifest=None):
         else:
             raise ValueError("Unknown target source kind")
     screen="".join(prefixes)+merge(old_screen,variants)
+    link_names=[]
+    for item in plan.get("links",[]):
+        name=item["name"]
+        if name in names:
+            raise ValueError("Duplicate link "+name)
+        names.add(name)
+        _,source=checked_path(combat,item["source"],item["sourceSHA256"])
+        adapter_path,_=checked_path(combat,item["adapter"],item["adapterSHA256"])
+        function=item["function"]
+        if not re.fullmatch(r"[A-Za-z_$][A-Za-z0-9_$]*",function):
+            raise ValueError("Invalid dependency link export")
+        if sha(screen)!=item["baseSHA256"]:
+            raise ValueError("Exact pre-link screen mismatch: "+name)
+        linked=runpy.run_path(str(adapter_path))[function](screen,source,item["baseSHA256"])
+        if not linked.startswith(source+"\n"):
+            raise ValueError("Dependency link prefix mismatch: "+name)
+        screen=linked
+        link_names.append(name)
     for code in (screen,rules):
         subprocess.run(["node","--check"],input=code,check=True,capture_output=True,text=True)
     result=entry.replace(old_screen,screen,1).replace(old_rules,rules,1)
     return result,{"screenSHA256":sha(screen),"rulesSHA256":sha(rules),"entrySHA256":sha(result),
-                   "entryBytes":len(result.encode()),"modules":[x["name"] for x in plan["modules"]],
+                   "entryBytes":len(result.encode()),"modules":[x["name"] for x in plan["modules"]]+link_names,
                    "savedMedia":False}
 if __name__=="__main__":
     p=argparse.ArgumentParser()
