@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "base": {
+    "r50WeChatTreeSHA256": "1108922c873022b22fbe36a3f5ed15544bf7ecd16914f58e7ee097e4634bedb7",
+    "r50GameJsonSHA256": "219891450f8b5e040c012cab63fe8da18b2ccfbb27e1b03fe4cf713a7809d68f",
+    "r50FileCount": 57,
+    "stage4": {
+      "screenSHA256": "7cee8b97974abf0dd0cbe8860ad717c090483c688ba29a4fd380e1e0feacd3bd",
+      "rulesSHA256": "7537a8f6e987cffa7710d91b419e00c2a67ee67d83ffef019a06b5672eff7de9",
+      "entrySHA256": "8b90c281626eb13c356b8fe900c8aec272e1e6a45588e47420518321fcd1f639",
+      "hostSHA256": "70d902fdb745b0a5f9c6cdb092fca52fe9e0f4ef49479030eb92c3bcef203fe8",
+      "nativeSHA256": "85e25247a37aec1f8192cada95454fbfa60b1cf58ac8bcedd0dd4c235812e881"
+    }
+  },
+  "additions": [
+    {
+      "path": "map-art/game.js",
+      "source": "entries/map-art/game.js",
+      "sha256": "78f29cabd5afef99ae917733b832afe96699a87e2045ada474ca9a57a1f4b19f",
+      "bytes": 89,
+      "mustBeAbsentInBaseline": true
+    },
+    {
+      "path": "motion-art/game.js",
+      "source": "entries/motion-art/game.js",
+      "sha256": "22250a9ff0c2a5f41b27c9c28c9eaa0c6dc3fe9e4dd33fa0d7f24fb3c35d3207",
+      "bytes": 92,
+      "mustBeAbsentInBaseline": true
+    }
+  ]
+}
