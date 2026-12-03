@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "base": {
+    "screenSHA256": "cac63b638232446a222f5ea40df67808646115359d0267b98820f961fe5ff03b",
+    "rulesSHA256": "8e91bde3ddbf76029493b14f2ae2b2e43501c01295b762400313e3a6fe25a941",
+    "entrySHA256": "888ecc169f4caa4a406e2321e9e57fb0ddebd382870059af20c6b839eae4bf88",
+    "hostSHA256": "4fce83a029913d0f824338d9fc5f769b606e49121b5670a50560d56d1aea41b2",
+    "nativeSHA256": "ed54f25576af07ec35a46275db41c72c14101bba7efe4b987411aaa5c14e7fa9"
+  },
+  "modules": [
+    {
+      "name": "map-status-legibility",
+      "kind": "screen",
+      "source": "readability-audit/map-status.json",
+      "sourceSHA256": "0b3666fd27fb1ec06dd4d1971b058a00453f711cf3b640242709226ade3c3d7e",
+      "adapter": "readability-audit/map-status-adapter.py",
+      "adapterSHA256": "8bcbad2a28a16a7e096f1cba7596ae527f531d02c935dc601e8016882a1594cc",
+      "function": "adapt_screen",
+      "prefix": "adapter"
+    },
+    {
+      "name": "night-controls",
+      "kind": "screen",
+      "source": "night-controls/night-controls.js",
+      "sourceSHA256": "7ac3d6200f1786e01b98f4e9089e8c0d59ffc483c7a89889ac8625e79fe30f1c",
+      "adapter": "night-controls/night-controls-adapter.py",
+      "adapterSHA256": "d1a9615d4e665c53e159fd48656bd68bf50d98c4c1a0e5fe25294aba8c9ba0a0",
+      "function": "adapt_screen",
+      "prefix": "source"
+    },
+    {
+      "name": "purchase-layout",
+      "kind": "screen",
+      "source": "purchase-layout/purchase-layout.js",
+      "sourceSHA256": "ccd2941b5a8a7c093b5d3229c61c667f2a7fc37ae3065fda2a6bd0425acf59fe",
+      "adapter": "purchase-layout/purchase-layout-bridge.py",
+      "adapterSHA256": "bb7bfb1938a54332a4862636024cc50a8415d6e444b0acb22c43b1541a240ac6",
+      "function": "adapt_screen",
+      "prefix": "source"
+    },
+    {
+      "name": "safe-modal",
+      "kind": "screen",
+      "source": "safe-modal/safe-modal.js",
+      "sourceSHA256": "914db87c0a52ef822267f219cd026a1999ef6cac4278772bac2eb4a4778cd426",
+      "adapter": "safe-modal/r50-safe-modal.py",
+      "adapterSHA256": "61637d76de68a168b55228236532ab5b38cb4fae67ac05ef43370f14f5a29fcc",
+      "function": "adapt_screen",
+      "prefix": "source"
+    }
+  ],
+  "links": [
+    {
+      "name": "protection-status-contract",
+      "kind": "screen",
+      "source": "label-qa/protection-status.json",
+      "sourceSHA256": "07b5a8afeb724eec8e2ca54e1613a8bd874b1e4c101c8f5d26f498607a10a843",
+      "adapter": "label-qa/protection-status-link.py",
+      "adapterSHA256": "58d0f26bbc32579165c322ce958f3c39a3e7b445b52837a645d64eafa85de2ab",
+      "function": "adapt_screen",
+      "prefix": "adapter",
+      "baseSHA256": "d9c775b12b4e57b3de5ffa2b40abc6f16f33ad0fc03cd94c57d466060054e87a",
+      "call": "source-sha"
+    }
+  ]
+}
