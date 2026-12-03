@@ -24,6 +24,11 @@ EXPECTED = {
         "rulesSHA256": "8e91bde3ddbf76029493b14f2ae2b2e43501c01295b762400313e3a6fe25a941",
         "entrySHA256": "f45888803818722096dc8c1c2448a355921f687db8c328ce05803ea94dc62981",
     },
+    "11gdrpm": {
+        "screenSHA256": "e965a63a06b7bbb24ba18e74399dc93b9e0e397160e610c15523d34dff8cb023",
+        "rulesSHA256": "48c27f661f37c3eb3f772796b6021c55cf27917ca00e0ad2e8265cde96f724ae",
+        "entrySHA256": "95a8128e9e1dfa978be6ce8c0017240ff7de30749029d6da7a57eddcbd05ddf9",
+    },
     "11gdrp": {
         "screenSHA256": "07a6297da748ba5f3562d8a92b9f8c33879ba42d2ba1d733984e0ac2d8d4e29a",
         "rulesSHA256": "48c27f661f37c3eb3f772796b6021c55cf27917ca00e0ad2e8265cde96f724ae",
@@ -80,7 +85,10 @@ def validate(zip_path, base):
 
 
 def assemble(base, stage):
-    if stage == "11gdrp":
+    if stage == "11gdrpm":
+        step = CHECKOUT / "map-audit"
+        builder = runpy.run_path(str(step / "assemble-map-status.py"))
+    elif stage == "11gdrp":
         step = CHECKOUT / "purchase-ink"
         builder = runpy.run_path(str(step / "assemble-purchase-ink.py"))
     elif stage == "11gdr":
@@ -151,7 +159,7 @@ def main():
     p.add_argument("--r50-zip", type=Path, required=True)
     p.add_argument("--base", type=Path, required=True,
                    help="User's existing extracted R50 folder containing play.html")
-    p.add_argument("--stage", choices=("10", "11", "11g", "11gd", "11gdr", "11gdrp"), default="11")
+    p.add_argument("--stage", choices=("10", "11", "11g", "11gd", "11gdr", "11gdrp", "11gdrpm"), default="11")
     p.add_argument("--serve", action="store_true", help="After verification, run local H5")
     p.add_argument("--port", type=int, default=8765)
     a = p.parse_args()
