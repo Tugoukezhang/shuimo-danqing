@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "base": {
+    "screenSHA256": "7cee8b97974abf0dd0cbe8860ad717c090483c688ba29a4fd380e1e0feacd3bd",
+    "rulesSHA256": "7537a8f6e987cffa7710d91b419e00c2a67ee67d83ffef019a06b5672eff7de9",
+    "entrySHA256": "8b90c281626eb13c356b8fe900c8aec272e1e6a45588e47420518321fcd1f639",
+    "hostSHA256": "70d902fdb745b0a5f9c6cdb092fca52fe9e0f4ef49479030eb92c3bcef203fe8",
+    "nativeSHA256": "85e25247a37aec1f8192cada95454fbfa60b1cf58ac8bcedd0dd4c235812e881"
+  },
+  "modules": [
+    {
+      "name": "night-motion",
+      "kind": "screen",
+      "source": "night-motion/night-motion.js",
+      "sourceSHA256": "523be79ad30c98d03cc69b2e6ce824fcad579e058766f77c78d3c160d10788cd",
+      "adapter": "night-motion/r50-night-motion.py",
+      "adapterSHA256": "719e156cf59b997a4bea42f9427c7f5ac3397e2d3ffd88127f23efc79b9fc58a",
+      "function": "adapt_screen"
+    },
+    {
+      "name": "map-night-exit",
+      "kind": "screen",
+      "source": "map-night-exit/map-night-exit.js",
+      "sourceSHA256": "bf004c7a0ee191278b2622a97594b16015cd7c76b876499cfc1d934b3957b75f",
+      "adapter": "map-night-exit/r50-map-night-exit-bridge.py",
+      "adapterSHA256": "1e8608fe23d400c9df209e6410d3b3e3b8144176522ddefde0957f73ccec98a9",
+      "function": "adapt_screen"
+    },
+    {
+      "name": "night-skill-reason",
+      "kind": "screen",
+      "source": "night-lifecycle/night-skill-reason.js",
+      "sourceSHA256": "fd1656203b3d204b86ccdcad5498c2a0384cb0c3cb53a2eae918bfcc22d9d278",
+      "adapter": "night-lifecycle/night-skill-bridge.py",
+      "adapterSHA256": "97c4e08524597b3c6cf09384df095bca7767e5b6d2ff5f6c1fb75c712bdff502",
+      "function": "adapt_screen"
+    },
+    {
+      "source": "asset-lifecycle/asset-lifecycle.js",
+      "sourceSHA256": "3af079d08cd741a7147ec719b72e228a35408427a658679e51767b2557ee3f9b",
+      "adapter": "asset-lifecycle/r50-asset-lifecycle.py",
+      "adapterSHA256": "db1545dbcf7255ed198122e617c2294c76c741d58f1aea05a4a84e97b8562564",
+      "name": "native-resource-lifecycle",
+      "kind": "native",
+      "function": "adapt_native"
+    },
+    {
+      "source": "asset-lifecycle/asset-lifecycle.js",
+      "sourceSHA256": "3af079d08cd741a7147ec719b72e228a35408427a658679e51767b2557ee3f9b",
+      "adapter": "asset-lifecycle/r50-asset-lifecycle.py",
+      "adapterSHA256": "db1545dbcf7255ed198122e617c2294c76c741d58f1aea05a4a84e97b8562564",
+      "name": "h5-resource-lifecycle",
+      "kind": "host",
+      "function": "adapt_host"
+    },
+    {
+      "source": "asset-lifecycle/asset-lifecycle.js",
+      "sourceSHA256": "3af079d08cd741a7147ec719b72e228a35408427a658679e51767b2557ee3f9b",
+      "adapter": "asset-lifecycle/r50-asset-lifecycle.py",
+      "adapterSHA256": "db1545dbcf7255ed198122e617c2294c76c741d58f1aea05a4a84e97b8562564",
+      "name": "audio-boundary",
+      "kind": "screen",
+      "function": "adapt_screen",
+      "prefix": "adapter"
+    }
+  ],
+  "packageBaseSHA256": "219891450f8b5e040c012cab63fe8da18b2ccfbb27e1b03fe4cf713a7809d68f",
+  "packageAdditions": [
+    {
+      "path": "map-art/game.js",
+      "source": "package-audit/entries/map-art/game.js",
+      "sourceSHA256": "78f29cabd5afef99ae917733b832afe96699a87e2045ada474ca9a57a1f4b19f"
+    },
+    {
+      "path": "motion-art/game.js",
+      "source": "package-audit/entries/motion-art/game.js",
+      "sourceSHA256": "22250a9ff0c2a5f41b27c9c28c9eaa0c6dc3fe9e4dd33fa0d7f24fb3c35d3207"
+    }
+  ],
+  "links": [
+    {
+      "name": "h5-safe-area",
+      "kind": "host",
+      "source": "map-night-exit/h5-safe-area.js",
+      "sourceSHA256": "6b783058aee2c41cafb3017315fd9fed06278a44df76d3d73927402dfb115ff2",
+      "adapter": "map-night-exit/r50-h5-safe-area-bridge.py",
+      "adapterSHA256": "383dbec558c5203c21e4d270cc0e7c5e5d6798aa51e0219af899cc55e18ae6f2",
+      "function": "adapt_host",
+      "baseSHA256": "860f715e02345a5480dd9b0a673e9a3c08a4664280f25037b4b0ea241049c7b2"
+    }
+  ]
+}
