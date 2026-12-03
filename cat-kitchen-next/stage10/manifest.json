@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "base": {
+    "screenSHA256": "3b47a2870a8de858092d2f02fe522ee06d57e7b4e13fa7f810c8d3b4024e22e0",
+    "rulesSHA256": "8e91bde3ddbf76029493b14f2ae2b2e43501c01295b762400313e3a6fe25a941",
+    "entrySHA256": "3e6bc7f5fd9e1d506bf01c52732f0ac252c4bc0f7fd995a2c71192458350770a",
+    "hostSHA256": "4fce83a029913d0f824338d9fc5f769b606e49121b5670a50560d56d1aea41b2",
+    "nativeSHA256": "ed54f25576af07ec35a46275db41c72c14101bba7efe4b987411aaa5c14e7fa9"
+  },
+  "modules": [
+    {
+      "name": "quick-motion-pose",
+      "kind": "screen",
+      "source": "motion-gap/quick-motion.js",
+      "sourceSHA256": "00e9ea9648ba6b48ccac17e6e0e1daf4033adeb37ce042756c8c472c0f682542",
+      "adapter": "motion-gap/quick-motion-adapter.py",
+      "adapterSHA256": "a7dd36327732dbf61cf85522d7c48d92c56b7188aeee9038506401b6ce93e4bc",
+      "function": "adapt_screen",
+      "prefix": "source"
+    },
+    {
+      "name": "quick-audio-exit",
+      "kind": "screen",
+      "source": "audio-gap/quick-exit.json",
+      "sourceSHA256": "669ab2fbc2f938a5b450c967346e8a47c980030ba8fdbb7056baa83b80a42515",
+      "adapter": "audio-gap/quick-exit-adapter.py",
+      "adapterSHA256": "d28cf565d31c3464ec850f46f4a1753482fcaa7f4038830e8aef7550810362a3",
+      "function": "adapt_screen",
+      "prefix": "adapter"
+    },
+    {
+      "name": "upgrade-actual-power-forecast",
+      "kind": "screen",
+      "source": "catalog-gap/upgrade-forecast.js",
+      "sourceSHA256": "d57ab74e573511b8cafb6d6d2218233681d039b11cf3a7a41b3ec5b8f86c23fd",
+      "adapter": "catalog-gap/upgrade-forecast-bridge.py",
+      "adapterSHA256": "1811753524f23d5d475d2884e633de433f066af50f8374048e12fe7c10d8b5ad",
+      "function": "adapt_screen",
+      "prefix": "source"
+    },
+    {
+      "name": "stable-label-obstacle-slot",
+      "kind": "screen",
+      "source": "label-slot/label-slot.js",
+      "sourceSHA256": "83dad62a149f91c7f889517d249af2aea0914776d32375fd50a4f6752b6f3c4c",
+      "adapter": "label-slot/r50-label-slot-bridge.py",
+      "adapterSHA256": "e124befe5afd0245829084b290534e77d39ddd13cb16ab12ab8b5bbc388d4951",
+      "function": "adapt_screen",
+      "prefix": "source"
+    },
+    {
+      "name": "defense-local-edge-header",
+      "kind": "screen",
+      "source": "defense-header/defense-header.js",
+      "sourceSHA256": "21b82ad67f32373d5466195aa9f8fb2ca4e3af46daf7d889d2c42dfcbf3e424c",
+      "adapter": "defense-header/r50-defense-header.py",
+      "adapterSHA256": "49d3239938c8a239d5d602100ec5739ae38ce52726be26b25035bf7f7130a2a3",
+      "function": "adapt_screen",
+      "prefix": "source"
+    }
+  ]
+}
