@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "baseScreenSHA256": "75e192607a29e953570ecad333a9190b51198891e5beb634abe1eada147fc897",
+  "before": "  if(finitePositive(r.barrier)){\n   const jammed=levels(r,'aegis')>0&&s.t<r.wardJammedUntil;\n   out.push({kind:jammed?'jammed':'buffer',text:'缓冲'+r.barrier+(jammed?'停蓄':'')});\n  }",
+  "after": "  const jammed=levels(r,'aegis')>0&&s.t<r.wardJammedUntil;\n  const stored=finitePositive(r.barrier)?r.barrier:0;\n  if(stored||jammed)out.push({kind:jammed?'jammed':'buffer',text:'缓冲'+stored+(jammed?'停蓄':'')});"
+}
