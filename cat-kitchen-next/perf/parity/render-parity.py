@@ -120,7 +120,9 @@ def instrument(src,foot_raw,size_raw):
  edit("if(page==='night'&&s.night?.result==='live'&&last!==null&&!nightPaused){","if(!qaFixed&&page==='night'&&s.night?.result==='live'&&last!==null&&!nightPaused){")
  edit("if((page==='live'||page==='workshop'||page==='district')&&last!==null&&!scenePaused){","if(!qaFixed&&(page==='live'||page==='workshop'||page==='district')&&last!==null&&!scenePaused){")
  # Phase clock and last are restored; the actual rule envelope must not change.
- mark='g.restore();env.frame(draw);'
+ # Motion memo candidate has the exact reviewed try/finally wrapper; insert
+ # the diagnostic observation before its cleanup, without changing it.
+ mark='g.restore();env.frame(draw);' if foot_raw=='stagedFoot48' else 'g.restore();\n  }finally{renderGeometryMemo5.end();}\n  env.frame(draw);'
  edit(mark,'''window.qaParity.ui={page,room,t:s.t,clock,phase,sceneTop,sceneBottom,viewH,drawer:sceneDrawer?{kind:sceneDrawer.kind,slot:sceneDrawer.slot}:null,contactCount:contactActors48.size};
   if(qaFixed){window.qaParity.finish({clock,phase,t:s.t,status:s.status,state:JSON.stringify(s),stored:localStorage.getItem('kitchen-room-v1'),page,room,clip:[0,sceneTop,360,sceneBottom-sceneTop],contactCount:contactActors48.size,targets:buttons.map(b=>({x:b.x,y:b.y,w:b.w,h:b.h,custom:!!b.hit}))});phase=qaOld.phase;clock=qaOld.clock;last=qaOld.last;}
   '''+mark)
