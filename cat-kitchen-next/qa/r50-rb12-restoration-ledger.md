@@ -250,3 +250,7 @@ screen `56448ab527fa663bb540b8d5bd7963e0ce90c7dfaf519506c9590fc5bde6d01e`、entr
 - 真人初见、各模式和章节的盲测、防守/经济/弱势恢复策略、错误能否恢复、文字理解、真实听感/音效来源，独立记录负例。完整10章×27图×19猫组合并不等于所有搭配都应逐脚本穷举；以高风险代表和真实人反馈验收。正式上线前缺项不得包装成通过。
 - 专业参考源：Unity [2D animation](https://learn.unity.com/article/how-to-animate-2d-characters)、[2D tech art](https://learn.unity.com/article/2d-in-unity-tech-art-essentials)，Riot [VFX](https://www.riotgames.com/en/artedu/visual-effects)、[environment clarity](https://www.riotgames.com/en/news/valorant-shaders-and-gameplay-clarity)，Apple [game UI](https://developer.apple.com/design/human-interface-guidelines/designing-for-games.md)、[controls](https://developer.apple.com/design/human-interface-guidelines/game-controls.md)，Nicker [背景画](https://nicker-enogu.com/en/ambassador-artist/youichi-watanabe)，以及此前实看 TapTap 2022/1/18《猛鬼宿舍》片段12.8/27/44–50秒（只参考建筑、门威胁、资源呈现；不复制商业资产、不称所有原作模式已看过）。
 - 新开发在原授权GitHub分支先逐项独立提交→回读→固定manifest→独立恢复真实入口，不上传原始工程、密钥、媒体或曾被拒内容。当前Stage6不是原RB12原字节，仍有上述实际恢复缺口，绝不宣称全恢复或正式上线。
+
+
+### 2026-12-03 · 首次入口选房状态牌（可选11gdrpmfrwhetm）
+实测新档普通准备、章节入口两宽都有右下房间真实格位/门边/距离被缩放栏覆盖；初入 Canvas 字形交叠87.0/89.8逻辑px²降至0，74组同态快照的状态、保存、房间、按钮、drawImage合同相等，124可信触摸，四页章节/锁章、准备模式/难度/地图选择、取消、返回、继续待入座、全览/聚焦、入座守灶均按真实H5入口验收。仅修选房行纵向定位，不重做菜单、不更动规则与原媒体。详见[本轮报告](../menu-audit/REPORT.md)。固定候选、Stage11默认、上轮和Stage10回滚并存；历史资产、连续手绘、真人、真机、微信正式编译、同画质低端稳定性能仍为未过硬门，非RB12字节恢复。
