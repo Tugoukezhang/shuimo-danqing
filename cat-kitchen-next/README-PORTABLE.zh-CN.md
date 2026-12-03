@@ -5,7 +5,7 @@ Stage11 固定产品源码：`bcc6e920382258e42548d82c6fed62108f026c9e`；可回
 
 ## 一、只准备三样东西
 
-1. 本仓库固定提交的源码 ZIP（GitHub 的 Source code ZIP，**不是 R50 完整包**），解压后进入 `cat-kitchen-next` 目录。其 `tools/launch-local.py`、`src/`、`aid/`、`tutorial/`、`scout/` 和 `combat/`、`ui/`、`game/`、`release/`、`ground-effects/`、`causal-vfx/`、`readability/`、`stage10/`、`stage11/` 必须一起保留，不能仅复制 stage11 目录。
+1. 本仓库固定提交的源码 ZIP（GitHub 的 Source code ZIP，**不是 R50 完整包**），解压后进入 `cat-kitchen-next` 目录。其 `tools/launch-local.py`、`src/`、`aid/`、`tutorial/`、`scout/` 和 `combat/`、`ui/`、`game/`、`release/`、`ground-effects/`、`causal-vfx/`、`readability/`、`stage10/`、`stage11/` 必须一起保留，不能仅复制 stage11 目录。如要启用下面可选的11g，一并保留 `gutter-refund/`。
 2. 自己合法持有的 **原始 `kitchen-R50.zip`**（不经本仓库获取）。SHA256 必须为：
 
    ```text
@@ -41,7 +41,7 @@ python3 -X utf8 tools/launch-local.py --r50-zip "$HOME/Games/kitchen-R50.zip" --
 
 见到 `originalMediaIdentical: 45`、完整哈希以及 `Local H5: http://127.0.0.1:8765/` 即启动成功。在**同一台电脑**浏览器打开 [http://127.0.0.1:8765/](http://127.0.0.1:8765/)；保持命令行进程运行，Ctrl+C 停止。
 
-默认 Stage11。删掉 `--serve` 即仅组装、校验、打印摘要，不启动服务器。若端口占用，追加 `--port 8767`，在浏览器打开相应端口。
+默认 Stage11。经独立验证的单项回水槽反馈可选候选 **11g**：在同一条命令结尾追加 `--stage 11g`（建议使用不同端口 `--port 8767`），不替换原默认。删掉 `--serve` 即仅组装、校验、打印摘要，不启动服务器。若端口占用，追加 `--port 8767`，在浏览器打开相应端口。
 
 启动器不会解压、改写、生成独立 HTML 文件、复制、导出或上传原 R50 和任何原媒体；组合页面仅在内存生成，并仅对当前电脑的 `127.0.0.1` 浏览器开发预览开放。不向其他机器联网提供页面，不开放本地文件目录，不创建完整资源包。需要换电脑时仍必须有你自己合法持有的原始 R50 输入及源码。
 
@@ -71,6 +71,22 @@ Stage10 回滚演示：在上面相同命令结尾追加 `--stage 10 --port 8766
 - 实际命令 `python -X utf8 tools/launch-local.py --r50-zip ... --base ... --stage 11 --serve --port 8765` 启动成功，精确匹配上述5个组件SHA、17,549,241 bytes以及45/45 media。
 - 用用户入口的真实本机 HTTP：GET 200，HEAD 长度正确，非页面路径404；390×844、DPR2 的 Chromium 实际加载和绘制首页，canvas 780×1688、36个图像对象均已解码（不等于45个内嵌媒体token数量），真实出现“别让猫进厨房”“开始守灶”“猫咪夜访”“清晰画质”等渲染文字，零 pageerror。无截图或原画导出。
 - 实际执行 `--stage 10` 的仅校验模式，5组件SHA均匹配，17,530,642 bytes、45/45 media。没有运行额外完整局或大量性能测试。
-- 启动器固定 SHA256：`fce8356822be1ceebe356c56fab0c4d5da8b2fa6cd1f7496fa3a12d975bec066`。前一阶段详细证据见 [Stage11恢复报告](qa/checkpoint-causal-stage11-recovery.md) 及 [RB12恢复台账](qa/r50-rb12-restoration-ledger.md)。
+- 此前Stage10/11启动验证所用启动器 SHA256：`fce8356822be1ceebe356c56fab0c4d5da8b2fa6cd1f7496fa3a12d975bec066`。前一阶段详细证据见 [Stage11恢复报告](qa/checkpoint-causal-stage11-recovery.md) 及 [RB12恢复台账](qa/r50-rb12-restoration-ledger.md)。
 
 这个目录的发布是**源码增量的持久恢复点**，不是将原工程和45媒体一并打包的完整试玩工程，也不是正式发行版本。
+
+## 六、可选候选11g（仅新增实际回水槽返粮反馈）
+
+在相同原R50、同一启动命令后追加 `--stage 11g --port 8767`，有 `--serve` 时在本机打开 [http://127.0.0.1:8767/](http://127.0.0.1:8767/)。不加参数依然默认原Stage11；可显式 `--stage 11` 回到它，`--stage 10` 回到稳定回滚。不同端口存档隔离，不删除旧档。
+
+仅在真实落空水弹产生回水槽返粮、有对应真实flight、实源设施仍存在且有安全位置时显示一次短暂“回收+N”，不改规则公式、不替换其它特效。冻水轮未改。
+
+|11g固定指标|实际摘要|
+|---|---|
+|screen SHA256|684b3c0b84c198b360b16cb6572f65ed9cca680894e990b5705e0e633caad124|
+|rules SHA256|d7f890ec54368b5842496e54df6995101983599eb7b604c6edfd53269b076e6e|
+|entry SHA256|7f5eb5c3b8b921211f3514a3816ec7d46c2462cac2897c5fdca68d7a70361ebf|
+|entry bytes|17,554,046|
+|原媒体/host/native|45/45逐项相同、host/native完全不变|
+
+当前启动器 SHA256 `cc0dabcb4358bfcdb033d857765f3a1df6a37b44093c6c6dede5f4324e7eedbb`，实际运行11g本机HTTP、320首页/36解码图像/零页面错误；真实双宽前后44触摸、18/18原状态等值；新启动器Stage11和Stage10两分支实际校验均得到原SHA。证据见 [回水槽专项报告](gutter-refund/REPORT.md)（`c9c491c95289ade70aeb953327e183587a36d2ce`）。这仍是需要自己合法原R50的独立增量候选；未新增原画媒体、未编译正式微信或完成真机/真人验收。
