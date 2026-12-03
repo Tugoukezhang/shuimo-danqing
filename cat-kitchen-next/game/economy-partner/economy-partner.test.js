@@ -1,0 +1,17 @@
+const T=require('./economy-partner'),assert=require('node:assert/strict');
+assert.equal(T.readyCost({chapterRun:{perk:2}},'heal'),'0灵');
+assert.equal(T.readyCost({chapterRun:{perk:2,teaUsed:true}},'heal'),'1灵');
+assert.equal(T.readyCost({chapterRun:{perk:2}},'chill'),'1灵');
+assert.equal(T.noChargeReason({chapterRun:{perk:2}},'heal'),'需1灵');
+assert.equal(T.readyCost({chapterRun:{perk:7}},'heal'),'1灵');
+assert.equal(T.dailyText(0,'x'),'x');assert(T.dailyText(2,'x').includes('需1灵'));
+assert(T.dailyText(9,'x').includes('保20'));assert(T.dailyText(11,'x').includes('耗3回4'));assert(T.dailyText(13,'x').includes('最多8'));
+assert(T.financeText(30,6).includes('还差 24 食材'));assert(T.financeText(30,30).includes('无额外费用'));
+assert(T.partnerQuote({partner:'拆闩',door:1}).label.includes('-1闩'));assert(T.partnerQuote({partner:'拆闩',door:0}).label.includes('门已开'));
+assert(T.partnerQuote({partner:'照料',hp:4}).label.includes('+1体力'));assert(T.partnerQuote({partner:'照料',hp:5}).label.includes('体力已满'));
+assert(!T.partnerQuote({partner:'照料',hp:5}).allowed);assert(!T.partnerQuote({partner:'拆闩',door:2,partnerUsed:true}).allowed);
+assert(T.partnerQuote({partner:'拆闩',door:3}).label.includes('占1步 · 不耗点心'));assert.equal(T.partnerQuote({}),null);
+assert(T.imminentSpray({kind:'橘猫',partner:'拆闩'}).includes('搭档不挡水'));assert(!T.imminentSpray({kind:'橘猫'}).includes('侧跳'));
+assert(T.imminentSpray({kind:'灵巧猫',cooldown:0}).includes('侧跳'));assert(!T.imminentSpray({kind:'灵巧猫',cooldown:1}).includes('侧跳'));
+assert(T.quickNote('尝汤猫').includes('耗1份最多回3'));assert(T.partnerPicker('照料').includes('占1步'));
+console.log('presentation quote checks PASS');
