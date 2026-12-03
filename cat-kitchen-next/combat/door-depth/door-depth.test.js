@@ -1,5 +1,5 @@
 'use strict';
-const assert=require('node:assert/strict'),{foreground,traceForeground,nearOutsideScout}=require('./door-depth-v2');
+const assert=require('node:assert/strict'),{foreground,traceForeground,nearOutsideScout}=require('./door-depth');
 const closed={door:74,gate:{x:163,y:232},interiorX:87.5,gateNode:3,pantryNode:7};
 const at=(x,y,a=3,b=7)=>({root:{x,y},at:a,next:b});
 assert(foreground(closed,at(160,232)));
