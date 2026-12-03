@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "base": {
+    "screenSHA256": "75e192607a29e953570ecad333a9190b51198891e5beb634abe1eada147fc897",
+    "rulesSHA256": "8e91bde3ddbf76029493b14f2ae2b2e43501c01295b762400313e3a6fe25a941",
+    "entrySHA256": "f45888803818722096dc8c1c2448a355921f687db8c328ce05803ea94dc62981",
+    "hostSHA256": "4fce83a029913d0f824338d9fc5f769b606e49121b5670a50560d56d1aea41b2",
+    "nativeSHA256": "ed54f25576af07ec35a46275db41c72c14101bba7efe4b987411aaa5c14e7fa9"
+  },
+  "modules": [
+    {
+      "name": "counter-contact-receipt",
+      "kind": "rules",
+      "observationOnly": true,
+      "source": "contact-counter/counter-receipt.js",
+      "sourceSHA256": "a438000936dbd166a718a1b5bc37c6263f40142e07b99cc6a333f2723e50ddfa",
+      "adapter": "contact-counter/counter-rules.py",
+      "adapterSHA256": "29f2dd21b4160b4bb3e9bfb369c8738546b44ed0f263b314dd2661e8ca22c508",
+      "function": "adapt_rules",
+      "prefix": "source"
+    },
+    {
+      "name": "counter-contact-presentation",
+      "kind": "screen",
+      "source": "contact-counter/counter-feedback.js",
+      "sourceSHA256": "d55db6bd2045cd62d21e4fd5de29797fae29a1adc257c3099399962e79a5cb21",
+      "adapter": "contact-counter/counter-screen.py",
+      "adapterSHA256": "113ec253aae9009cf12cc3399ad520a63d2aeb1c384a6c08a2ea60fe9c443cd0",
+      "function": "adapt_screen",
+      "prefix": "source"
+    },
+    {
+      "name": "trowel-aid-receipt",
+      "kind": "rules",
+      "observationOnly": true,
+      "source": "aid-extra/aid-extra-receipt.js",
+      "sourceSHA256": "93b4ff40ac4bec6409c27b39e4b2ad1150c0a66b5df90637632f6b150b7e57fb",
+      "adapter": "aid-extra/aid-extra-rules.py",
+      "adapterSHA256": "743a155b8212d0ba50174007d94f471ac47afc01589192414a5955693b27702c",
+      "function": "adapt_rules",
+      "prefix": "source"
+    },
+    {
+      "name": "trowel-aid-screen",
+      "kind": "screen",
+      "source": "aid-extra/aid-extra-screen.js",
+      "sourceSHA256": "6ff7fba50709cad3931537cbbaa3d89955d9066b7461c422618479f175118f13",
+      "adapter": "aid-extra/aid-extra-screen.py",
+      "adapterSHA256": "a52c6185853926b27ba109f77301540abcad9a3aaa70b05fc57bca0f2aedd21a",
+      "function": "adapt_screen",
+      "prefix": "source"
+    },
+    {
+      "name": "zero-buffer-jam",
+      "kind": "screen",
+      "source": "protection-gap/protection-gap.json",
+      "sourceSHA256": "ba53377f9db5494a91fea9151024d0d23ec32911125562baafaa6fa080acb6df",
+      "adapter": "protection-gap/protection-gap-adapter.py",
+      "adapterSHA256": "d84a55e519fe334c9845bf366b5fd756059ec7a40f3c3425184ff3a7859b4d51",
+      "function": "adapt_screen",
+      "prefix": "adapter"
+    },
+    {
+      "name": "protection-fit-remainder",
+      "kind": "screen",
+      "source": "protection-gap/protection-fit.json",
+      "sourceSHA256": "316f89deb5aa10804176860e0d14a26cc282aedf71d54be4d86da7c139b87f7f",
+      "adapter": "protection-gap/protection-fit-adapter.py",
+      "adapterSHA256": "153d4278c9a37e24c32836d86e733223498469777796a9cab76a7481007bb587",
+      "function": "adapt_screen",
+      "prefix": "adapter"
+    },
+    {
+      "name": "guardian-extra-receipt",
+      "kind": "rules",
+      "observationOnly": true,
+      "source": "guardian-extra/guardian-extra-receipt.js",
+      "sourceSHA256": "d42f7070ec42369f980f4bfac835e411cae3ea6f5a4048de69559076ab592321",
+      "adapter": "guardian-extra/guardian-extra-rules.py",
+      "adapterSHA256": "a41888587899bd518b9b94fad2d188cb623bc2019eada465e54b5d565d90ac1a",
+      "function": "adapt_rules",
+      "prefix": "source"
+    },
+    {
+      "name": "guardian-extra-safe-presentation",
+      "kind": "screen",
+      "source": "guardian-extra/guardian-extra-presentation-v2.js",
+      "sourceSHA256": "c91b743c7fa5a85a622d4b6aa7738cddacb91944464b0943d938dd2eb716b683",
+      "adapter": "guardian-extra/guardian-extra-screen-v2.py",
+      "adapterSHA256": "c9453218b3ccb354f261c5f495c39b1ad44792a04479e8b5cb82fb8b6492e2f1",
+      "function": "adapt_screen",
+      "prefix": "source"
+    }
+  ],
+  "links": [
+    {
+      "name": "manual-net-chill-exact",
+      "kind": "screen",
+      "source": "control-extra/control-visual.js",
+      "sourceSHA256": "41b9d6465ca1b9daeb7a02bf8e726da9c1e9bcc9127f20e446f2879097580373",
+      "adapter": "link/control-combined.py",
+      "adapterSHA256": "cc0d573ca2e27fdce87ed422817ad38ef19d84978a8675fb6a221a45b401b60b",
+      "function": "adapt_screen",
+      "prefix": "source",
+      "baseSHA256": "4c5cecb4c720ce444777288b683189bb19829204183f2d6a1057db7ab8c1e445",
+      "call": "source-sha"
+    }
+  ]
+}
