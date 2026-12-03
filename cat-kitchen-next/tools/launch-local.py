@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Offline, loopback-only H5 development entry for the user's existing R50.
+No upload, extraction, asset export, package generation, or changes to R50.
+"""
+import argparse
+from hashlib import sha256
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+from pathlib import Path
+import re
+import runpy
+import shutil
+import subprocess
+import sys
+from zipfile import ZipFile
+
+sys.dont_write_bytecode = True
+
+CHECKOUT = Path(__file__).resolve().parents[1]
+ZIP_SHA = "7b7f33ebc7a07751d73c0da9e4df0ccc5f40aa4b6914ffa9880a93727081c12f"
+EXPECTED = {
+    "10": {
+        "screenSHA256": "75e192607a29e953570ecad333a9190b51198891e5beb634abe1eada147fc897",
+        "rulesSHA256": "8e91bde3ddbf76029493b14f2ae2b2e43501c01295b762400313e3a6fe25a941",
+        "entrySHA256": "f45888803818722096dc8c1c2448a355921f687db8c328ce05803ea94dc62981",
+    },
+    "11": {
+        "screenSHA256": "c56e68fbf4edc4afbd7aa18d6272116426d7aa68fdfe4fa8ba10b41759e4e205",
+        "rulesSHA256": "a80d659fcb334201634d6e3d0002ce22520469ca1ee176c0efdb56320209dea4",
+        "entrySHA256": "c1a15e78fb9e081478c8b34f79f60a550dc1bfc78d5302aef8165d0c3a988d76",
+    },
+}
+COMMON = {
+    "hostSHA256": "4fce83a029913d0f824338d9fc5f769b606e49121b5670a50560d56d1aea41b2",
+    "nativeSHA256": "ed54f25576af07ec35a46275db41c72c14101bba7efe4b987411aaa5c14e7fa9",
+}
+REQUIRED = ("play.html", "wechat/screen.js", "wechat/rules.js",
+            "wechat/game.js", "wechat/game.json")
+MEDIA = re.compile(r"""data:[^;,\s"']+;base64,[A-Za-z0-9+/=]+""")
+
+
+def stream_sha(f):
+    h = sha256()
+    for block in iter(lambda: f.read(1024 * 1024), b""):
+        h.update(block)
+    return h.hexdigest()
+
+
+def validate(zip_path, base):
+    with zip_path.open("rb") as f:
+        if stream_sha(f) != ZIP_SHA:
+            raise ValueError("R50 ZIP does not match the locked SHA256")
+    # User extracts their own original separately. Ensure the exact five
+    # assembler inputs still match the approved local archive, read-only.
+    with ZipFile(zip_path) as archive:
+        for name in REQUIRED:
+            with archive.open(name) as src, (base / name).open("rb") as dst:
+                if stream_sha(src) != stream_sha(dst):
+                    raise ValueError("Extracted R50 input differs: " + name)
+
+
+def assemble(base, stage):
+    step = CHECKOUT / ("stage" + stage)
+    builder = runpy.run_path(str(step / ("assemble-stage" + stage + ".py")))
+    entry, meta, parts = builder["build_sources"](base, CHECKOUT, step)
+    expected = {**EXPECTED[stage], **COMMON}
+    if any(meta.get(k) != v for k, v in expected.items()):
+        raise ValueError("Unexpected assembled component checkpoint")
+    for k, v in parts.items():
+        if sha256(v.encode("utf-8")).hexdigest() != expected[k + "SHA256"]:
+            raise ValueError("Unexpected component hash: " + k)
+    entry_bytes = entry.encode("utf-8")
+    if sha256(entry_bytes).hexdigest() != expected["entrySHA256"]:
+        raise ValueError("Unexpected H5 content")
+    original = MEDIA.findall((base / "play.html").read_text(encoding="utf-8"))
+    if len(original) != 45 or MEDIA.findall(entry) != original:
+        raise ValueError("Existing 45 media entries changed")
+    return entry_bytes, {**expected, "stage": stage, "entryBytes": len(entry_bytes),
+                         "originalMediaIdentical": len(original)}
+
+
+def serve_local(content, port):
+    class Handler(BaseHTTPRequestHandler):
+        def response(self, body):
+            if self.path in ("/", "/play.html"):
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(content)))
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                if body:
+                    self.wfile.write(content)
+            elif self.path == "/favicon.ico":
+                self.send_response(204)
+                self.end_headers()
+            else:
+                self.send_error(404)
+
+        def do_GET(self):
+            self.response(True)
+
+        def do_HEAD(self):
+            self.response(False)
+
+    # Only loopback, never a shared directory or external address. The
+    # assembled H5 remains in memory; no HTML or asset file is produced.
+    with ThreadingHTTPServer(("127.0.0.1", port), Handler) as httpd:
+        print("Local H5: http://127.0.0.1:%d/" % httpd.server_port, flush=True)
+        print("Ctrl+C to stop. Use a separate port for Stage10 rollback.", flush=True)
+        try:
+            httpd.serve_forever()
+        except KeyboardInterrupt:
+            pass
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--r50-zip", type=Path, required=True)
+    p.add_argument("--base", type=Path, required=True,
+                   help="User's existing extracted R50 folder containing play.html")
+    p.add_argument("--stage", choices=("10", "11"), default="11")
+    p.add_argument("--serve", action="store_true", help="After verification, run local H5")
+    p.add_argument("--port", type=int, default=8765)
+    a = p.parse_args()
+    if sys.version_info < (3, 10) or not sys.flags.utf8_mode:
+        p.error("Use Python 3.10+ with -X utf8")
+    if not shutil.which("node"):
+        p.error("Node.js 20+ must be available on PATH")
+    node_version = subprocess.check_output(["node", "--version"], text=True).strip()
+    if not re.fullmatch(r"v\d+\.\d+\.\d+(?:[-+].*)?", node_version) or int(node_version.split(".")[0][1:]) < 20:
+        p.error("Use Node.js 20+")
+    if not 1024 <= a.port <= 65535:
+        p.error("Port must be 1024..65535")
+    base = a.base.resolve()
+    validate(a.r50_zip.resolve(), base)
+    content, report = assemble(base, a.stage)
+    print(json.dumps({**report, "node": node_version}, indent=2), flush=True)
+    if a.serve:
+        serve_local(content, a.port)
+
+
+if __name__ == "__main__":
+    main()
