@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "base": {
+    "screenSHA256": "4c11269643c2c7ba2cf5cefc762f72925160bed9f7f5a9c681f8c265cc5e2173",
+    "rulesSHA256": "7537a8f6e987cffa7710d91b419e00c2a67ee67d83ffef019a06b5672eff7de9",
+    "entrySHA256": "167d0184ae4f6a294ee1b3a1ed7c3de0b789c425e65bf2f07766f5006907d519",
+    "hostSHA256": "4fce83a029913d0f824338d9fc5f769b606e49121b5670a50560d56d1aea41b2",
+    "nativeSHA256": "ed54f25576af07ec35a46275db41c72c14101bba7efe4b987411aaa5c14e7fa9"
+  },
+  "modules": [
+    {
+      "name": "kill-feedback",
+      "kind": "screen",
+      "source": "kill-feedback/kill-feedback.js",
+      "sourceSHA256": "ecc4e763174eb686b573dc3f0cf0a1bd2c441620f075ffc0756ba4b8dbc4397a",
+      "adapter": "kill-feedback/r50-kill-feedback.py",
+      "adapterSHA256": "c7f6e5b7fdd0c6fc925aa73b1a2df8427d46d33d98e1a92eeee00cddfb88f420",
+      "function": "adapt_screen"
+    },
+    {
+      "name": "shield-state",
+      "kind": "screen",
+      "source": "shield-state/shield-state.js",
+      "sourceSHA256": "a6741b887531084d9c2ddaa3a3eb1778abdb0bb98f121cf7151285db5b57fed9",
+      "adapter": "shield-state/r50-shield-bridge.py",
+      "adapterSHA256": "fb18b4aaea9f8ad9217f08e3f1e7404462075fa5fc23bfe1715e72c144bb06cd",
+      "function": "adapt_screen"
+    },
+    {
+      "name": "repair-receipt",
+      "kind": "rules",
+      "observationOnly": true,
+      "source": "repair-heal/repair-receipt.js",
+      "sourceSHA256": "faa7220f41aa46cc4a5f1d92886605fef2bffb584c0915647711d3a3e5c439f6",
+      "adapter": "repair-heal/repair-receipt-adapter.js",
+      "adapterSHA256": "afaa401d63c84420f3b444f14ebae39a5c920c6ac630f1e3305efb102b8625e8",
+      "function": "applyRepairReceipt"
+    },
+    {
+      "name": "production-receipt",
+      "kind": "rules",
+      "observationOnly": true,
+      "source": "production-flow/production-receipt.js",
+      "sourceSHA256": "84acabf9235828e678cf974d7f9a5798186d23ad401cc1d7bff70f1fb7681d1e",
+      "adapter": "production-flow/r50-production-rules.py",
+      "adapterSHA256": "1d3b67034dddc3cf770135a63043c43dff811e179d74149f76c0e477cffe2a08",
+      "function": "adapt_rules"
+    }
+  ],
+  "links": [
+    {
+      "name": "repair-feedback",
+      "kind": "screen",
+      "source": "repair-heal/repair-feedback.js",
+      "sourceSHA256": "1662b918ac4340842a7ac586c209b644af4610dd1bbdc2574219f357475ebf3b",
+      "adapter": "repair-heal/repair-feedback-bridge.py",
+      "adapterSHA256": "5966ec664b9eecc1bf935561056fd0fa6bdbf1ae165a523c55bd4a8af8c8335c",
+      "function": "adapt_screen",
+      "baseSHA256": "77f739154656597056010a3be97f77bec9529dba129338ffe5e97790c078511f"
+    },
+    {
+      "name": "production-flow",
+      "kind": "screen",
+      "source": "production-flow/production-presentation.js",
+      "sourceSHA256": "59099aa1b1aaaa2c00768d48cc049791edce96f09e11a8d8513486caa89204c3",
+      "adapter": "production-flow/r50-production-screen.py",
+      "adapterSHA256": "992db7e7bc6d70545eb8dc132d1fb61dbba16d76c55b4a43e53be11f0d719710",
+      "function": "adapt_screen",
+      "baseSHA256": "19288eb6898112c84a34ba8467be7445af1429a2481a29850ddc485be8d5a3be"
+    },
+    {
+      "name": "frost-state",
+      "kind": "screen",
+      "source": "frost-state/frost-state.js",
+      "sourceSHA256": "08a79a943fd16182cec640f6963159659c9ec2de3ec2a02897e2bc09d20425f6",
+      "adapter": "frost-state/frost-state-adapter.py",
+      "adapterSHA256": "352d83a261239e0e1ad51e8c85fad9ae619db1073d3e661fd294e56e81294bf2",
+      "function": "adapt_screen",
+      "baseSHA256": "502dc2cee1fa112e41e3933e240f95073abe5fef542e64e9a10bc88b4a6126d4"
+    }
+  ]
+}
