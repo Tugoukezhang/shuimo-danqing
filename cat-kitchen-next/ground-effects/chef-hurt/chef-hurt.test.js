@@ -1,0 +1,18 @@
+'use strict';
+const A=require('node:assert/strict'),M=require('./chef-hurt');
+const target={x:20,y:30};
+A.equal(M.sourceFace({x:12,y:30},target),-1);A.equal(M.sourceFace({x:40,y:30},target),1);
+A.equal(M.sourceFace({x:20,y:50},target),0);A.equal(M.sourceFace({x:20.2,y:30},target),0);
+A.equal(M.sourceFace({x:19,y:50},target),0);A.equal(M.sourceFace({x:NaN,y:30},target),0);
+const s={},next={},ledger=M.create();
+const hit=(x,more={})=>({t:31,room:1,nominalTarget:'chef',actualTarget:'chef',appliedDamage:9,worldPoint:{x,y:30},...more});
+const d=Object.freeze(hit(12));A.equal(ledger.record(s,d,target),true);A.equal(ledger.face(s,31,1),-1);
+A.equal(ledger.face(s,31,0),1);A.equal(ledger.face(next,31,1),1);A.equal(ledger.face(s,32,1),1);
+A(!ledger.record(s,hit(40,{actualTarget:'shield',appliedDamage:0}),target));A.equal(ledger.face(s,31,1),-1);
+A(!ledger.record(s,hit(40,{actualTarget:'door',nominalTarget:'door'}),target));A.equal(ledger.face(s,31,1),-1);
+A(!ledger.record(s,hit(20),target));A.equal(ledger.face(s,31,1),-1);
+A(ledger.record(s,hit(40),target));A.equal(ledger.face(s,31,1),1,'opposed simultaneous hits retain known orientation');
+A.equal(ledger.face(s,31,1,-1),-1);
+A(ledger.record(s,hit(12,{t:32,fatalChef:true}),target));A.equal(ledger.face(s,32,1),-1);
+A.equal(ledger.face(s,31,1),1);
+A.deepEqual(d,hit(12));console.log('PASS actual hit-only direction, vertical/near-zero/invalid fallback, conflict, room/tick/session and fatal receipt');
