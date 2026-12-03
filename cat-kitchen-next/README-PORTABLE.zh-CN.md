@@ -5,7 +5,7 @@ Stage11 固定产品源码：`bcc6e920382258e42548d82c6fed62108f026c9e`；可回
 
 ## 一、只准备三样东西
 
-1. 本仓库固定提交的源码 ZIP（GitHub 的 Source code ZIP，**不是 R50 完整包**），解压后进入 `cat-kitchen-next` 目录。其 `tools/launch-local.py`、`src/`、`aid/`、`tutorial/`、`scout/` 和 `combat/`、`ui/`、`game/`、`release/`、`ground-effects/`、`causal-vfx/`、`readability/`、`stage10/`、`stage11/` 必须一起保留，不能仅复制 stage11 目录。如要启用可选的11g，一并保留 `gutter-refund/`；11gd 另保留 `dynamo-refund/`。
+1. 本仓库固定提交的源码 ZIP（GitHub 的 Source code ZIP，**不是 R50 完整包**），解压后进入 `cat-kitchen-next` 目录。其 `tools/launch-local.py`、`src/`、`aid/`、`tutorial/`、`scout/` 和 `combat/`、`ui/`、`game/`、`release/`、`ground-effects/`、`causal-vfx/`、`readability/`、`stage10/`、`stage11/` 必须一起保留，不能仅复制 stage11 目录。如要启用可选的11g，一并保留 `gutter-refund/`；11gd 另保留 `dynamo-refund/`；11gdr 再保留 `rank-ink/`。
 2. 自己合法持有的 **原始 `kitchen-R50.zip`**（不经本仓库获取）。SHA256 必须为：
 
    ```text
@@ -105,4 +105,19 @@ Stage10 回滚演示：在上面相同命令结尾追加 `--stage 10 --port 8766
 |entry bytes|17,558,623|
 |原媒体/host/native|45/45逐项相同、host/native完全不变|
 
-当前启动器 SHA256 `3682eee58c6bad8dc9ebf64f8bfe2fc47dead1432d491ff9405964aed947c2d4`，11gd实际本机HTTP/390首页/36图像解码/零页面错误；实际11g/11/10三回滚锁均通过。同尺寸专项真实前后62可信触摸、34/34原状态等值；21同相位原画布数值严格相同，另13相差16ms，保留原生产到期证据。详见 [冻水轮报告](dynamo-refund/REPORT.md)（`b428535a18f5451c9a489f5bfad426f1670407dc`）。这是依赖自己合法R50的增量，不是发布原资源完整安装包或正式微信真机认证。
+此前11gd验收所用启动器 SHA256 `3682eee58c6bad8dc9ebf64f8bfe2fc47dead1432d491ff9405964aed947c2d4`，11gd实际本机HTTP/390首页/36图像解码/零页面错误；实际11g/11/10三回滚锁均通过。同尺寸专项真实前后62可信触摸、34/34原状态等值；21同相位原画布数值严格相同，另13相差16ms，保留原生产到期证据。详见 [冻水轮报告](dynamo-refund/REPORT.md)（`b428535a18f5451c9a489f5bfad426f1670407dc`）。这是依赖自己合法R50的增量，不是发布原资源完整安装包或正式微信真机认证。
+
+## 八、可选11gdr（保留11gd并改善等级牌内部文字）
+
+原R50及同一命令追加 `--stage 11gdr --port 8769`，有 `--serve` 时在本机打开 [http://127.0.0.1:8769/](http://127.0.0.1:8769/)。默认Stage11仍不变；`--stage 11gd`、`11g`、`11`、`10` 全保留并实际核验旧锁。不同端口隔离浏览器存档，勿覆盖原档。
+
+只改善敌猫原等级/数量牌内字体（有真实空间的10→12逻辑px，无压字）及首领深暖底对比，原牌/HP条/地图/动画/触点/战斗数值不动。实际12猫同态、×10等级数量与受控五位钱包显示前后26/26帧原状态/图集绘制/触点/牌矩形相同；78/78新文字墨迹在原板内，14可信触摸通过。没有目视或真机认证。
+
+|11gdr固定指标|实际摘要|
+|---|---|
+|screen SHA256|ed2023ca505374ddd2d9c393b0e7b97c557f9a5680538213c1c29f890b6855f5|
+|entry SHA256|a4ab48887dab2065c46dea892e928a100f02fd0541248d954ca444dc949eacb5|
+|entry bytes|17,560,004|
+|rules/host/native|逐字等于11gd，45媒体逐项不变|
+
+目前启动器SHA256 `bcafe854ac273e66e1843a471fe61e0e62860e1d8fb0e78127312182c5c3617f`。实际11gdr本机HTTP/320首页/36图像解码/零页面错误，四旧回滚锁实际通过。详见 [等级牌报告](rank-ink/REPORT.md)（`28db472f3ad9513f3c10c733e1251e7ed29febd4`）。这仍然是依赖合法自有R50的源码增量，不是含原资源的完整发行包、真实手绘或微信真机认证。
