@@ -9,6 +9,7 @@
  let current=null,raf=null,capture=null,labels=[],textInstalled=false,pending=null,reader=null;
  let recording=false,windowStart=0,windowEnd=0,frames=[],tickTrace=[],lastTick=null,frameNumber=0;
  let lastScene=null,title=null,lastCapture=null,ready=null,firstMainImage=null,lastResponse=null;
+ let titleWait=null,continuePlan=null,continuePromise=null;
  const now=()=>performance.now();
  const main=g=>g.canvas===document.querySelector('canvas');
  const cssRect=(g,x,y,w,h)=>{const m=g.getTransform(),b=g.canvas.getBoundingClientRect(),kx=b.width/g.canvas.width,ky=b.height/g.canvas.height;
@@ -53,13 +54,24 @@
     const end=now();
     if(raf.game&&current){
      current.callbackStart=start;current.callbackEnd=end;current.callbackMs=end-start;
-     if(!title&&current.page==='title'&&current.captured?.labels.some(v=>v.t==='继续守厨房'))title={rafTs:ts,callbackStart:start,callbackEnd:end,capture:current.captured};
+     if(!title&&current.page==='title'&&current.captured?.labels.some(v=>v.t==='继续守厨房')){
+      title={rafTs:ts,callbackStart:start,callbackEnd:end,capture:current.captured};
+      if(titleWait){const tw=titleWait;titleWait=null;prepareContinue(tw.freeze,tw.warm,tw.duration);tw.resolve(title);}
+     }
      if(pending&&pending.inputAt!==null&&current.response&&current.captured){
       lastResponse={name:pending.name,inputAt:pending.inputAt,firstRafTs:ts,callbackStart:start,callbackEnd:end,latencyMs:end-pending.inputAt,
        rafFromInputMs:ts-pending.inputAt,paintCommandProxy:true,trusted:pending.trusted,pointerType:pending.pointerType,page:current.page,
        paused:current.paused,capture:current.captured};pending=null;
+      if(lastResponse.name==='continue'&&continuePlan){
+       const plan=continuePlan;continuePlan=null;clearTimeout(plan.timeout);
+       // One page-local time deadline begins at the ACTUAL first correct
+       // workshop callback end. No Python read/evaluate roundtrips before
+       // the warm timer or sample opening.
+       const first={response:lastResponse,state:readState(),scene:lastScene,geometry:geometry(),assetsAtResponse:ready};
+       sampleFrom(end,plan.warm,plan.duration).then(sample=>plan.resolve({first,sample}),plan.reject);
+      }
      }
-     if(recording&&ts>=windowStart){
+     if(recording&&start>=windowStart){
       frames.push(current);
       if(lastTick!==current.t){tickTrace.push({t:current.t,status:current.status,local:current.local,total:current.total,hp:current.hp,door:current.door,shield:current.shield,food:current.food,shots:current.shots,contacts:current.contacts});lastTick=current.t;}
      }
@@ -106,6 +118,23 @@
  }
  function captureNext(page,paused,label){lastCapture=null;startCapture({kind:'manual',page,paused,label});}
  function readState(){return reader?reader():null;}
+ function geometry(){
+  const c=document.querySelector('canvas'),b=c.getBoundingClientRect();
+  return {css:[b.width,b.height],backing:[c.width,c.height],dpr:devicePixelRatio,scale:[c.width/b.width,c.height/b.height],quality:quality4.get(),ua:navigator.userAgent};
+ }
+ function prepareContinue(freeze,warm,duration){
+  window.__qaPerf.freeze=freeze;
+  continuePromise=new Promise((resolve,reject)=>{
+   continuePlan={warm,duration,resolve,reject,timeout:setTimeout(()=>reject(Error('continue response timeout')),45000)};
+  });
+  expectInput('continue','workshop',false,'暂停');
+ }
+ function waitTitleAndPrepare(freeze,warm,duration){
+  return new Promise((resolve,reject)=>{
+   if(title){prepareContinue(freeze,warm,duration);resolve(title);}
+   else {titleWait={freeze,warm,duration,resolve};setTimeout(()=>{if(titleWait){titleWait=null;reject(Error('title capture timeout'))}},45000);}
+  });
+ }
  function sampleFrom(responseEnd,warmMs,durationMs){
   if(recording)throw Error('sample already active');
   return new Promise(resolve=>{
@@ -122,5 +151,5 @@
  }
  window.__qaPerf={freeze:false,setReader:f=>{reader=f},begin,pose,fx,projectile,camera,finish,
   title:()=>title,cold:()=>({title:title?{rafTs:title.rafTs,callbackStart:title.callbackStart,callbackEnd:title.callbackEnd}:null,firstMainImage,assetsDimensionsReady:ready}),
-  captureNext,capture:()=>lastCapture,expectInput,response:()=>lastResponse,readState,scene:()=>lastScene,sampleFrom};
+  captureNext,capture:()=>lastCapture,expectInput,response:()=>lastResponse,readState,scene:()=>lastScene,sampleFrom,waitTitleAndPrepare,awaitContinueSample:()=>continuePromise};
 })();
