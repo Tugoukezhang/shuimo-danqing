@@ -2,13 +2,13 @@
 
 **本目录是增量源码，不是包含原 R50 美术和完整工程的游戏安装包。**
 
-**最新已验证可选试玩候选：11gdrpmfr。** 下方 Windows、macOS、Linux 完整命令已显式选择 `--stage 11gdrpmfr --port 8773`，本机打开 [http://127.0.0.1:8773/](http://127.0.0.1:8773/)；包含资源反馈、等级牌可读性、建造确认按钮、全览及聚焦房间状态牌与小屏地图rail触控改进。程序不指定 `--stage` 仍默认原Stage11，旧版回滚均保留。
+**最新已验证可选试玩候选：11gdrpmfrw。** 下方 Windows、macOS、Linux 完整命令已显式选择 `--stage 11gdrpmfrw --port 8774`，本机打开 [http://127.0.0.1:8774/](http://127.0.0.1:8774/)；包含资源反馈、等级牌可读性、建造确认按钮、全览及聚焦房间状态牌、小屏地图rail触控与走路姿态衔接改进。程序不指定 `--stage` 仍默认原Stage11，旧版回滚均保留。
 
 Stage11 固定产品源码：`bcc6e920382258e42548d82c6fed62108f026c9e`；可回滚 Stage10：`d6ddd4d12953d683f4c15a5268f8908b4ba0aec9`。本启动入口只复用已经审计的各级组装器，没有添加游戏功能。保留原 Stage10 稳定回滚，Stage11 仍是限定验收候选。
 
 ## 一、只准备三样东西
 
-1. 本仓库固定提交的源码 ZIP（GitHub 的 Source code ZIP，**不是 R50 完整包**），解压后进入 `cat-kitchen-next` 目录。其 `tools/launch-local.py`、`src/`、`aid/`、`tutorial/`、`scout/` 和 `combat/`、`ui/`、`game/`、`release/`、`ground-effects/`、`causal-vfx/`、`readability/`、`stage10/`、`stage11/` 必须一起保留，不能仅复制 stage11 目录。如要启用可选的11g，一并保留 `gutter-refund/`；11gd 另保留 `dynamo-refund/`；11gdr 再保留 `rank-ink/`；11gdrp 还需 `purchase-ink/`；11gdrpm/11gdrpmf/11gdrpmfr 再保留 `map-audit/`。建议保留完整 `cat-kitchen-next` 源码目录。
+1. 本仓库固定提交的源码 ZIP（GitHub 的 Source code ZIP，**不是 R50 完整包**），解压后进入 `cat-kitchen-next` 目录。其 `tools/launch-local.py`、`src/`、`aid/`、`tutorial/`、`scout/` 和 `combat/`、`ui/`、`game/`、`release/`、`ground-effects/`、`causal-vfx/`、`readability/`、`stage10/`、`stage11/` 必须一起保留，不能仅复制 stage11 目录。如要启用可选的11g，一并保留 `gutter-refund/`；11gd 另保留 `dynamo-refund/`；11gdr 再保留 `rank-ink/`；11gdrp 还需 `purchase-ink/`；11gdrpm/11gdrpmf/11gdrpmfr 保留 `map-audit/`；最新11gdrpmfrw 再保留 `motion-audit/`。建议保留完整 `cat-kitchen-next` 源码目录。
 2. 自己合法持有的 **原始 `kitchen-R50.zip`**（不经本仓库获取）。SHA256 必须为：
 
    ```text
@@ -27,7 +27,7 @@ Stage11 固定产品源码：`bcc6e920382258e42548d82c6fed62108f026c9e`；可回
 ```powershell
 py -3 --version
 node --version
-py -3 -X utf8 .\tools\launch-local.py --r50-zip "D:\Games\kitchen-R50.zip" --base "D:\Games\R50" --stage 11gdrpmfr --port 8773 --serve
+py -3 -X utf8 .\tools\launch-local.py --r50-zip "D:\Games\kitchen-R50.zip" --base "D:\Games\R50" --stage 11gdrpmfrw --port 8774 --serve
 ```
 
 没有 `py` 命令但已安装 Python 的计算机可将 `py -3` 替换为 `python`。若想只独立核对原包 SHA256：`Get-FileHash -Algorithm SHA256 "D:\Games\kitchen-R50.zip"`。
@@ -37,14 +37,14 @@ py -3 -X utf8 .\tools\launch-local.py --r50-zip "D:\Games\kitchen-R50.zip" --bas
 ```bash
 python3 --version
 node --version
-python3 -X utf8 tools/launch-local.py --r50-zip "$HOME/Games/kitchen-R50.zip" --base "$HOME/Games/R50" --stage 11gdrpmfr --port 8773 --serve
+python3 -X utf8 tools/launch-local.py --r50-zip "$HOME/Games/kitchen-R50.zip" --base "$HOME/Games/R50" --stage 11gdrpmfrw --port 8774 --serve
 ```
 
 若只想独立核对原包：macOS `shasum -a 256 ~/Games/kitchen-R50.zip`，Linux `sha256sum ~/Games/kitchen-R50.zip`。启动器本身已强制执行该校验。
 
-见到 `stage: 11gdrpmfr`（JSON中为字符串）、`originalMediaIdentical: 45`、完整哈希以及 `Local H5: http://127.0.0.1:8773/` 即启动最新候选成功。在**同一台电脑**浏览器打开 [http://127.0.0.1:8773/](http://127.0.0.1:8773/)；保持命令行进程运行，Ctrl+C 停止。
+见到 `stage: 11gdrpmfrw`（JSON中为字符串）、`originalMediaIdentical: 45`、完整哈希以及 `Local H5: http://127.0.0.1:8774/` 即启动最新候选成功。在**同一台电脑**浏览器打开 [http://127.0.0.1:8774/](http://127.0.0.1:8774/)；保持命令行进程运行，Ctrl+C 停止。
 
-上面的命令直接体验11gdrpmfr；无 `--stage` 时程序仍默认原Stage11。体验旧版时，把示例中 `--stage 11gdrpmfr --port 8773` 整段替换为所选旧版及不同端口，如 `--stage 11gdrpmf --port 8772`。删掉 `--serve` 即仅组装、校验、打印摘要，不启动服务器。若8773已被本机其它程序占用，改为未占用端口（例如8774）并打开对应本机地址。
+上面的命令直接体验11gdrpmfrw；无 `--stage` 时程序仍默认原Stage11。体验旧版时，把示例中 `--stage 11gdrpmfrw --port 8774` 整段替换为所选旧版及不同端口，如 `--stage 11gdrpmfr --port 8773`。删掉 `--serve` 即仅组装、校验、打印摘要，不启动服务器。若8774已被本机其它程序占用，改为未占用端口（例如8775）并打开对应本机地址。
 
 启动器不会解压、改写、生成独立 HTML 文件、复制、导出或上传原 R50 和任何原媒体；组合页面仅在内存生成，并仅对当前电脑的 `127.0.0.1` 浏览器开发预览开放。不向其他机器联网提供页面，不开放本地文件目录，不创建完整资源包。需要换电脑时仍必须有你自己合法持有的原始 R50 输入及源码。
 
@@ -62,7 +62,7 @@ python3 -X utf8 tools/launch-local.py --r50-zip "$HOME/Games/kitchen-R50.zip" --
 
 host SHA256 两者均为 `4fce83a029913d0f824338d9fc5f769b606e49121b5670a50560d56d1aea41b2`；native SHA256 均为 `ed54f25576af07ec35a46275db41c72c14101bba7efe4b987411aaa5c14e7fa9`。
 
-Stage10 回滚演示：将上面命令的 `--stage 11gdrpmfr --port 8773` 替换为 `--stage 10 --port 8766`（保持 `--serve`），打开 [http://127.0.0.1:8766/](http://127.0.0.1:8766/) 即可用同一原 R50 组装 Stage10。端口不同，浏览器站点存档通常隔离；不要清空现有浏览器站点数据或删除原包，不强行跨版本迁移存档。回滚没有覆盖 Stage11、R50 或 main。若组装器报 ZIP/输入/manifest/SHA 错误，先检查原包版本、路径、固定源码是否完整；**不要改哈希来绕过检查**。
+Stage10 回滚演示：将上面命令的 `--stage 11gdrpmfrw --port 8774` 替换为 `--stage 10 --port 8766`（保持 `--serve`），打开 [http://127.0.0.1:8766/](http://127.0.0.1:8766/) 即可用同一原 R50 组装 Stage10。端口不同，浏览器站点存档通常隔离；不要清空现有浏览器站点数据或删除原包，不强行跨版本迁移存档。回滚没有覆盖 Stage11、R50 或 main。若组装器报 ZIP/输入/manifest/SHA 错误，先检查原包版本、路径、固定源码是否完整；**不要改哈希来绕过检查**。
 
 ## 四、H5 与微信小游戏正式编译不是一回事
 
@@ -158,11 +158,20 @@ Stage10 回滚演示：将上面命令的 `--stage 11gdrpmfr --port 8773` 替换
 - rules/host/native与11gdrpm逐字一致、原45媒体逐字一致；启动器 SHA256 `14c3168e35cb3d2115d16fa20adb70f2da2211aa063ac1eef857045dde77bc36`
 - 原无stage默认11；旧全览候选11gdrpm/11/10实测回滚。仍为本地H5数值测试，非目视原画或官方微信真机认证。
 
-## 十二、最新可选11gdrpmfr（小屏地图rail真实触控）
+## 十二、旧可选11gdrpmfr（小屏地图rail真实触控，保留回滚）
 
-使用开头对应系统命令 `--stage 11gdrpmfr --port 8773 --serve`。在同一rail内平衡三个既有按钮的实际宽度；全览且地图下方有安全余量才增加6逻辑高度，聚焦拖动区原样。320常规全览三键实际至少44.375×44.375 CSS px，聚焦仍高39.05 CSS，极端安全区仍低于44；不冒称物理pt设备认证。两宽三拓扑及320安全区真实触摸通过，详见[rail专项报告](map-audit/RAIL-REPORT.md)。
+把开头对应系统命令的stage/port换为 `--stage 11gdrpmfr --port 8773 --serve`。在同一rail内平衡三个既有按钮的实际宽度；全览且地图下方有安全余量才增加6逻辑高度，聚焦拖动区原样。320常规全览三键实际至少44.375×44.375 CSS px，聚焦仍高39.05 CSS，极端安全区仍低于44；不冒称物理pt设备认证。两宽三拓扑及320安全区真实触摸通过，详见[rail专项报告](map-audit/RAIL-REPORT.md)。
 
 - screen SHA256 `055544d2c52839855fc424b7337b0401f6e9cd41b1ca2e5ac798b8cc6710f234`
 - entry SHA256 `9930dd0f062a1379860f3ab181aec8122796b5aef2f5cb795da0e6c43e92bd40`
 - rules/host/native及45原媒体不变；启动器 SHA256 `a86a0dfb51010dea4f6cd4cb1384f89dcdd94e484b06a340d0b84e9c8c4cb716`。
 - 无stage仍默认原11，11gdrpmf/11/10实际回滚锁保留。仍为已有原R50的离线增量，不是新原画或真机/微信正式发行包。
+
+## 十三、最新可选11gdrpmfrw（单行走路姿态衔接修复）
+
+使用开头对应系统命令 `--stage 11gdrpmfrw --port 8774 --serve`。单走路姿态猫咪以前会被步态相位强制切到待机图；真实掘地猫双宽各12/41错误取图，本候选0/40。移除强制错误切图，不增加、形变或再造手绘帧；现有橘猫原多帧动作、脚点、接触、规则及技能/受伤状态不改。双宽真实暂停、刷新、自然终局验证，见[动作专项报告](motion-audit/REPORT.md)。
+
+- screen SHA256 `56448ab527fa663bb540b8d5bd7963e0ce90c7dfaf519506c9590fc5bde6d01e`
+- entry SHA256 `08a7f2526b22b80e1147dfbea648d55f90354926f7eef178a2d4bc8d7d12e815`
+- rules/host/native及45原媒体不变；启动器 SHA256 `20d6073e816eb5bd286b28b105ca6731ed9e9c41fc475c4c6dac0f0c12f01d38`
+- 无stage仍默认原11，11gdrpmfr/11/10实际回滚。缺连续手绘帧、原画、真机/正式微信的门槛依旧，不冒称性能或视觉上线通过。
