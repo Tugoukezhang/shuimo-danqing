@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "base": {
+    "screenSHA256": "864898d9a67344ad5076b1e00cccc057f96ee8ab43857efb9d82c8ac572d68d7",
+    "rulesSHA256": "a93153ecd1dfaeeec048f2a91d7c8b82a37f535b30387216c59dfeacb74f3ff5",
+    "entrySHA256": "e96770c19638a7d6ee7db4ce0133747be3a6ef41747c672c18b5e53a3c3441a0",
+    "hostSHA256": "81f3540381375d1e7ccd6a4df3be26239ccc44f5587436391093fffca5719b54",
+    "nativeSHA256": "c72d2eb23f0e2b1b867b047a487ebab35a612a7e4ac3edc274a59fd11275321a"
+  },
+  "modules": [
+    {
+      "name": "camera-touch",
+      "kind": "screen",
+      "source": "camera-touch/camera-touch.js",
+      "adapter": "camera-touch/r50-camera-touch.py",
+      "function": "adapt_screen",
+      "sourceSHA256": "ad4bf325ecd10200fdfd8fc9e364a31230d89e29d38943b8f1acde7c728574e9",
+      "adapterSHA256": "902cd54d342c3a5721dbac1c01996cf208b750225d245930d07baf5062323932"
+    },
+    {
+      "name": "settled-hud",
+      "kind": "screen",
+      "source": "settled-hud/settled-hud.js",
+      "adapter": "settled-hud/r50-settled-hud.py",
+      "function": "adapt_screen",
+      "sourceSHA256": "19c26fff14b3d40f418dbeec30ac8e5853546aaec2c99b2bdb1e830e52f2a433",
+      "adapterSHA256": "3ffdc85931760979d57aab0218c80b440a5dd39e7c10af31e318dfb9b320ec49"
+    },
+    {
+      "name": "settings-audio",
+      "kind": "screen",
+      "source": "settings-audio/audio-lifecycle.js",
+      "adapter": "settings-audio/r50-audio-adapter.py",
+      "function": "adapt_screen",
+      "sourceSHA256": "0b600067f4319a0040b8cc7fc2aca95466094179a4ec135d19af49bc1ff94a85",
+      "adapterSHA256": "524b627bea1be504104a9ee1b529be059ef981208c77cec911faf404b8acd153"
+    },
+    {
+      "name": "input-guard",
+      "kind": "screen",
+      "source": "input-guard/input-guard.js",
+      "adapter": "input-guard/input-guard-adapter.py",
+      "function": "adapt_screen",
+      "sourceSHA256": "d9837c6b241f4099cdb08e0ef1666c683da2f1d1d6cff80c02db9a684fc71ca8",
+      "adapterSHA256": "5c4dd03b6f4ba2a0ec324d141f7c92518a18b27cc87fc9440865ebddef18c598"
+    },
+    {
+      "name": "save-night",
+      "kind": "screen",
+      "source": "save-night/save-night.js",
+      "adapter": "save-night/r50-save-night-bridge.py",
+      "function": "adapt_screen",
+      "sourceSHA256": "5a064e0f90ce319e6d05d40c285c9f702add1b9d1e766d946ecb9af97248968a",
+      "adapterSHA256": "10499d942248e86b84a7a57151ed521b81dbf15018ce94f0b6d3f0ef8defbe3d"
+    },
+    {
+      "name": "save-host",
+      "kind": "host",
+      "source": "save-night/save-night.js",
+      "adapter": "save-night/r50-save-night-bridge.py",
+      "function": "adapt_host",
+      "sourceSHA256": "5a064e0f90ce319e6d05d40c285c9f702add1b9d1e766d946ecb9af97248968a",
+      "adapterSHA256": "10499d942248e86b84a7a57151ed521b81dbf15018ce94f0b6d3f0ef8defbe3d",
+      "prefix": "adapter"
+    },
+    {
+      "name": "save-native",
+      "kind": "native",
+      "source": "save-night/save-night.js",
+      "adapter": "save-night/r50-save-night-bridge.py",
+      "function": "adapt_native",
+      "sourceSHA256": "5a064e0f90ce319e6d05d40c285c9f702add1b9d1e766d946ecb9af97248968a",
+      "adapterSHA256": "10499d942248e86b84a7a57151ed521b81dbf15018ce94f0b6d3f0ef8defbe3d"
+    },
+    {
+      "name": "commerce-hud",
+      "kind": "screen",
+      "source": "commerce-hud/commerce-hud.js",
+      "adapter": "commerce-hud/r50-commerce-hud-bridge.py",
+      "function": "adapt_screen",
+      "sourceSHA256": "c74336635c3e7b0645de4987ecefd32676fa175764c37b2a87b79ff30200148f",
+      "adapterSHA256": "b8c06bc5f1385ca37ddc74fce6d18b1ff841d1ed3eaad404744b5c299e6b9d15"
+    },
+    {
+      "name": "combat-labels",
+      "kind": "screen",
+      "source": "combat-labels/combat-labels.js",
+      "adapter": "combat-labels/r50-label-bridge.py",
+      "function": "adapt_screen",
+      "sourceSHA256": "0d1007078ee68aa09303e138d8de580fe3ce98f3a4b54eb646d981167c65b431",
+      "adapterSHA256": "09179456872d7c1b0a8c7c0bfbd1c1cbcbc226a8abc8bf8c52c0f8eac11b0fc8"
+    }
+  ],
+  "links": [
+    {
+      "name": "stop-audio-host",
+      "kind": "host",
+      "source": "settings-audio/audio-lifecycle.js",
+      "adapter": "settings-audio/r50-audio-adapter.py",
+      "function": "adapt_entry",
+      "sourceSHA256": "0b600067f4319a0040b8cc7fc2aca95466094179a4ec135d19af49bc1ff94a85",
+      "adapterSHA256": "524b627bea1be504104a9ee1b529be059ef981208c77cec911faf404b8acd153",
+      "baseSHA256": "5de4ce307a46dd959955d83e5a9dfc0d0af3315a929248611e3158dcce3d1471",
+      "prefix": "adapter",
+      "call": "sha"
+    },
+    {
+      "name": "stop-audio-native",
+      "kind": "native",
+      "source": "settings-audio/audio-lifecycle.js",
+      "adapter": "settings-audio/r50-audio-adapter.py",
+      "function": "adapt_native",
+      "sourceSHA256": "0b600067f4319a0040b8cc7fc2aca95466094179a4ec135d19af49bc1ff94a85",
+      "adapterSHA256": "524b627bea1be504104a9ee1b529be059ef981208c77cec911faf404b8acd153",
+      "baseSHA256": "05bfd46933d624c8eca7cf95953c46a38ad9c66274b6e5dd52b3208deaee3e49",
+      "prefix": "adapter",
+      "call": "sha"
+    }
+  ]
+}
