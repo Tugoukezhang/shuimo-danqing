@@ -6,7 +6,7 @@ from pathlib import Path
 import argparse,hashlib,json,re,runpy,subprocess,traceback,collections,itertools,math
 from datetime import datetime,timezone,timedelta
 from playwright.sync_api import sync_playwright
-P=argparse.ArgumentParser();P.add_argument('--stage-dir',type=Path,required=True);P.add_argument('--expected-json',required=True);P.add_argument('--log',type=Path,required=True);P.add_argument('--width',type=int,choices=(320,390));P.add_argument('--profile',choices=('shot','label','repair','flow'),default='shot');P.add_argument('--case');P.add_argument('--safe',action='store_true');P.add_argument('--layout-input',action='store_true');P.add_argument('--cue-call',action='append',default=[],help='Exact qualified call e.g. KitchenExample.paint=shield');A=P.parse_args()
+P=argparse.ArgumentParser();P.add_argument('--stage-dir',type=Path,required=True);P.add_argument('--expected-json',required=True);P.add_argument('--log',type=Path,required=True);P.add_argument('--width',type=int,choices=(320,390));P.add_argument('--profile',choices=('shot','label','repair','protection'),default='shot');P.add_argument('--case');P.add_argument('--safe',action='store_true');P.add_argument('--layout-input',action='store_true');P.add_argument('--cue-call',action='append',default=[],help='Exact qualified call e.g. KitchenExample.paint=shield');A=P.parse_args()
 D=Path(__file__).resolve().parent;ROOT=D.parents[2];K=ROOT/'kitchen-next-20261203';B=ROOT/'R50-restored-clean';C=K/'restore-git-ui-8f2ad82';G=K/'restore-git-game-22c99c9';R=K/'restore-git-release-fbe67f5';S7=K/'restore-git-ground-d1f15f9';stage=A.stage_dir.resolve();expected=json.loads(A.expected_json)
 sha=lambda v:hashlib.sha256(v if isinstance(v,bytes) else v.encode()).hexdigest();jsha=lambda o:sha(json.dumps(o,ensure_ascii=False,separators=(',',':')))
 # Future composer support must use the exact prior product, never a partial branch.
@@ -93,9 +93,11 @@ if A.profile=='shot':
  F=K/'ground-effects-stage7/shot-contact/shot-fixtures.js';srcfx=json.loads(subprocess.check_output(['node',str(F),str(ROOT)],text=True));assert srcfx['rulesSHA']=='7537a8f6e987cffa7710d91b419e00c2a67ee67d83ffef019a06b5672eff7de9';fixtures=[{'id':str(x['count']),'state':x['initial'],'controlled':True,'count':x['count'],'eventReceipts':x['shots']} for x in srcfx['fixtures']]
 elif A.profile=='label':
  F=C/'ui/combat-labels/legal-label-fixtures.js';srcfx=json.loads(subprocess.run(['node',str(F)],input=(B/'wechat/trail.js').read_text()+'\n'+components['rules'],text=True,capture_output=True,check=True).stdout);fixtures=[{'id':x['spec']['id'],'state':x['state'],'count':x['spec']['count'],'controlled':False} for x in srcfx]
-else:
- # Optional final owner supplied legal fixture schemas; adapt only after reading their exact source.
- raise ValueError('Use shot or label profile until owner fixture schema is locked')
+elif A.profile=='repair':
+ F=K/'causal-vfx-stage8/repair-heal/fixtures-v1.json';srcfx=json.loads(F.read_text());assert srcfx['rulesSHA']=='7537a8f6e987cffa7710d91b419e00c2a67ee67d83ffef019a06b5672eff7de9';fixtures=[{'id':x['name'],'state':x['pre'],'count':len(x['pre']['cats']),'controlled':x['controlledInitial']} for x in srcfx['fixtures']]
+elif A.profile=='protection':
+ F=K/'causal-vfx-stage8/shield-state/shield-fixtures-current.json';srcfx=json.loads(F.read_text());fixtures=[{'id':x['spec']['id'],'state':x['state'],'count':x['spec']['count'],'controlled':False} for x in srcfx['fixtures']]
+else:raise ValueError('Unknown exact fixture profile')
 URL='http://stage8-geometry.invalid/play.html';CHROME=ROOT/'R49-browser-test/chrome-headless-shell-linux64/chrome-headless-shell'
 def intersect(a,b):return max(0,min(a[0]+a[2],b[0]+b[2])-max(a[0],b[0]))*max(0,min(a[1]+a[3],b[1]+b[3])-max(a[1],b[1]))
 def union(rs):
@@ -137,7 +139,7 @@ def run(browser,w,fixture):
   # Actual lazy art decode may finish between browser callbacks. Bounded real
   # wait to finish assets before diagnostic frame recording, no rule-state injection.
   p.wait_for_function('Object.values(assets).every(a=>a.naturalWidth)',timeout=20000)
-  if A.profile=='shot':
+  if A.profile in ('shot','repair'):
    capture('workshop actual committed FX',1100)
    if frame()['ui']['page']=='workshop':capture('district during retained FX',650,lambda:click('总图'))
   else:
