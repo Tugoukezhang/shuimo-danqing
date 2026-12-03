@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "base": {
+    "screenSHA256": "7615204232b7c79eeed451e47bed6df0b6851977dfbf7ec45853e200bb57f3c2",
+    "rulesSHA256": "1df141b57568b8bc01234e3b30d27dcba57f1091c869cf0100bc4cede1d44437",
+    "entrySHA256": "66382ee3bba48a282bcfbd5510b2786ae509651b95712c01e324e63b1c5690a3"
+  },
+  "modules": [
+    {
+      "name": "depth",
+      "kind": "screen",
+      "source": "depth/lobby-depth.js",
+      "adapter": "depth/r50-depth-adapter.py",
+      "function": "adapt_screen",
+      "sourceSHA256": "72c3495b281ce6906b483041001eed12e9623d719e3bc9e4669595f4a21612f3",
+      "adapterSHA256": "ee47b6fa82db19ce250c42637aea7ba537d8213902e29fe4e1b7de2cfe9ea792"
+    },
+    {
+      "name": "door-depth",
+      "kind": "screen",
+      "source": "door-depth/door-depth.js",
+      "adapter": "door-depth/r50-door-bridge.py",
+      "function": "adapt_screen",
+      "sourceSHA256": "f50b4a98cceb3744ddaff164f571b178cf095be03806ed8687c2721d2ec3d889",
+      "adapterSHA256": "96a0f9fcca906a2ba76f3546a1705e81d892c46f6f9e55d44bed57c29629fc1b"
+    },
+    {
+      "name": "receipt",
+      "kind": "rules",
+      "source": "receipt/battle-receipt.js",
+      "adapter": "receipt/r50-receipt-adapter.js",
+      "function": "applyReceipts",
+      "sourceSHA256": "fc7ac7449c311f1de0771c23172f478739328b1f6d36858e6acdc3183b87874d",
+      "adapterSHA256": "afdc4fbd1d770f4238341a2564e92f1f9c7f61eb030fef06dc2404f3ac843e4f"
+    },
+    {
+      "name": "impact",
+      "kind": "screen",
+      "source": "impact/impact-lead.js",
+      "adapter": "impact/r50-impact-bridge.py",
+      "function": "adapt_screen",
+      "sourceSHA256": "09c0631c8f31798110a78e1fd5a1975a35e25c2c9a84275fd0e95989e456e5fd",
+      "adapterSHA256": "3a38689caa47bf5f3e1470b0d8cb4a6301a9b20efa6cdd120b4a5bdda8ccec07"
+    },
+    {
+      "name": "terminal-tail",
+      "kind": "screen",
+      "source": "terminal/terminal-tail.js",
+      "adapter": "terminal/r50-terminal-adapter.py",
+      "function": "adapt_screen",
+      "sourceSHA256": "c37943d3c2ef2261a06557eaef24fb342892badb67e6fb04cd4a7eea57abecf7",
+      "adapterSHA256": "420ffedb64b2766651b1c10ae84a72a4c77ca3251a63bf20777b256845ba9619"
+    }
+  ],
+  "links": [
+    {
+      "name": "terminal-impact-link",
+      "source": "link/terminal-impact-link.js",
+      "adapter": "link/r50-terminal-impact-link.py",
+      "function": "adapt_link",
+      "sourceSHA256": "93245264c10bdcdd1bada1e49d00a196eb224f138882548f5d1a8cd01e2fecaf",
+      "adapterSHA256": "39b02b4c5887c747026e64a311e5929089a2f920c3d3046e34642b9211b10681",
+      "baseSHA256": "e7f0f369ad1fa5101cf06d0d9e7bbfe960498d58af8f7577b63fedc5f80bc598"
+    }
+  ]
+}
