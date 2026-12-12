@@ -58,5 +58,26 @@ const SupperCounter=(()=>{
   txt(row.priceText,u,ty+(gold&&!row.same?34:20),14,rich?'#265b49':'#893824',700);
   return 'quote:'+row.type;
  }
- return Object.freeze({list,draw});
+ // Keep short tails attached to the adjacent number/unit or full phrase.
+ // Preserve existing content, hit rows and line count. Work on short CJK labels only.
+ function balance(lines,width,m){
+  const i=lines.length-2;
+  if(i<0||Array.from(lines[i+1]).length>3)return lines;
+  const parts=Array.from(lines[i]);
+  if(parts.length<5||parts.length>32)return lines;
+  let best=null,err=Infinity;
+  for(let n=3;n<parts.length;n++){
+   const left=parts.slice(0,n).join('').trimEnd();
+   const right=(parts.slice(n).join('')+lines[i+1]).trimStart();
+   if(right.length<3||/^[，。、：；%）·]/.test(right)||/[（·+−\-]$/.test(left))continue;
+   if(/[\d.\/a-z]$/i.test(left)&&/^[\d.\/a-z%级秒点格个份]/i.test(right))continue;
+   if(/^(害|效|却|疗|备|门$|食材$|害值|耗|次$|复$|数$)/.test(right))continue;
+   const a=m(left),b=m(right);if(a>width||b>width)continue;
+   const score=Math.abs(a-b)+Math.max(0,b-a)*.3-(/^(喷水|冻结|恢复|增加|每秒|对单|提供|减少|造成|修复|治疗|消耗|持续|获得)/.test(right)?32:0);
+   if(score<err){best=[left,right];err=score}
+  }
+  if(best){lines[i]=best[0];lines[i+1]=best[1]}
+  return lines
+ }
+ return Object.freeze({list,draw,balance});
 })();
