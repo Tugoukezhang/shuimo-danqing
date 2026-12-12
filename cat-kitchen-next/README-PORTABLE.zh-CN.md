@@ -1,8 +1,30 @@
-# 《别让猫进厨房》跨电脑离线开发 / H5 启动
+# 《别让猫进厨房》 · 窗边的晚餐
 
-**本目录是增量源码，不是包含原 R50 美术和完整工程的游戏安装包。**
+[下载 12 月 12 日固定试玩源码 ZIP](https://github.com/Tugoukezhang/shuimo-danqing/archive/54e255dacc18864970ad30433098a1e4b95c88b6.zip)　·　[阅读新旧对照与验收边界](studio/QA.zh-CN.md)
 
-## 推荐试玩：playtest-20261204（阶段候选）
+**先看画面**　解压后进入 `cat-kitchen-next/studio`，直接双击 `index.html`。浏览器会自动加载旁边的四份 JS，请保留在同一目录。这一页无需 R50 或安装软件。可以看窗景、庭院、温室、钟楼，切换长短屏，暂停或逐帧看橘猫和四种特效。样片调用新版的实际绘制函数，未包含战斗、存档和原角色图集。
+
+**实际试玩**　准备自己的原版 `kitchen-R50.zip` 和解压后含 `play.html` 的 R50 文件夹。源码 ZIP 只提供增量、启动器和美术样片，不含原包及其 45 项媒体。安装 Python 3.10+、Node.js 20+，打开 `cat-kitchen-next` 所在目录的终端，按本机位置改两个输入路径。无需安装 npm 或 pip 依赖。
+
+### Windows PowerShell
+
+```powershell
+py -3 -X utf8 .\tools\launch-local.py --r50-zip "D:\Games\kitchen-R50.zip" --base "D:\Games\R50" --stage studio-20261212 --port 8783 --serve
+```
+
+### macOS 和 Linux
+
+```bash
+python3 -X utf8 tools/launch-local.py --r50-zip "$HOME/Games/kitchen-R50.zip" --base "$HOME/Games/R50" --stage studio-20261212 --port 8783 --serve
+```
+
+终端出现 `studio-20261212`、`originalMediaIdentical` 为 45 和 `Local H5` 后，在本机打开 [http://127.0.0.1:8783/](http://127.0.0.1:8783/)。服务仅绑定回环地址，按 Ctrl+C 停止。原包 SHA-256 为 `7b7f33ebc7a07751d73c0da9e4df0ccc5f40aa4b6914ffa9880a93727081c12f`。如使用下载的 ZIP，请完整保留项目所有子目录。
+
+本版运行入口 SHA-256 为 `4a23d6e128ad6ac3b88463c03203f3b98fd665af185be98d622e1a7afe1b7a12`。规则和原媒体沿用 12 月 4 日试玩版。保留旧版参数，省略 `--stage` 仍为 Stage11。回到上版只需将命令末尾换成 `--stage playtest-20261204 --port 8782 --serve`。浏览器以端口区分本地存档，切换端口后进度会分别保存。微信开发者工具正式编译、iPhone 与安卓设备表现、真人体验及连续手绘帧仍待验收。
+
+---
+
+## 12 月 4 日历史试玩与回滚
 
 **固定源码 ZIP：[点击下载 playtest-20261204](https://github.com/Tugoukezhang/shuimo-danqing/archive/83cc84deb9ff9d30294291305471821b2480f356.zip)**（提交 `83cc84deb9ff9d30294291305471821b2480f356`；包括新启动器与测试/说明，不含原 R50 完整工程）。解压后进入其中的 `cat-kitchen-next` 目录；不要仅下载单个启动脚本。
 
