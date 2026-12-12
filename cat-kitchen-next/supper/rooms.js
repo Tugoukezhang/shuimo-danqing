@@ -164,5 +164,60 @@ const SupperRooms=(()=>{
   g.strokeStyle='rgba(99,61,36,.34)';g.lineWidth=1;g.stroke();
   g.restore()
  }
- return Object.freeze({paint,lane,mount});
+ // Non-walkable architecture. All 27 current plans occupy y=91..443.
+ // Dormer edges stop at 68. The garden-side roof starts at 465.
+ function yard(g,map){
+  const {box:B,pen:L,shape:S,oval:O,wash:W,group:G}=HearthIllustration.tools(g);
+  const m=Math.max(0,Math.min(2,Math.floor(map/9))),t=themes[m];
+  const base=['#213f3b','#153934','#223143'][m],roof=['#466e61','#487462','#3c5264'][m];
+  const shade=['#305249','#26534b','#303d51'][m];
+  B(-220,-350,800,1270,base);
+  B(-8,61,376,405,W(61,405,shade,base,shade));
+  for(const flip of [false,true]){
+   g.save();g.translate(0,flip?465:68);g.scale(1,flip?1:-1);
+   // Broad courses of standing-seam roof run away from the room wall.
+   g.beginPath();g.moveTo(-20,0);g.lineTo(380,0);g.lineTo(304,70);g.lineTo(56,70);g.closePath();
+   g.fillStyle=W(0,70,shade,roof,shade);g.fill();
+   g.save();g.clip();
+   for(let j=-2;j<=2;j++){
+    L(base,2.2,180+71*j,0,[180+49*j,70]);
+    L('rgba(221,225,157,.16)',1.2,183+71*j,0,[183+49*j,70])
+   }
+   B(0,18,360,2,'rgba(17,42,39,.21)');B(0,49,360,1.5,'rgba(17,42,39,.18)');
+   g.restore();
+   B(-13,0,386,6,base);B(-13,3,386,2,'#78907a');B(55,68,250,5,base);
+   if(!flip){
+    // This is an exterior feature, kept separate from the interactable doors.
+    G(180,13,0,false,()=>{
+     g.scale(1,-1);
+     S(base,[-41,0,[-38,-22],[0,-53],[38,-22],[41,0]]);
+     S(t.wood,[-33,-4,[-33,-22],[0,-47],[33,-22],[33,-4]]);
+     L(t.edge,2.2,-43,-16,[0,-51],[43,-16]);
+     L(t.deep,3,-44,-14,[0,-48],[44,-14]);
+     if(m===2){
+      O(0,-23,17,17,t.deep);O(0,-23,14,14,t.edge);O(0,-23,12,12,t.light);
+      L(t.ink,2,-6,-29,[0,-23],[5,-29]);O(0,-23,1.9,1.9,t.ink)
+     }else{
+      B(-21,-24,42,19,t.ink);B(-19,-22,38,15,W(-22,15,'#f7da88','#d99653','#c97747'));
+      for(let j=-1;j<2;j++)B(j*10-1,-22,2,16,t.deep);
+      B(-20,-16,40,1.6,t.deep);B(-24,-6,48,2,t.edge);
+      O(0,-33,5,5,t.ink);O(0,-33,3,3,t.edge)
+     }
+    })
+   }else{
+    B(90,16,69,36,base);B(93,18,63,32,roof);
+    B(96,21,57,26,shade);B(95,18,59,2,t.edge);
+    for(let j=0;j<3;j++){B(99+18*j,23,15,21,'#699182');B(99+18*j,23,4,21,'#7aa08c')}
+   }
+   // Overhanging trees stay fully outside the lane and room envelope.
+   for(const right of [false,true])G(right?360:0,0,0,right,()=>{
+    S(base,[-10,0,[7,5,14,14,18,28],[39,21,55,42,51,55],[80,55,82,77,75,91],[-10,97]]);
+    S(roof,[-10,11,[26,11,9,40,25,37],[56,30,39,60,52,59],[73,58,81,79,79,87],[-10,90]]);
+    S(shade,[-10,28,[3,22,16,48,14,49],[38,46,36,61,34,68],[60,61,65,83,58,96],[-10,98]]);
+    L(base,2.2,7,84,[20,71,23,51]);L(base,1.6,18,68,[31,56,42,54])
+   });
+   g.restore()
+  }
+ }
+ return Object.freeze({paint,lane,mount,yard});
 })();
