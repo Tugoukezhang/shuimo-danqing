@@ -1,4 +1,32 @@
-# 《别让猫进厨房》 · 窗边的晚餐
+# 《别让猫进厨房》 · 灯火晚餐
+
+[下载含画册的固定源码 ZIP](https://github.com/Tugoukezhang/shuimo-danqing/archive/23812396eea3649f2185dfa7d7ce9d88197143f8.zip)　·　[单独下载离线画册](https://github.com/Tugoukezhang/shuimo-danqing/raw/23812396eea3649f2185dfa7d7ce9d88197143f8/cat-kitchen-next/supper/index.html)　·　[本次完整验收记录](supper/QA.zh-CN.md)
+
+**先看画面**　解压 ZIP，进入 `cat-kitchen-next/supper`，双击 `index.html`。也可以只下载这个 HTML，用浏览器打开。若网页显示源代码，请另存为 `index.html`。不需要联网、安装软件或准备 R50。切换窗边、庭院、温室、钟楼、特效五个页签，在房间内点“看看另一间”查看四套陈设。支持暂停、单步和长短屏。画册使用本版绘制代码，只演示美术与动作。
+
+**玩完整对局**　下载并完整解压上面的源码 ZIP，另准备自己已有的 `kitchen-R50.zip` 以及从该原包解压、内含 `play.html` 的 R50 文件夹。公开增量不含 R50、原图集和音频。安装 Python 3.10+ 与 Node.js 20+，进入 `cat-kitchen-next` 目录打开终端，将两个输入路径改成实际位置。启动游戏无需 npm 或 pip 安装。
+
+### Windows PowerShell
+
+```powershell
+py -3 -X utf8 .\tools\launch-local.py --r50-zip "D:\Games\kitchen-R50.zip" --base "D:\Games\R50" --stage supper-20261212 --port 8786 --serve
+```
+
+### macOS 和 Linux
+
+```bash
+python3 -X utf8 tools/launch-local.py --r50-zip "$HOME/Games/kitchen-R50.zip" --base "$HOME/Games/R50" --stage supper-20261212 --port 8786 --serve
+```
+
+终端确认 `supper-20261212`、`originalMediaIdentical` 为 45 且显示 `Local H5` 后，使用**运行命令的那台电脑**打开 [http://127.0.0.1:8786/](http://127.0.0.1:8786/)。服务只连接本机，按 Ctrl+C 停止。原包 SHA-256 为 `7b7f33ebc7a07751d73c0da9e4df0ccc5f40aa4b6914ffa9880a93727081c12f`。本次 H5 入口 SHA-256 为 `254461a56e3a1a685e4a0bd2f592ff4898b3f036463d881e18b09a54bd9e79ee`。
+
+**本次变化**　橘猫伸爪与窗景、三组厨房与走廊、房间与门厨状态、设施选择及换行、衣橱动作、夜访界面、攻击与受击缓冲、六种事件特效和烹饪蒸汽。两条新档流程与旧版对照的阶段和结算存档相同。390 宽首页的帧间隔偏长，仍需真机检查。完整手绘动作、微信正式编译、iPhone 与安卓实机及真人试玩尚待验收。
+
+**保留旧版**　省略 `--stage` 仍启动 Stage11。上一版可用 `--stage studio-20261212 --port 8783 --serve`，12 月 4 日的试玩可用 `--stage playtest-20261204 --port 8782 --serve`。端口不同，浏览器本地进度分别保存。要续玩旧进度，请回到当时的端口和浏览器。
+
+---
+
+## 上一版 · 窗边的晚餐
 
 [下载 12 月 12 日固定试玩源码 ZIP](https://github.com/Tugoukezhang/shuimo-danqing/archive/54e255dacc18864970ad30433098a1e4b95c88b6.zip)　·　[阅读新旧对照与验收边界](studio/QA.zh-CN.md)
 
