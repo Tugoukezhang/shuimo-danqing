@@ -1,7 +1,7 @@
 /* Sky, enamel and cherry wood. Coordinates within the foreground cat group
    follow its existing head and ear pivots, never the hit layers. */
 const SupperHouse=(()=>{
- const ink='#163e3b',linen='#fff3cf';
+ 
  function herb(g,x,y,angle,k,berries=false){
   const {pen:L,group:G,shape:S,oval:O}=HearthIllustration.tools(g);
   G(x,y,angle,false,()=>{
@@ -43,6 +43,24 @@ const SupperHouse=(()=>{
    L('#ffd48a',1.3,49,-15,[56,-12,64,-12]);
    O(43,18,6,1.2,'#f6b082',-.18);
    for(const x of [21,25,29])O(x,23+(x%7)*.55,.8,.84,'#c48456')
+  })
+ }
+ // The shoulder remains under the ruff. The elbow pivots towards the pastry,
+ // then the wrist turns a few degrees independently of the toes.
+ function paw(g,x,y,side,reaching){
+  const {group:G,pen:L,shape:S,oval:O,wash:W}=HearthIllustration.tools(g);
+  const sx=178+side*52,stretch=side>0?reaching:0;
+  O(x+4,y+8,23.3-1.3*stretch,7.5,'rgba(73,38,26,.29)');
+  S(W(-22,54,'#b25332','#e4873f','#ffb76b'),
+   [sx-16,-6,[sx-15,-24,sx+12,-25,sx+16,-9],
+   [sx+22,1,x+17,y+4,x+14,y+7],[x-16,y+5],[x-19,y-4,sx-15,1,sx-16,-6]],'#673731',2.5);
+  S('#b8592d',[sx-15,-7,[sx-9,-7,sx-5,-5,sx-3,-2],[sx-11,-2,sx-14,-3]]);
+  L('#ffbb6d',1.9,sx+10,-12,[sx+15,-9,x+15,y-6]);
+  G(x,y,-.13*stretch,side<0,()=>{
+   S('#ffefc8',[-20,0,[-20,-8,-12,-14,-3,-13],[13,-14,21,-8,21,3],[21,11,14,15,8,13],[3,16,-3,16,-7,13],[-15,15,-23,10,-20,0]],'#63342f',2.6);
+   S('#f4c68d',[-18,6,[-10,11,9,12,19,5],[17,11,12,12,7,11],[2,15,-4,13,-7,11],[-13,12,-17,9,-18,6]]);
+   L('#ad6743',1.5,-7,13,[-9,10,-9,6,-7,4]);L('#ad6743',1.5,8,13,[10,9,9,6,7,4]);
+   L('#fff8dd',2.1,-13,-5,[-10,-9,-5,-9])
   })
  }
  function sign(g,H){
@@ -152,5 +170,5 @@ const SupperHouse=(()=>{
    if(v>0)r(g,x+19,y+h-7,v,3.5,1.7,warning?'#ffad75':iconId===2?'#e8b967':'#97d09a')
   }
  }
- return Object.freeze({grove,fur,sign,top,choice,wardrobe,icon,status});
+ return Object.freeze({grove,fur,paw,sign,top,choice,wardrobe,icon,status});
 })();
