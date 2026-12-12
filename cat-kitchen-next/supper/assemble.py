@@ -46,11 +46,14 @@ def integrate(screen,step):
     continue;
    }
    if(row.kind==='text')""")
+    one('buildPlan','lines=wrap(t,available,m),lh=lineHeight(size)',
+        'lines=SupperCounter.balance(wrap(t,available,m),available,m),lh=lineHeight(size)')
     # Use the real projected rectangle and the unique world edge set.
     one('roomPainting','HearthPlan.room(','SupperRooms.paint(')
     one('floorMount48','HearthPlan.mount(','SupperRooms.mount(')
     edit('corridor','  g.save();g.lineJoin=', '  // Junction signs', '  SupperRooms.lane(g,edges,map);\n')
     edit('corridor','  const theme=', '  HearthPlan.yard','')
+    one('corridor','HearthPlan.yard(g,map);','SupperRooms.yard(g,map);')
     # Ink contrasts under small labels are independent of gradients on the floor.
     one('mapLabel44',"panel(l,t,ww,17,'rgba(35,56,42,.9)',4);",
         """const home=name.startsWith('我 · '),danger=/猫[1-9]/.test(status);
@@ -69,6 +72,9 @@ def integrate(screen,step):
     one('spriteFX',"  if(page!=='ending'&&HearthMotion.touch","""  if(page!=='ending'&&SupperBeats.fx(g,cell,x,y,size,age))return;
   if(page!=='ending'&&HearthMotion.touch""")
     # Hand-placed accents on the independent vector title.
+    edit('kitchen','    O(x+3,y+7,24,8,','   // Ceramic dish',"""    SupperHouse.paw(g,x,y,dir,r);
+   }
+""")
     one('kitchen','  for(let k of [42,312])','  SupperHouse.grove(g,horizon,T);\n  for(let k of [42,312])')
     one('kitchen',"    S('#ca5e4f'","    SupperHouse.fur(g);\n    S('#ca5e4f'")
     edit('kitchen','  // Mark and title.', '  g.restore();\n }','  SupperHouse.sign(g,H);\n')
@@ -104,6 +110,19 @@ def integrate(screen,step):
     one('nightAction',"w,options.note,11,","w,options.note,12,")
     colors('nightAction nightHud',{'#304535':'#163b3d','#c4a66f':'#e7b673','#988b68':'#719581','#c7a667':'#ffce72',
         'rgba(54,91,62,.94)':'#215a4b','rgba(47,57,43,.91)':'#20423f','rgba(60,59,44,.80)':'#485248'})
+    one('prepareOverlay46',"105,12,'#455646'","105,13,'#35463a'")
+    one('prepareOverlay46',"318,12,'#435249',15,2","318,13,'#324639',16,2")
+    one('prepareOverlay46',"244,12,'#896c45'","244,13,'#775734'")
+    one('chapterBook',"204,12,'#6a6250'","204,13,'#514a3d'")
+    one('nightHub',"104,12,'#655a46'","104,14,'#533f32'")
+    one('nightHub',"112,12,'#655a46'","112,14,'#533f32'")
+    one('nightHubTile46',"tw,status,12,","tw,status,13,")
+    one('nightHubTile46',"lines[2],tw,12,","lines[2],tw,13,")
+    one('bookCard46',"catNotes46[index],12,","catNotes46[index],13,")
+    one('journal',"lit+'/9',11,","lit+'/9',13,")
+    one('journal',"'点地图进入真实厨房走廊'","'点地图，选择厨房'")
+    colors('pauseOverlay lobbyOverlay',{'#20392d':'#123530','#243a2d':'#14342f','#bea975':'#e5b76e','#c1a977':'#e5b76e',
+        '#314c3a':'#19453d','#314c3b':'#19453d'})
     colors('head',{'#153c3b':'#173e38','#e6a557':'#d6944c','#2b5750':'#28534c'})
     colors('contextFrame',{'#2c5b50':'#224d44','#133d3a':'#183e38','#e3b36d':'#ebb76a'})
     colors('drawSceneDrawer',{'#d5e4b5':'#fff1b8','#f5e8ca':'#fff5df','#d5cfba':'#e9e0d0','#4c6b4a':'#285a49','#78513d':'#803d2b'})
@@ -120,5 +139,8 @@ def build_sources(root,checkout,stage):
     if check.returncode:
         raise SyntaxError(check.stderr[:520])
     out=base.replace(prior,screen,1)
+    if out.count('<title>')!=1 or out.count('</title>')!=1:
+        raise ValueError('Unexpected document title')
+    out=out[:out.index('<title>')]+'<title>别让猫进厨房 · 灯火晚餐'+out[out.index('</title>'):]
     return out,dict(meta,entrySHA256=digest(out),screenSHA256=digest(screen),entryBytes=len(out.encode('utf8')),
         supperPresentation=True),dict(parts,screen=screen)
