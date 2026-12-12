@@ -19,6 +19,13 @@ sys.dont_write_bytecode = True
 CHECKOUT = Path(__file__).resolve().parents[1]
 ZIP_SHA = "7b7f33ebc7a07751d73c0da9e4df0ccc5f40aa4b6914ffa9880a93727081c12f"
 EXPECTED = {
+    "studio-20261212": {
+        "entrySHA256": "4a23d6e128ad6ac3b88463c03203f3b98fd665af185be98d622e1a7afe1b7a12",
+        "screenSHA256": "945a001e7f8585ca2599689f391257f16883d336b0d1893cc84a987d781d2b1c",
+        "rulesSHA256": "48c27f661f37c3eb3f772796b6021c55cf27917ca00e0ad2e8265cde96f724ae",
+        "hostSHA256": "80659096dadfcbc0b545b4bb7267481e74ba34fbc2328007425b5bd050e9c4f6",
+        "nativeSHA256": "bad4099f1378f4443d7e0a8e7c21e38209e701c66918b9467d2128b10705e041"
+    },
     "10": {
         "screenSHA256": "75e192607a29e953570ecad333a9190b51198891e5beb634abe1eada147fc897",
         "rulesSHA256": "8e91bde3ddbf76029493b14f2ae2b2e43501c01295b762400313e3a6fe25a941",
@@ -157,7 +164,10 @@ def validate(zip_path, base):
 def assemble(base, stage):
     requested = stage
     stage = STAGE_ALIASES.get(stage, stage)
-    if stage == "11gdrpmfrwhetmtavr":
+    if stage == "studio-20261212":
+        step = CHECKOUT / "studio"
+        builder = runpy.run_path(str(step / "assemble.py"))
+    elif stage == "11gdrpmfrwhetmtavr":
         step = CHECKOUT / "settlement-audit"
         builder = runpy.run_path(str(step / "assemble-chapter-reward.py"))
     elif stage == "11gdrpmfrwhetmtav":
