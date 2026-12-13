@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>别让猫进厨房 · 灯火晚餐</title>
+<style>
+*{box-sizing:border-box}body,html{margin:0;width:100%;height:100%;overflow:hidden;background:#112e2b;color:#fff2d7;font:16px system-ui,sans-serif}
+body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 32%,#305849,#0f2525 75%);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{position:relative;isolation:isolate;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 14px 70px #071918a6;overflow:hidden;background:#153831}
+canvas,#targets,button{position:absolute;inset:0;width:100%;height:100%}
+button{border:none;border-radius:10px;appearance:none;background:transparent;cursor:pointer;padding:0;outline:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+button[data-pressed]{background:#ffdc8533;box-shadow:inset 0 0 0 2px #fff4c08c}
+button:focus-visible{outline:3px solid #fff3a3;outline-offset:-3px;box-shadow:inset 0 0 0 5px #21574f}
+#voice{position:fixed;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#problem{display:none}noscript{position:absolute;inset:5%;line-height:1.6;z-index:9}
+</style>
+</head><body>
+<main aria-label="别让猫进厨房">
+<canvas aria-hidden="true" id="floor"></canvas><canvas id="paint" aria-label="厨房与走廊"></canvas>
+<div id="targets" role="group" aria-label="操作"></div>
+<div role="status" aria-live="polite" id="voice"></div>
+<noscript>请在允许 JavaScript 的浏览器中打开本地文件。</noscript>
+</main>
+<script>
+/* PACK */
+</script>
+</body></html>
