@@ -4,8 +4,8 @@
 const P=Pantry,U=HearthSurface,{clamp}=P,doc=document,main=doc.querySelector('main'),base=doc.querySelector('#floor'),
 canvas=doc.querySelector('#paint'),g=canvas.getContext('2d'),under=base.getContext('2d'),layer=doc.querySelector('#targets'),voice=doc.querySelector('#voice');
 const cream='#fff2d7',dark='#173c34',gold='#ffcd73',soft='#e8d3aa',ink='#493220',brick='#913b22';
-let H=640,scale=1,D=1,oldFloor='',dirty=true,clock=0,last=0,bank=0,posted=0,focusAt=0;
-let page='home',modal='',backPage='',info='',picked=0,section=0,pn=0,slot=0,roomNo=0,choice=0,record=0,speed=1,worldKey=0;
+let H=640,scale=1,D=1,oldFloor='',dirty=true,clock=0,last=0,bank=0,posted=0;
+let page='home',modal='',backPage='',section=0,pn=0,slot=0,roomNo=0,choice=0,record=0,speed=1;
 let buttons=[],pressed=null,revision=0,stored=true,thread=0,tip='',expiry=0,activeAudio=null;
 let state={schema:2,unlocked:0,marks:0,badges:[],wins:0,rounds:0,snacks:0,look:0,mute:false,camp:null,lastDay:'',recipe:0,bonus:0,
   config:{map:0,diff:0,level:-1,mode:0,avatar:0,ally:0,talent:0},run:null,result:null};
@@ -338,13 +338,14 @@ function screen(q,i){
   else if(!r.door)detail='点取食 · 还需 '+(3-s.food)+' 份';
   else detail=P.pets[s.avatar%5]+' · '+['延迟喷水','强力拍门','恢复体力','快速连拍','缩短冷却'][s.avatar%5]+' · 拍门回气'
  }else{
-  const c=P.chapters[s.level],[n,goal]=P.task(s);
-  if(i===s.home&&r.cats.length>1)detail='来猫 '+r.cats.length+' 只 · '+(r.door?'门耐久 '+r.door:'已破门，保护主厨')+' · '+(p.ok?'守住灶台':'电力不足');
+  const c=P.chapters[s.level],[n,goal]=P.task(s),suggestion=P.guide(r,s.food).message;
+  if(i===s.home&&s.warning&&s.t<s.until)detail=s.warning+'来了 · '+(!p.ok?'缺电，建发电机':suggestion||'点设施可升级');
+  else if(i===s.home&&r.cats.length>1)detail='来猫 '+r.cats.length+' 只 · '+(r.door?'门耐久 '+r.door:'已破门，保护主厨')+' · '+(p.ok?'守住灶台':'电力不足');
   else if(i!==s.home)detail='援建使用你的食材 · 本房收益归队友';
   else if(s.t<s.travel)detail='正在迁灶 · 抵达后恢复收入';
   else if(!p.ok)detail='电力不足 · 点空格建工坊发电机';
   else if(s.t<s.until)detail=s.banner;
-  else if(!r.tiles.some(m=>m&&P.menu[m.id].f<5))detail='点金边空格 → 喷水器 → 建造';
+  else if(suggestion)detail=suggestion;
   else if(c&&goal)detail=c[3]+'  ·  '+n+'/'+goal+'  ·  守到出锅';
   else if(s.mode===2)detail='护送伙伴 · 全图中点邻居可援建';
   else detail='点设施升级 · 每秒 +'+P.income(r)+' 食材 · 赶走 '+s.kills+' 只'
