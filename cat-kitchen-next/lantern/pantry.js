@@ -101,7 +101,7 @@ function create(o){
 function fx(s,r,type,slot=-1,who=-1,amt=0,at=null){
  r.fx.push({t:s.t,type,slot,who,amt,at});if(r.fx.length>26)r.fx.shift()
 }
-function say(s,msg,d=1750){s.banner=msg;s.until=s.t+d}
+function say(s,msg,d=1750){s.banner=msg;s.until=s.t+d;s.warning=''}
 function finish(s,res,why){if(!s.ending){s.ending=res;s.why=why;s.close=s.t+780}}
 function task(s){
  if(s.level<0)return [0,0];
@@ -161,6 +161,13 @@ function payout(s,r,n,k){
  if(r.i===s.home)s.food+=n;else r.stock+=n;
  fx(s,r,8,k,-1,n)
 }
+function guide(r,food){
+ if(r.tiles.some(m=>m&&menu[m.id].f<5))return {slot:-1,message:''};
+ const k=[6,3,7,4,0,5,1,2].find(j=>!r.tiles[j]);
+ if(k===undefined)return {slot:-1,message:'点已有设施回收，腾出空格'};
+ const gap=menu[0].price-food;
+ return {slot:k,message:gap>0?'喷水器还差 '+gap+' 食材，等灶台产出':'点金边格建喷水器'}
+}
 function spawn(s){
  const w=s.wave++,rating=Math.max(0,s.level)+s.diff*2;
  const targets=s.squad.filter(x=>x.i!==s.home&&x.hp>0);
@@ -172,7 +179,7 @@ function spawn(s){
   const r=targets[(w+s.map)%targets.length];if(r.cats.length<7)addCat(s,r)
  }
  s.spawn=s.t+Math.max(1920,4900-370*s.diff-120*Math.max(0,s.level)-Math.floor(s.t/30000)*460);
- if(w===0||s.alarm&&s.t-s.limit< -12000)say(s,(s.alarm?'领队猫':'猫咪')+'来了 · '+(home.tiles.some(m=>m&&menu[m.id].f<5)?'点设施可升级':'点金边格建喷水器'),2050)
+ if(w===0||s.alarm&&s.t-s.limit< -12000){s.warning=s.alarm?'领队猫':'猫咪';s.until=s.t+2050}
 }
 function strike(s,r,c){
  const door=!c.inside&&r.door>0,shield=door?'ward':'safe',key=door?'door':'hp';
@@ -323,6 +330,6 @@ function tick(s){
   finish(s,ok?'won':'loss',ok?'晚餐出锅，厨房守住了':chapters[s.level][3]+' · 完成 '+n+'/'+goal)
  }
 }
-return {menu,maps,paths,rooms,perks,groups,modes,tiers,chapters,cats,coats,pets,talents,powers,hues,outfits,value,bill,benefit,
+return {guide,menu,maps,paths,rooms,perks,groups,modes,tiers,chapters,cats,coats,pets,talents,powers,hues,outfits,value,bill,benefit,
  create,offer,order,power,spirit,raidAction,tick,task,income,clamp,routeLen}
 })();
