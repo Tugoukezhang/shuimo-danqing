@@ -83,3 +83,13 @@ const room=fresh(-1,0);
 A.ok(P.order(room,{type:'buy',id:4,slot:0}));A.ok(!P.power(room.squad[0]).ok);
 A.ok(P.order(room,{type:'buy',id:36,slot:1}));A.ok(P.power(room.squad[0]).ok);
 console.log('OK. 342 costs, 68 caps/refunds, 108 first contacts, 19 reloads, quick input lock, idle loss, aid, transfer and power.');
+
+const tutor=fresh(0),rr=tutor.squad[0];
+A.equal(P.guide(rr,tutor.food).slot,6);
+A.ok(P.order(tutor,{type:'buy',slot:6,id:23}));
+A.equal(P.guide(rr,tutor.food).slot,3);
+A.equal(P.guide(rr,24).message.includes('3 食材'),true);
+step(tutor,200);A.equal(tutor.warning,'猫咪');
+A.ok(P.order(tutor,{type:'buy',slot:3,id:0}));A.equal(P.guide(rr,tutor.food).slot,-1);
+A.equal(P.guide({...rr,tiles:Array(8).fill(rr.tiles[6])},0).slot,-1);
+console.log("OK. Opening hint follows available ground, current cost, full floor and arrival.");
