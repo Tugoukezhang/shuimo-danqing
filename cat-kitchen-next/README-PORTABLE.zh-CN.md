@@ -1,5 +1,15 @@
 # 《别让猫进厨房》 · 灯火晚餐
 
+## 12 月 13 日 · 双击即可玩的独立版
+
+[下载离线游戏 ZIP](https://github.com/Tugoukezhang/shuimo-danqing/archive/d1023f0f8fdc2fede2cad0dce774a4c0603ccbe2.zip)　·　[玩法与存档说明](https://github.com/Tugoukezhang/shuimo-danqing/blob/d1023f0f8fdc2fede2cad0dce774a4c0603ccbe2/README.md)　·　[下载复测与验收记录](lantern/QA.zh-CN.md)
+
+解压后用浏览器打开根目录的 `index.html`。这款独立 H5 版含守灶、章节和两种夜访，无需准备原包或安装开发工具。已把从上方链接实际下载的游戏页放入全新目录，在断网浏览器里复验。它采用单独的新规则、角色绘制与存档。保留旧进度请继续使用下方原开发线的启动方法。
+
+---
+
+## 12 月 12 日 · 原开发线与画册
+
 [下载含画册的固定源码 ZIP](https://github.com/Tugoukezhang/shuimo-danqing/archive/23812396eea3649f2185dfa7d7ce9d88197143f8.zip)　·　[单独下载离线画册](https://github.com/Tugoukezhang/shuimo-danqing/raw/23812396eea3649f2185dfa7d7ce9d88197143f8/cat-kitchen-next/supper/index.html)　·　[本次完整验收记录](supper/QA.zh-CN.md)
 
 **先看画面**　解压 ZIP，进入 `cat-kitchen-next/supper`，双击 `index.html`。也可以只下载这个 HTML，用浏览器打开。若网页显示源代码，请另存为 `index.html`。不需要联网、安装软件或准备 R50。切换窗边、庭院、温室、钟楼、特效五个页签，在房间内点“看看另一间”查看四套陈设。支持暂停、单步和长短屏。画册使用本版绘制代码，只演示美术与动作。
