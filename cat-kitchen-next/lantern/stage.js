@@ -79,7 +79,7 @@ function over(g,x,y,w,h,frac,color){
  R(g,x,y,w,h,h/2,'#3c302b');if(frac>0)R(g,x+1,y+1,Math.max(1,(w-2)*P.clamp(frac,0,1)),h-2,h/2,color)
 }
 function game(g,s,q,ghost=false){
- const r=s.squad[q.i],t=s.t,p=Pantry.power(r),power=p.ok,guide=!r.tiles.some(m=>m&&Pantry.menu[m.id].f<=4);
+ const r=s.squad[q.i],t=s.t,p=Pantry.power(r),power=p.ok,guide=P.guide(r,s.food).slot;
  const {box:B,oval:O,shape:S,pen:L,group:G}=HearthIllustration.tools(g),back=(x)=>q.rev?360-x:x;
  function label(v,x,y,w,px,fg=cream,bg=dark){
   g.save();if(q.rev){g.translate(x*2,0);g.scale(-1,1)}
@@ -90,7 +90,7 @@ function game(g,s,q,ghost=false){
  if(!s.raid)for(let k=0;k<8;k++){
   const [x,y]=q.slots[k],m=r.tiles[k];
   if(!m){
-   const hot=k===6&&guide&&!ghost;
+   const hot=k===guide&&!ghost;
    if(hot)SupperRooms.mount(g,x,y,66,52,false,true,true,false);
    L(hot?'#925412':'rgba(87,55,34,.6)',2,x-5,y,[x+5,y]);L(hot?'#925412':'rgba(87,55,34,.6)',2,x,y-5,[x,y+5]);
    continue
